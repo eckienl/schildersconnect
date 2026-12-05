@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { signedPhotos } from '@/lib/photos';
 import { notFound } from 'next/navigation';
 import { requireProfile } from '@/lib/session';
 import { db } from '@/lib/supabase/admin';
@@ -43,7 +44,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
             description: job.description,
             postcode: job.postcode,
             city: job.city,
-            photos: job.photos,
+            photos: await signedPhotos(job.photos),
           }}
         />
       )}

@@ -1,7 +1,9 @@
 import { shortPostcode } from '@/lib/sanitize';
 import { budgetLabel } from '@/lib/budget';
+import { signedPhotos } from '@/lib/photos';
 
-export function JobDetails({ job, showFullPostcode = false }: { job: any; showFullPostcode?: boolean }) {
+export async function JobDetails({ job, showFullPostcode = false }: { job: any; showFullPostcode?: boolean }) {
+  const photos = await signedPhotos(job.photos);
   return (
     <div className="stack">
       <dl className="kv">
@@ -16,10 +18,10 @@ export function JobDetails({ job, showFullPostcode = false }: { job: any; showFu
         <dt>Locatie</dt><dd>{showFullPostcode ? job.postcode : `${shortPostcode(job.postcode)}..`} {job.city}</dd>
       </dl>
       {job.description && <p style={{ whiteSpace: 'pre-wrap', margin: 0 }}>{job.description}</p>}
-      {job.photos?.length > 0 && (
+      {photos.length > 0 && (
         <div className="photos">
-          {job.photos.map((src: string) => (
-            <a key={src} href={src} target="_blank" rel="noreferrer"><img src={src} alt="Foto van de klus" /></a>
+          {photos.map((p) => (
+            <a key={p.key} href={p.url} target="_blank" rel="noreferrer"><img src={p.url} alt="Foto van de klus" /></a>
           ))}
         </div>
       )}

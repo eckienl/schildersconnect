@@ -34,7 +34,7 @@ export type JobDefaults = {
   description?: string;
   postcode?: string;
   city?: string;
-  photos?: string[];
+  photos?: { key: string; url: string }[];
 };
 
 async function resize(file: File, max = 1600): Promise<File> {
@@ -267,10 +267,10 @@ export function JobWizard({ loggedIn, defaults = {}, budgetLocked = false }: { l
               <div className="field">
                 <span className="label">Huidige foto&apos;s <span className="muted small">(vink aan om te verwijderen)</span></span>
                 <div className="photos">
-                  {defaults.photos.map((src) => (
-                    <label key={src} className="photo-pick">
-                      <img src={src} alt="Foto van de opdracht" />
-                      <input type="checkbox" name="remove_photo" value={src} aria-label="Foto verwijderen" />
+                  {defaults.photos.map((p) => (
+                    <label key={p.key} className="photo-pick">
+                      <img src={p.url} alt="Foto van de opdracht" />
+                      <input type="checkbox" name="remove_photo" value={p.key} aria-label="Foto verwijderen" />
                     </label>
                   ))}
                 </div>

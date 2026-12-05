@@ -1,6 +1,7 @@
 'use server';
 
 import { headers } from 'next/headers';
+import { deletePhotos } from '@/lib/photos';
 import { redirect } from 'next/navigation';
 import { db } from '@/lib/supabase/admin';
 import { createAuthClient } from '@/lib/supabase/server';
@@ -58,7 +59,7 @@ async function uploadPhotos(fd: FormData, ownerId: string, max: number) {
     if (!file.type.startsWith('image/')) continue;
     const path = `${ownerId}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
     const { error } = await client.storage.from('job-photos').upload(path, file, { contentType: file.type });
-    if (!error) urls.push(client.storage.from('job-photos').getPublicUrl(path).data.publicUrl);
+    if (!error) urls.push(path); // private bucket: only the path is stored, links are signed when shown
   }
   return urls;
 }
@@ -134,8 +135,10 @@ export async function updateJob(jobId: string, fd: FormData): Promise<Result> {
 
   const remove = new Set(fd.getAll('remove_photo').map(String));
   const kept = (job.photos ?? []).filter((p: string) => !remove.has(p));
+  const removed = (job.photos ?? []).filter((p: string) => remove.has(p));
   const added = await uploadPhotos(fd, job.customer_id, 6 - kept.length);
   const { error } = await client.from('jobs').update({ ...row, photos: [...kept, ...added] }).eq('id', jobId);
   if (error) return { error: 'Opslaan lukte niet. Probeer het opnieuw.' };
+  await deletePhotos(removed);
   redirect(`/account/klus/${jobId}?m=bijgewerkt`);
 }

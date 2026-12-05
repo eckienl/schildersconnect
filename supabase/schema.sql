@@ -244,9 +244,9 @@ grant execute on function public.refund_response(uuid) to service_role;
 grant execute on function public.approve_painter(uuid) to service_role;
 grant execute on function public.confirm_purchase(uuid) to service_role;
 
--- Storage bucket for job photos (public read, uploads go through the server).
+-- Storage bucket for job photos (private: shown through temporary signed links, uploads go through the server).
 insert into storage.buckets (id, name, public)
-values ('job-photos', 'job-photos', true)
+values ('job-photos', 'job-photos', false)
 on conflict (id) do nothing;
 
 -- Make yourself admin after registering (replace the e-mail address):
