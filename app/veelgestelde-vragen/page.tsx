@@ -12,7 +12,7 @@ const PARTICULIER: [string, string][] = [
   ['Zijn de schilders gecontroleerd?', 'Ja. We controleren elke schilder voordat hij opdrachten ziet: KvK-inschrijving, verzekering en portfolio.'],
 ];
 const SCHILDER: [string, string][] = [
-  ['Wat kost SchildersConnect voor een schilder?', `Aanmelden en reageren is gratis. Je betaalt alleen als een klant jou kiest: ${leadPriceText()} per lead, voor elke klus hetzelfde. Er is geen abonnement en je zet geen tegoed vooraf.`],
+  ['Wat kost SchildersConnect voor een schilder?', `${leadPriceText()} per lead, voor elke klus hetzelfde. Je betaalt alleen als een klant jou kiest; er zijn geen andere kosten.`],
   ['Wat is een lead precies?', 'Een klant die jou zelf heeft gekozen uit de reacties op zijn opdracht. Pas dan betaal je, en krijg je naam, telefoonnummer, e-mail en adres. Een klant kiest maximaal 3 schilders per opdracht.'],
   ['Hoe betaal ik?', `Met iDEAL, direct nadat de klant jou kiest. Je hebt ${PAY_WINDOW_HOURS} uur om te bevestigen; daarna vervalt de keuze en kan de klant iemand anders kiezen. Je krijgt meteen een factuur met btw.`],
   ['Krijg ik mijn geld terug als ik de opdracht niet krijg?', 'Nee. Een lead betekent contact met een klant die jou koos; of je de opdracht krijgt hangt af van je offerte en het gesprek. Je krijgt je geld wel terug als de klant onbereikbaar of nep is, of als de opdracht duidelijk niet klopt met de omschrijving. Je ontvangt dan een creditnota.'],

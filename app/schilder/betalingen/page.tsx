@@ -36,7 +36,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
       <div className="dash-head">
         <div>
           <h1>Betalingen</h1>
-          <p className="muted" style={{ margin: 0 }}>Geen abonnement, geen tegoed. Je betaalt alleen als een klant jou kiest: {leadPriceText()} per lead.</p>
+          <p className="muted" style={{ margin: 0 }}>{leadPriceText()} per lead. Je betaalt alleen als een klant jou kiest.</p>
         </div>
       </div>
       <div className="stack">

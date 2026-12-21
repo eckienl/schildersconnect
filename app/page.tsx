@@ -33,7 +33,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
                 <Icon name="user" size={30} />
                 <span>
                   <strong>Ik zoek een schilder</strong>
-                  <small>Plaats gratis een opdracht ›</small>
+                  <small>Plaats een opdracht ›</small>
                 </span>
               </Link>
               <Link href="/voor-schilders" className="cta-big secondary">
@@ -100,7 +100,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
       <section className="section band" id="hoe-werkt-het">
         <div className="container">
           <h2 className="center">Hoe werkt SchildersConnect?</h2>
-          <p className="center muted" style={{ marginBottom: 32 }}>Van klus naar schilder in drie stappen. Gratis en vrijblijvend.</p>
+          <p className="center muted" style={{ marginBottom: 32 }}>Van klus naar schilder in drie stappen. Voor jou als klant kost het niets.</p>
           <div className="grid grid-3">
             {[
               ['Plaats je opdracht', 'Vertel in een paar stappen wat er geschilderd moet worden. Voeg foto’s toe en geef je budget aan.'],
@@ -115,7 +115,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
             ))}
           </div>
           <div className="center" style={{ marginTop: 30 }}>
-            <Link href="/klus-plaatsen" className="btn btn-lg">Plaats gratis je opdracht</Link>
+            <Link href="/klus-plaatsen" className="btn btn-lg">Plaats je opdracht</Link>
           </div>
         </div>
       </section>
@@ -168,8 +168,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
         <div className="container">
           <div className="section-head">
             <div>
-              <h2>Voor schilders: betaal alleen voor een klant die jou kiest</h2>
-              <p className="muted" style={{ margin: 0 }}>Geen abonnement en geen tegoed. Reageren is gratis; kiest een klant jou, dan betaal je {leadPriceText()}.</p>
+              <h2>Voor schilders: {leadPriceText().split(' (')[0]} per lead</h2>
+              <p className="muted" style={{ margin: 0 }}>Je betaalt alleen als een klant jou kiest. Zo werkt het:</p>
             </div>
             <Link href="/voor-schilders" className="link-arrow">Zo werkt het voor schilders <Icon name="arrow" size={18} /></Link>
           </div>

@@ -13,7 +13,7 @@ export default function Page() {
         <div className="container" style={{ padding: '56px 24px' }}>
           <h1 style={{ fontSize: 'clamp(1.9rem,3.6vw,2.6rem)' }}>Schilders in <span className="accent">heel Nederland</span></h1>
           <p className="lead" style={{ maxWidth: 640, opacity: 0.9 }}>Kies je provincie of plaats. Plaats gratis je opdracht en ontvang reacties van gescreende schilders uit de buurt.</p>
-          <Link href="/klus-plaatsen" className="btn btn-lg" style={{ marginTop: 16 }}>Plaats gratis je opdracht</Link>
+          <Link href="/klus-plaatsen" className="btn btn-lg" style={{ marginTop: 16 }}>Plaats je opdracht</Link>
         </div>
       </section>
       <section className="section">

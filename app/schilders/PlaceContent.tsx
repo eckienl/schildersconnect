@@ -16,7 +16,7 @@ export function PlaceHero({ title, intro, cta }: { title: React.ReactNode; intro
         <h1 style={{ fontSize: 'clamp(1.9rem,3.6vw,2.7rem)' }}>{title}</h1>
         <p className="lead" style={{ maxWidth: 680, opacity: 0.9 }}>{intro}</p>
         <div className="row" style={{ marginTop: 18 }}>
-          <Link href={cta} className="btn btn-lg">Plaats gratis je opdracht</Link>
+          <Link href={cta} className="btn btn-lg">Plaats je opdracht</Link>
           <Link href="/voor-schilders" className="btn btn-lg btn-outline-light">Ben je schilder?</Link>
         </div>
         <ul className="checks" style={{ marginTop: 20 }}>

@@ -42,7 +42,7 @@ export default function Page() {
       </ol>
       <h2>4. Prijs en betaling</h2>
       <ul>
-        <li>Er is geen abonnement en je zet geen tegoed vooraf. Je betaalt alleen per lead: {leadPriceText()}, voor elke opdracht hetzelfde.</li>
+        <li>Je betaalt per lead: {leadPriceText()}, voor elke opdracht hetzelfde. Er zijn geen andere kosten.</li>
         <li>Je betaalt per lead via iDEAL. Na betaling ontvang je direct een factuur. Alle genoemde prijzen zijn exclusief 21% btw, tenzij anders vermeld.</li>
         <li>SchildersConnect mag de prijs per lead aanpassen. Dat melden we minstens 15 dagen vooraf per e-mail. Een nieuwe prijs geldt alleen voor leads die na de ingangsdatum ontstaan.</li>
       </ul>
