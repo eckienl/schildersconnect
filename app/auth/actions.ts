@@ -78,3 +78,33 @@ export async function signOut() {
   }
   redirect('/');
 }
+
+/** Sends a reset link. Always gives the same answer, so nobody can find out which addresses have an account. */
+export async function requestReset(_prev: AuthState, formData: FormData): Promise<AuthState> {
+  if (!isConfigured) return { error: 'De database is nog niet gekoppeld.' };
+  const email = clean(formData.get('email'), 200).toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: 'Vul een geldig e-mailadres in.' };
+  const supabase = await createAuthClient();
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: `${await siteUrl()}/auth/callback?next=/wachtwoord-nieuw`,
+  });
+  if (error && /rate|seconds|limit/i.test(error.message)) {
+    return { error: 'Er is net al een mail verstuurd. Wacht een paar minuten en probeer het dan opnieuw.' };
+  }
+  return { info: 'Als er een account bij dit adres hoort, krijg je binnen een paar minuten een mail met een link. Kijk ook in je map met ongewenste e-mail.' };
+}
+
+/** Sets a new password for the user who arrived through the reset link. */
+export async function setNewPassword(_prev: AuthState, formData: FormData): Promise<AuthState> {
+  const password = String(formData.get('password') ?? '');
+  const repeat = String(formData.get('repeat') ?? '');
+  if (password.length < 8) return { error: 'Kies een wachtwoord van minimaal 8 tekens.' };
+  if (password !== repeat) return { error: 'De twee wachtwoorden zijn niet hetzelfde.' };
+  const supabase = await createAuthClient();
+  const { data } = await supabase.auth.getUser();
+  if (!data.user) return { error: 'De link is verlopen. Vraag een nieuwe aan via “Wachtwoord vergeten”.' };
+  const { error } = await supabase.auth.updateUser({ password });
+  if (error) return { error: /different|same/i.test(error.message) ? 'Kies een ander wachtwoord dan je oude.' : 'Opslaan lukte niet. Probeer het opnieuw.' };
+  const { data: profile } = await db().from('profiles').select('role').eq('id', data.user.id).maybeSingle();
+  redirect(homeFor((profile?.role as any) ?? 'particulier'));
+}

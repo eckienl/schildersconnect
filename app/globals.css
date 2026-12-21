@@ -538,3 +538,5 @@ body.has-demo { padding-bottom: 76px; }
 .side-menu a.tour-hl { position: relative; z-index: 201; background: var(--orange-soft); box-shadow: inset 3px 0 0 var(--orange); }
 @media (min-width: 640px) { .tour-backdrop { align-items: center; } .tour { padding: 26px 28px 28px; } }
 @media (prefers-reduced-motion: reduce) { .tour { animation: none; } }
+.label-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.label-row a { color: var(--orange-dark); font-weight: 600; }
