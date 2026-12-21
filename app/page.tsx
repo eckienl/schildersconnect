@@ -13,7 +13,7 @@ const CITIES = ['Amsterdam', 'Rotterdam', 'Den Haag', 'Utrecht', 'Eindhoven', 'G
 const STEPS: [string, string][] = [
   ['Beschrijf je klus', 'Kies wat er geschilderd moet worden, vul de maten in en voeg eventueel foto’s toe. Dat duurt een paar minuten.'],
   ['Ontvang reacties', 'Gescreende schilders uit de buurt reageren met een bericht en een prijsindicatie. Je naam en nummer blijven afgeschermd.'],
-  ['Kies zelf', 'Vergelijk de reacties en kies er maximaal drie. Alleen die schilders krijgen je contactgegevens.'],
+  ['Kies zelf', 'Vergelijk de reacties en kies de schilder die bij je past. Alleen hij krijgt je contactgegevens.'],
 ];
 
 export default async function Home({ searchParams }: { searchParams: Promise<{ demo?: string }> }) {
@@ -48,7 +48,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
 
             <ul className="h-trust">
               <li><Icon name="shield" size={18} />Schilders gecontroleerd op KvK en verzekering</li>
-              <li><Icon name="user" size={18} />Jij kiest wie je gegevens krijgt</li>
+              <li><Icon name="user" size={18} />Alleen de schilder die jij kiest krijgt je gegevens</li>
               <li><Icon name="check" size={18} />Kosteloos voor opdrachtgevers</li>
             </ul>
           </div>

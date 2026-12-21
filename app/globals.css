@@ -516,3 +516,25 @@ body.has-demo { padding-bottom: 76px; }
   .h-price-card { margin-top: 0; padding: 32px; }
   .h-provinces { grid-template-columns: repeat(3, 1fr); }
 }
+
+/* Tour for new users: a short walk-through, skippable at every step */
+.tour-replay { display: flex; align-items: center; gap: 8px; width: 100%; padding: 12px 18px; border: 0; border-top: 1px solid var(--line); background: #fff; color: var(--muted); font: inherit; font-size: 0.92rem; font-weight: 600; cursor: pointer; text-align: left; min-height: 44px; }
+.tour-replay:hover { color: var(--orange-dark); }
+.tour-backdrop { position: fixed; inset: 0; z-index: 200; background: rgba(14,33,64,0.45); display: flex; align-items: flex-end; justify-content: center; padding: 12px; }
+.tour { position: relative; width: 100%; max-width: 460px; background: #fff; border-radius: 20px; padding: 20px 22px 22px; box-shadow: 0 24px 60px rgba(14,33,64,0.25); animation: tour-in .2s ease-out; }
+@keyframes tour-in { from { transform: translateY(16px); opacity: 0; } to { transform: none; opacity: 1; } }
+.tour-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.tour-count { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+.tour-skip, .tour-later { border: 0; background: none; color: var(--muted); font: inherit; font-size: 0.92rem; font-weight: 600; cursor: pointer; padding: 8px 4px; min-height: 40px; text-decoration: underline; text-underline-offset: 3px; }
+.tour-later { display: block; margin: 8px auto 0; }
+.tour-icon { width: 52px; height: 52px; border-radius: 14px; background: var(--orange-soft); color: var(--orange); display: grid; place-items: center; margin-bottom: 12px; }
+.tour h2 { font-size: 1.3rem; margin: 0 0 8px; color: var(--navy); }
+.tour p { margin: 0 0 18px; color: var(--ink); line-height: 1.55; }
+.tour-dots { display: flex; gap: 6px; margin-bottom: 18px; }
+.tour-dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+.tour-dots span.on { width: 22px; border-radius: 99px; background: var(--orange); }
+.tour-nav { display: flex; justify-content: space-between; gap: 10px; }
+.tour-nav .btn { min-height: 46px; }
+.side-menu a.tour-hl { position: relative; z-index: 201; background: var(--orange-soft); box-shadow: inset 3px 0 0 var(--orange); }
+@media (min-width: 640px) { .tour-backdrop { align-items: center; } .tour { padding: 26px 28px 28px; } }
+@media (prefers-reduced-motion: reduce) { .tour { animation: none; } }

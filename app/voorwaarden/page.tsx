@@ -20,7 +20,7 @@ export default function Page() {
       <ol>
         <li>Een opdracht plaatsen en reacties ontvangen is gratis en vrijblijvend.</li>
         <li>Je geeft de opdracht naar waarheid op, inclusief een realistisch budget of richtprijs.</li>
-        <li>Je contactgegevens worden alleen gedeeld met schilders die jij kiest, met een maximum van 3 per opdracht.</li>
+        <li>Je contactgegevens worden alleen gedeeld met de schilder die jij kiest: één per opdracht. Bevestigt die niet binnen 48 uur, dan kun je een andere schilder kiezen.</li>
         <li>SchildersConnect garandeert niet dat er schilders reageren, dat een schilder de opdracht aanneemt of uitvoert, of de kwaliteit van het werk.</li>
         <li>Je kunt je opdracht aanpassen zolang hij open staat. Nadat een schilder heeft bevestigd, ligt het budget vast.</li>
       </ol>

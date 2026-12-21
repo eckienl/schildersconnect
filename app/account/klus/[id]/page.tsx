@@ -61,8 +61,8 @@ export default async function Page({ params, searchParams }: { params: Promise<{
             Reacties van schilders <span className="muted">({responses?.length ?? 0})</span>
           </h2>
           <p className="small muted">
-            Kies maximaal {MAX_CHOSEN_PER_JOB} schilders. Kies je een schilder, dan bevestigt hij binnen {PAY_WINDOW_HOURS} uur en
-            wisselen jullie daarna contactgegevens uit. Kiezen is gratis en verplicht je tot niets. Je hebt er nu {chosenCount} gekozen.
+            Vergelijk de reacties en kies de schilder die je het meeste vertrouwen geeft. Hij bevestigt binnen {PAY_WINDOW_HOURS} uur en krijgt
+            dan je contactgegevens. Bevestigt hij niet op tijd, dan kun je een andere schilder kiezen. Kiezen is gratis en verplicht je tot niets.
           </p>
 
           {!responses || responses.length === 0 ? (

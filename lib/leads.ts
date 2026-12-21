@@ -56,3 +56,9 @@ export async function startLeadPayment(opts: { responseId: string; painterId: st
     return `${back}?m=betaling_fout`;
   }
 }
+
+/** Jobs where the customer has already chosen a painter (waiting for payment or paid). One painter per job. */
+export async function takenJobIds(): Promise<Set<string>> {
+  const { data } = await db().from('responses').select('job_id').in('status', ['awaiting_payment', 'chosen']);
+  return new Set((data ?? []).map((r: any) => r.job_id));
+}

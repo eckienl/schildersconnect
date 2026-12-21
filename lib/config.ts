@@ -1,7 +1,7 @@
 // Business rules in one place.
 
 /** A customer can choose at most this many painters per job (each choice = a lead). */
-export const MAX_CHOSEN_PER_JOB = 3;
+export const MAX_CHOSEN_PER_JOB = 1;
 /** Painters can react for free, up to this many reactions per job. */
 export const MAX_RESPONSES_PER_JOB = 8;
 export const VAT = 0.21;

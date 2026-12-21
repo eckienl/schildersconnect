@@ -6,7 +6,7 @@ export function Pricing() {
   const steps: [string, string][] = [
     ['Klant plaatst een opdracht', 'Met omschrijving, m², foto’s en planning. Je ziet de plaats en de eerste cijfers van de postcode.'],
     ['Jij reageert', 'Met een bericht en een prijsindicatie. Per opdracht reageren maximaal 8 schilders.'],
-    ['De klant kiest jou', 'Uit alle reacties kiest de klant maximaal 3 schilders. Dan pas is het een lead.'],
+    ['De klant kiest jou', 'Uit alle reacties kiest de klant één schilder. Dan pas is het een lead, en die is alleen voor jou.'],
     [`Je betaalt ${eur(exVat(LEAD_PRICE_CENTS))}`, `Binnen ${PAY_WINDOW_HOURS} uur via iDEAL, met factuur. Direct daarna zie je naam, telefoon, e-mail en adres.`],
   ];
   return (

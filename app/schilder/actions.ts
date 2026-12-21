@@ -64,6 +64,9 @@ export async function respond(formData: FormData) {
   const { data: job } = await client.from('jobs').select('id, status').eq('id', jobId).maybeSingle();
   if (!job || job.status !== 'open') redirect(`/schilder/klus/${jobId}?m=klus_gesloten`);
 
+  const { count: taken } = await client.from('responses').select('id', { count: 'exact', head: true }).eq('job_id', jobId).in('status', ['awaiting_payment', 'chosen']);
+  if ((taken ?? 0) > 0) redirect(`/schilder/klus/${jobId}?m=al_vergeven`);
+
   const { count } = await client.from('responses').select('id', { count: 'exact', head: true }).eq('job_id', jobId);
   if ((count ?? 0) >= MAX_RESPONSES_PER_JOB) redirect(`/schilder/klus/${jobId}?m=vol`);
 

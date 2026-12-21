@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Icon } from './Icon';
 import { getSession } from '@/lib/session';
+import { Tour, type TourView } from './Tour';
 
 const VIEWS: [string, string, string][] = [
   ['/account', 'Klant', 'house'],
@@ -25,6 +26,8 @@ export async function DashShell({
 }) {
   const { profile } = await getSession();
   const isAdmin = profile?.role === 'admin';
+  const view: TourView = active.startsWith('/admin') ? 'admin' : active.startsWith('/schilder') ? 'schilder' : 'klant';
+  const firstVisit = !!profile && !(profile.tours_seen ?? []).includes(view);
   const current = active.startsWith('/admin') ? '/admin' : active.startsWith('/schilder') ? '/schilder' : '/account';
   return (
     <div className="dash">
@@ -57,6 +60,7 @@ export async function DashShell({
               </Link>
             ))}
           </nav>
+          <Tour view={view} autoOpen={firstVisit} />
         </aside>
         <div className="dash-main">{children}</div>
       </div>

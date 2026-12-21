@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { requireProfile } from '@/lib/session';
 import { db } from '@/lib/supabase/admin';
+import { takenJobIds } from '@/lib/leads';
 import { painterMenu } from '@/lib/menus';
 import { Flash } from '@/app/components/Flash';
 import { DashShell } from '@/app/components/DashShell';
@@ -74,7 +75,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
     client.from('jobs').select('id, title, job_type, city, postcode, location_type, surface_m2, estimate_low, estimate_high, match_cost, timing, photos, created_at, responses(count)').eq('status', 'open').order('created_at', { ascending: false }).limit(30),
   ]);
   const responded = new Set((mine ?? []).map((r: any) => r.job_id));
-  const fresh = (jobs ?? []).filter((j: any) => !responded.has(j.id));
+  const taken = await takenJobIds();
+  const fresh = (jobs ?? []).filter((j: any) => !responded.has(j.id) && !taken.has(j.id));
   const matches = (mine ?? []).filter((r: any) => r.status === 'chosen').length;
   const waiting = (mine ?? []).filter((r: any) => r.status === 'awaiting_payment').length;
 
