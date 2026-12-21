@@ -4,8 +4,8 @@ import { redirect } from 'next/navigation';
 import { db } from '@/lib/supabase/admin';
 import { getSession } from '@/lib/session';
 import { clean, stripContact } from '@/lib/sanitize';
-import { BUNDLES, MAX_RESPONSES_PER_JOB, SPECIALTIES, VAT } from '@/lib/config';
-import { MOLLIE_ENABLED, createPayment } from '@/lib/mollie';
+import { MAX_RESPONSES_PER_JOB, SPECIALTIES } from '@/lib/config';
+import { startLeadPayment } from '@/lib/leads';
 import { ADMIN_EMAIL, sendMail } from '@/lib/mail';
 import { siteUrl } from '@/lib/site';
 
@@ -61,9 +61,8 @@ export async function respond(formData: FormData) {
   if (!painter || painter.status !== 'approved') redirect('/schilder');
   const client = db();
 
-  const { data: job } = await client.from('jobs').select('id, status, match_cost').eq('id', jobId).maybeSingle();
+  const { data: job } = await client.from('jobs').select('id, status').eq('id', jobId).maybeSingle();
   if (!job || job.status !== 'open') redirect(`/schilder/klus/${jobId}?m=klus_gesloten`);
-  if (painter.credits < job.match_cost) redirect(`/schilder/klus/${jobId}?m=te_weinig_credits`);
 
   const { count } = await client.from('responses').select('id', { count: 'exact', head: true }).eq('job_id', jobId);
   if ((count ?? 0) >= MAX_RESPONSES_PER_JOB) redirect(`/schilder/klus/${jobId}?m=vol`);
@@ -82,44 +81,17 @@ export async function respond(formData: FormData) {
   redirect(`/schilder/klus/${jobId}?m=gereageerd`);
 }
 
-export async function requestBundle(formData: FormData) {
+/** The customer chose this painter: pay the lead via iDEAL to get the contact details. */
+export async function payLead(formData: FormData) {
   const { painter } = await requirePainterProfile();
   if (!painter || painter.status !== 'approved') redirect('/schilder');
-  const bundle = BUNDLES.find((b) => b.id === formData.get('bundle'));
-  if (!bundle) redirect('/schilder/credits?m=fout');
-  const client = db();
-  const { data: purchase } = await client
-    .from('purchases')
-    .insert({ painter_id: painter.id, bundle: bundle.name, price_eur: bundle.priceCents /* cents excl. btw */, credits: bundle.credits, method: MOLLIE_ENABLED ? 'ideal' : 'handmatig' })
-    .select('id')
-    .single();
-  if (!purchase) redirect('/schilder/credits?m=fout');
-  if (!MOLLIE_ENABLED) {
-    await sendMail(ADMIN_EMAIL, `Aankoop ${bundle.name} door ${painter.company_name}`, 'Nieuwe aankoop, stuur een betaalverzoek',
-      `<p>${painter.company_name} wil de bundel ${bundle.name} (${bundle.credits} credits). Stuur een betaalverzoek en bevestig de betaling in beheer.</p>`,
-      { label: 'Naar aankopen', url: `${await siteUrl()}/admin?tab=aankopen` });
-    redirect('/schilder/credits?m=aankoop_aangevraagd');
-  }
-  const site = await siteUrl();
-  let checkout = '';
-  try {
-    const payment = await createPayment({
-      amountCents: Math.round(bundle.priceCents * (1 + VAT)),
-      description: `SchildersConnect ${bundle.name} – ${bundle.credits} credits`,
-      redirectUrl: `${site}/schilder/credits?betaling=${purchase.id}`,
-      webhookUrl: `${site}/api/mollie/webhook`,
-      purchaseId: purchase.id,
-    });
-    await client.from('purchases').update({ mollie_payment_id: payment.id }).eq('id', purchase.id);
-    checkout = payment._links.checkout?.href ?? '';
-  } catch (e) {
-    console.error(e);
-  }
-  if (!checkout) {
-    await client.from('purchases').update({ status: 'cancelled' }).eq('id', purchase.id);
-    redirect('/schilder/credits?m=betaling_fout');
-  }
-  redirect(checkout);
+  const responseId = clean(formData.get('response_id'), 64);
+  const { data: r } = await db().from('responses').select('id, status, job_id, jobs(title)').eq('id', responseId).eq('painter_id', painter.id).maybeSingle();
+  if (!r) redirect('/schilder/reacties?m=fout');
+  if (r.status === 'chosen') redirect(`/schilder/klus/${r.job_id}?m=al_betaald`);
+  if (r.status !== 'awaiting_payment') redirect(`/schilder/klus/${r.job_id}?m=lead_verlopen`);
+  const url = await startLeadPayment({ responseId: r.id, painterId: painter.id, company: painter.company_name, jobId: r.job_id, jobTitle: (r as any).jobs?.title ?? 'opdracht' });
+  redirect(url);
 }
 
 export async function saveWeeklyLimit(formData: FormData) {
@@ -128,7 +100,7 @@ export async function saveWeeklyLimit(formData: FormData) {
   const raw = clean(formData.get('weekly_limit'), 6);
   const value = raw === '' ? null : Math.max(0, Math.round(Number(raw)) || 0);
   await db().from('painters').update({ weekly_limit: value }).eq('id', painter.id);
-  redirect('/schilder/credits?m=opgeslagen');
+  redirect('/schilder/betalingen?m=opgeslagen');
 }
 
 export async function reportMatch(formData: FormData) {
@@ -142,7 +114,7 @@ export async function reportMatch(formData: FormData) {
   const { data: r } = await client.from('responses').select('id, status, report_status').eq('id', responseId).eq('painter_id', painter.id).maybeSingle();
   if (!r || r.status !== 'chosen' || r.report_status) redirect(`/schilder/klus/${jobId}?m=fout`);
   await client.from('responses').update({ report_reason: reason, report_note: note, report_status: 'open' }).eq('id', responseId);
-  await sendMail(ADMIN_EMAIL, `Melding over een match door ${painter.company_name}`, 'Een schilder meldt een probleem met een match',
+  await sendMail(ADMIN_EMAIL, `Melding over een lead door ${painter.company_name}`, 'Een schilder meldt een probleem met een lead',
     `<p><strong>${painter.company_name}</strong>: ${reason}</p><p>${note}</p>`, { label: 'Naar matches', url: `${await siteUrl()}/admin?tab=matches` });
   redirect(`/schilder/klus/${jobId}?m=gemeld`);
 }

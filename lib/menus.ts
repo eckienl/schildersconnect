@@ -38,7 +38,10 @@ export async function painterMenu(painter: Painter | null): Promise<MenuItem[]> 
     );
   }
   items.push({ href: '/schilder/aanmelden', label: 'Bedrijfsprofiel', icon: 'building' });
-  if (approved) items.push({ href: '/schilder/credits', label: 'Credits', icon: 'coins', badge: painter!.credits, badgeTone: 'green' });
+  if (approved) {
+    const { count: waiting } = await db().from('responses').select('id', { count: 'exact', head: true }).eq('painter_id', painter!.id).eq('status', 'awaiting_payment');
+    items.push({ href: '/schilder/betalingen', label: 'Betalingen', icon: 'coins', badge: waiting ?? 0, badgeTone: 'orange' });
+  }
   return items;
 }
 
@@ -51,7 +54,7 @@ export async function adminMenu(): Promise<MenuItem[]> {
   return [
     { href: '/admin', label: 'Schilders', icon: 'shield', badge: pending ?? 0, badgeTone: 'orange' },
     { href: '/admin?tab=klussen', label: 'Klussen', icon: 'list' },
-    { href: '/admin?tab=aankopen', label: 'Aankopen', icon: 'coins', badge: purchases ?? 0, badgeTone: 'orange' },
-    { href: '/admin?tab=matches', label: 'Matches', icon: 'handshake' },
+    { href: '/admin?tab=aankopen', label: 'Betalingen', icon: 'coins', badge: purchases ?? 0, badgeTone: 'orange' },
+    { href: '/admin?tab=matches', label: 'Leads', icon: 'handshake' },
   ];
 }

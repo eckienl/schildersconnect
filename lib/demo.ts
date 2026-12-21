@@ -144,12 +144,8 @@ export async function ensureDemo(reset = false) {
     await client.from('jobs').delete().in('customer_id', [ids.particulier, ids.admin]);
     await client.from('credit_transactions').delete().in('painter_id', [ids.schilder, ids.schilder_nieuw]);
     await client.from('purchases').delete().in('painter_id', [ids.schilder, ids.schilder_nieuw]);
-    await client.from('painters').update({ credits: 100, weekly_limit: null }).eq('id', ids.schilder);
+    await client.from('painters').update({ credits: 0, weekly_limit: null }).eq('id', ids.schilder);
     await client.from('painters').update({ credits: 0, status: 'pending' }).eq('id', ids.schilder_nieuw);
-    await client.from('credit_transactions').insert([
-      { painter_id: ids.schilder, amount: 25, reason: 'welkom', note: 'Demo' },
-      { painter_id: ids.schilder, amount: 75, reason: 'correctie', note: 'Demotegoed' },
-    ]);
 
     const { data: mine } = await client.from('jobs').insert(DEMO_JOBS.map((j) => withSize({ ...j, customer_id: ids.particulier }))).select('id, title');
     // Jobs of "other customers" (owned by the demo admin account) so the painter has more to browse.
@@ -165,7 +161,6 @@ export async function ensureDemo(reset = false) {
         price_indication: '€ 1.650 incl. btw',
       });
     }
-    await client.from('purchases').insert({ painter_id: ids.schilder, bundle: 'Plus', price_eur: 6371, credits: 60 });
   }
   return ids;
 }

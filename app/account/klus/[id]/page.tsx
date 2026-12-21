@@ -7,7 +7,8 @@ import { stripContact } from '@/lib/sanitize';
 import { customerMenu } from '@/lib/menus';
 import { DashShell } from '@/app/components/DashShell';
 import { Icon } from '@/app/components/Icon';
-import { MAX_CHOSEN_PER_JOB } from '@/lib/config';
+import { MAX_CHOSEN_PER_JOB, PAY_WINDOW_HOURS } from '@/lib/config';
+import { expireUnpaidLeads } from '@/lib/leads';
 import { Flash } from '@/app/components/Flash';
 import { JobDetails } from '@/app/components/JobDetails';
 import { chooseResponse, closeJob } from '../../actions';
@@ -19,6 +20,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const { m } = await searchParams;
   const { profile } = await requireProfile(`/account/klus/${id}`, 'particulier');
   const client = db();
+  await expireUnpaidLeads();
   const { data: job } = await client.from('jobs').select('*').eq('id', id).maybeSingle();
   if (!job || (job.customer_id !== profile.id && profile.role !== 'admin')) notFound();
 
@@ -28,7 +30,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
     .eq('job_id', id)
     .order('created_at', { ascending: true });
 
-  const chosenCount = (responses ?? []).filter((r: any) => r.status === 'chosen').length;
+  const chosenCount = (responses ?? []).filter((r: any) => r.status === 'chosen' || r.status === 'awaiting_payment').length;
   const canChoose = job.status === 'open' && chosenCount < MAX_CHOSEN_PER_JOB;
 
   return (
@@ -59,8 +61,8 @@ export default async function Page({ params, searchParams }: { params: Promise<{
             Reacties van schilders <span className="muted">({responses?.length ?? 0})</span>
           </h2>
           <p className="small muted">
-            Kies maximaal {MAX_CHOSEN_PER_JOB} schilders. Pas als je een schilder kiest, wisselen jullie contactgegevens uit.
-            Je hebt er nu {chosenCount} gekozen.
+            Kies maximaal {MAX_CHOSEN_PER_JOB} schilders. Kies je een schilder, dan bevestigt hij binnen {PAY_WINDOW_HOURS} uur en
+            wisselen jullie daarna contactgegevens uit. Kiezen is gratis en verplicht je tot niets. Je hebt er nu {chosenCount} gekozen.
           </p>
 
           {!responses || responses.length === 0 ? (
@@ -102,10 +104,18 @@ export default async function Page({ params, searchParams }: { params: Promise<{
                       <a href={`mailto:${p?.profiles?.email}`}>{p?.profiles?.email}</a>
                       {p?.website && <> · <a href={p.website} target="_blank" rel="noreferrer">website</a></>}
                     </div>
+                  ) : r.status === 'awaiting_payment' ? (
+                    <div className="alert alert-info">
+                      <strong>Gekozen.</strong> We hebben {p?.company_name} laten weten dat je met hem in contact wilt. Zodra hij bevestigt
+                      (uiterlijk {deadline(r.selected_at)}), zien jullie hier elkaars contactgegevens en krijg je een mail.
+                    </div>
                   ) : r.status === 'refunded' ? (
                     <span className="badge">Niet meer beschikbaar</span>
+                  ) : r.status === 'expired' && !canChoose ? (
+                    <span className="badge">Niet bevestigd</span>
                   ) : canChoose ? (
                     <form action={chooseResponse}>
+                      {r.status === 'expired' && <p className="small muted" style={{ marginTop: 0 }}>Deze schilder heeft eerder niet op tijd bevestigd. Je kunt hem opnieuw kiezen.</p>}
                       <input type="hidden" name="response_id" value={r.id} />
                       <input type="hidden" name="job_id" value={job.id} />
                       <button className="btn">Kies deze schilder</button>
@@ -126,4 +136,9 @@ export default async function Page({ params, searchParams }: { params: Promise<{
         </div>
     </DashShell>
   );
+}
+
+function deadline(selectedAt: string | null) {
+  const d = new Date(new Date(selectedAt ?? Date.now()).getTime() + PAY_WINDOW_HOURS * 3600 * 1000);
+  return d.toLocaleString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Amsterdam' });
 }

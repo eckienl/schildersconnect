@@ -1,14 +1,13 @@
 import Link from 'next/link';
 import { publicStats } from '@/lib/stats';
-import { MATCH_COST, SIZE_CLASSES, WELCOME_CREDITS, WELCOME_LIMIT, eur, matchPriceEx } from '@/lib/config';
-import { welcomeLeft } from '@/lib/stats';
+import { LEAD_PRICE_CENTS, PAY_WINDOW_HOURS, eur, exVat, leadPriceText } from '@/lib/config';
 import { Icon } from '../components/Icon';
 import { Pricing } from '../components/Pricing';
 
 export const dynamic = 'force-dynamic';
 
 export default async function Page() {
-  const [stats, left] = await Promise.all([publicStats(), welcomeLeft()]);
+  const stats = await publicStats();
   return (
     <>
       <section className="hero">
@@ -18,7 +17,7 @@ export default async function Page() {
             Reageer gratis.<br />Betaal alleen als de klant <span className="accent">jou kiest</span>.
           </h1>
           <p className="lead" style={{ maxWidth: 640, opacity: 0.9 }}>
-            Geen abonnement, geen vaste maandlasten en geen dure leads die nergens op uitlopen. Nu {stats.openJobs} open
+            Geen abonnement, geen tegoed vooraf en één vaste prijs per lead: {eur(exVat(LEAD_PRICE_CENTS))} excl. btw. Nu {stats.openJobs} open
             opdrachten in Nederland.
           </p>
           <div className="row" style={{ marginTop: 22 }}>
@@ -32,9 +31,9 @@ export default async function Page() {
           <div className="grid grid-4">
             {[
               ['user', 'Aanmelden', 'Account aanmaken en je bedrijfsgegevens invullen: KvK, verzekering, werkgebied.'],
-              ['shield', 'Wij screenen', `Binnen 2 werkdagen gecontroleerd. De eerste ${WELCOME_LIMIT} schilders krijgen ${WELCOME_CREDITS} gratis credits, genoeg voor een eerste match (nog ${left} plekken).`],
+              ['shield', 'Wij screenen', 'Binnen 2 werkdagen gecontroleerd op KvK en verzekering. Daarna zie je alle opdrachten.'],
               ['chat', 'Gratis reageren', 'Reageer op opdrachten met een bericht en prijsindicatie. Zoveel als je wilt.'],
-              ['handshake', 'Match', 'Kiest de klant jou? Dan gaan er credits af en krijg je direct zijn contactgegevens.'],
+              ['handshake', 'Lead', `Kiest de klant jou? Bevestig binnen ${PAY_WINDOW_HOURS} uur met een iDEAL-betaling van ${leadPriceText()} en je krijgt direct zijn contactgegevens.`],
             ].map(([icon, title, text], i) => (
               <div key={title} className="card">
                 <div className="row" style={{ gap: 10, marginBottom: 8 }}>
@@ -50,26 +49,16 @@ export default async function Page() {
       </section>
       <section className="section band">
         <div className="container">
-          <h2 className="center">Wat kost een match?</h2>
+          <h2 className="center">Wat kost het?</h2>
           <p className="center muted" style={{ maxWidth: 680, margin: '0 auto 28px' }}>
-            De klant betaalt niets en bepaalt de prijs niet. Wij bepalen de klusgrootte op basis van de opdracht zelf: soort werk,
-            aantal m², binnen of buiten, staat van het werk en steiger. Geeft de klant een hoger budget op, dan telt dat. De matchprijs
-            zie je bij elke opdracht vóórdat je reageert, in credits én in euro's, met de uitleg erbij.
+            Eén prijs voor elke klus, klein of groot: {leadPriceText()} per lead. Een lead is een klant die jou zelf heeft gekozen
+            uit de reacties, niet een adres dat ook naar vijf anderen gaat. Per opdracht kiest een klant maximaal 3 schilders.
           </p>
-          <div className="grid grid-4" style={{ maxWidth: 1100, margin: '0 auto 36px' }}>
-            {SIZE_CLASSES.map((c) => [c.name, c.range, MATCH_COST[c.id]]).map(([name, range, cost]) => (
-              <div key={name as string} className="card center">
-                <div className="muted small">{name} · {range}</div>
-                <div style={{ fontSize: '2rem', fontWeight: 800 }}>{cost} credits</div>
-                <div className="muted small">= {eur(matchPriceEx(cost as number))} excl. btw per match</div>
-              </div>
-            ))}
-          </div>
-          <Pricing welcomeLeft={left} />
+          <Pricing />
           <p className="small muted center" style={{ marginTop: 16 }}>
-            Een match betekent dat je de contactgegevens van de klant krijgt. Of je de opdracht krijgt, hangt af van jouw offerte en het
-            gesprek met de klant; dat kan SchildersConnect niet garanderen. Credits krijg je terug als de klant nep of onbereikbaar
-            blijkt, of als de opdracht duidelijk niet klopt met het opgegeven budget.
+            Een lead betekent dat je de contactgegevens krijgt van een klant die jou koos. Of je de opdracht krijgt, hangt af van jouw
+            offerte en het gesprek met de klant; dat kan SchildersConnect niet garanderen. Je krijgt je geld terug als de klant nep of
+            onbereikbaar blijkt, of als de opdracht duidelijk niet klopt met de omschrijving.
           </p>
         </div>
       </section>

@@ -2,7 +2,6 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { requireProfile } from '@/lib/session';
 import { db } from '@/lib/supabase/admin';
-import { CREDIT_PRICE_EX, eur } from '@/lib/config';
 import { painterMenu } from '@/lib/menus';
 import { Flash } from '@/app/components/Flash';
 import { DashShell } from '@/app/components/DashShell';
@@ -23,7 +22,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
       ['Account aangemaakt', true],
       ['Bedrijfsgegevens ingevuld', true],
       ['Controle door SchildersConnect', false],
-      ['Toegang tot opdrachten (eerste 50: 25 welkomstcredits)', false],
+      ['Toegang tot opdrachten: gratis reageren', false],
     ];
     return (
       <DashShell title="Schildersaccount" icon="roller" menu={menu} active="/schilder">
@@ -78,6 +77,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
   const responded = new Set((mine ?? []).map((r: any) => r.job_id));
   const fresh = (jobs ?? []).filter((j: any) => !responded.has(j.id));
   const matches = (mine ?? []).filter((r: any) => r.status === 'chosen').length;
+  const waiting = (mine ?? []).filter((r: any) => r.status === 'awaiting_payment').length;
 
   return (
     <DashShell title="Schildersaccount" icon="roller" menu={menu} active="/schilder">
@@ -86,21 +86,27 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
           <div className="muted small">Dashboard</div>
           <h1>{painter.company_name}</h1>
         </div>
-        <Link href="/schilder/credits" className="btn btn-sm"><Icon name="coins" size={16} /> Credits kopen</Link>
+        <Link href="/schilder/opdrachten" className="btn btn-sm"><Icon name="list" size={16} /> Opdrachten bekijken</Link>
       </div>
       <div className="stack">
         <Flash code={sp.m} />
+        {waiting > 0 && (
+          <div className="alert alert-warn">
+            <strong>{waiting === 1 ? 'Een klant heeft' : `${waiting} klanten hebben`} jou gekozen.</strong> Bevestig binnen 48 uur om de contactgegevens te krijgen.{' '}
+            <Link href="/schilder/betalingen">Bekijk en bevestig</Link>
+          </div>
+        )}
         <div className="grid grid-3">
-          <div className="stat"><div className="num">{painter.credits}</div><div className="lbl">Credits (waarde {eur(painter.credits * CREDIT_PRICE_EX)} excl. btw)</div></div>
+          <div className="stat"><div className="num">{waiting}</div><div className="lbl">Wachten op jouw bevestiging</div></div>
           <div className="stat"><div className="num">{mine?.length ?? 0}</div><div className="lbl">Reacties verstuurd (gratis)</div></div>
-          <div className="stat"><div className="num">{matches}</div><div className="lbl">Matches: klanten die jou kozen</div></div>
+          <div className="stat"><div className="num">{matches}</div><div className="lbl">Leads: klanten met wie je contact hebt</div></div>
         </div>
         <div className="row between" style={{ marginTop: 18 }}>
           <h2 style={{ fontSize: '1.2rem', margin: 0 }}>Nieuwste opdrachten</h2>
           <Link href="/schilder/opdrachten" className="link-arrow">Alle {fresh.length} opdrachten <Icon name="arrow" size={16} /></Link>
         </div>
         {fresh.length === 0 ? (
-          <div className="empty">Er staan op dit moment geen nieuwe opdrachten voor je klaar. Je credits blijven gewoon staan.</div>
+          <div className="empty">Er staan op dit moment geen nieuwe opdrachten voor je klaar. Je betaalt niets zolang er niets gebeurt.</div>
         ) : (
           <div className="list">{fresh.slice(0, 5).map((j: any) => <JobRow key={j.id} job={j} />)}</div>
         )}

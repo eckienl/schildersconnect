@@ -32,3 +32,11 @@ export async function createPayment(opts: { amountCents: number; description: st
 export async function getPayment(id: string) {
   return call(`/payments/${encodeURIComponent(id)}`) as Promise<{ id: string; status: string; metadata?: { purchaseId?: string } }>;
 }
+
+/** Refunds (part of) a payment. `amountCents` incl. VAT. Mollie pays it back to the account the payment came from. */
+export async function refundPayment(paymentId: string, amountCents: number, description: string) {
+  return call(`/payments/${encodeURIComponent(paymentId)}/refunds`, {
+    method: 'POST',
+    body: JSON.stringify({ amount: { currency: 'EUR', value: (amountCents / 100).toFixed(2) }, description }),
+  }) as Promise<{ id: string; status: string }>;
+}

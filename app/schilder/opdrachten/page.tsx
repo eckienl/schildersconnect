@@ -33,7 +33,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ r
   return (
     <DashShell title="Schildersaccount" icon="roller" menu={await painterMenu(painter)} active="/schilder/opdrachten">
       <div className="dash-head"><h1>Beschikbare opdrachten</h1></div>
-      <p className="muted">Reageren is gratis. Je betaalt de matchprijs pas als de klant jou kiest.</p>
+      <p className="muted">Reageren is gratis. Je betaalt alleen als de klant jou kiest: één vaste prijs per lead.</p>
       <div className="chips" style={{ marginBottom: 18 }}>
         <Link href={q({ regio: sp.regio === '1' ? undefined : '1' })} className="chip" style={sp.regio === '1' ? { borderColor: 'var(--orange)', color: 'var(--orange-dark)' } : undefined}>
           Alleen mijn regio ({painter.postcode.slice(0, 2)}..)
@@ -44,7 +44,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ r
         ))}
       </div>
       {jobs.length === 0 ? (
-        <div className="empty">Geen opdrachten met deze filters. Je credits blijven gewoon staan.</div>
+        <div className="empty">Geen opdrachten met deze filters.</div>
       ) : (
         <div className="list">{jobs.map((j: any) => <JobRow key={j.id} job={j} />)}</div>
       )}

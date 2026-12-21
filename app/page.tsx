@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { publicStats } from '@/lib/stats';
-import { matchCostSummary } from '@/lib/config';
-import { welcomeLeft } from '@/lib/stats';
+import { leadPriceText } from '@/lib/config';
 import { Pricing } from './components/Pricing';
 import { Icon } from './components/Icon';
 import { Flash } from './components/Flash';
@@ -169,14 +168,14 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
         <div className="container">
           <div className="section-head">
             <div>
-              <h2>Credits voor schilders</h2>
-              <p className="muted" style={{ margin: 0 }}>Geen abonnement. Reageren is gratis; je betaalt alleen als een klant jou kiest. Credits vervallen nooit.</p>
+              <h2>Voor schilders: betaal alleen voor een klant die jou kiest</h2>
+              <p className="muted" style={{ margin: 0 }}>Geen abonnement en geen tegoed. Reageren is gratis; kiest een klant jou, dan betaal je {leadPriceText()}.</p>
             </div>
             <Link href="/voor-schilders" className="link-arrow">Zo werkt het voor schilders <Icon name="arrow" size={18} /></Link>
           </div>
-          <Pricing welcomeLeft={await welcomeLeft()} />
+          <Pricing />
           <p className="small muted center" style={{ marginTop: 14 }}>
-            Alle prijzen excl. btw. Een match kost {matchCostSummary().join(', ')}. Een match betekent contact met de klant, geen gegarandeerde opdracht.
+            Een lead betekent contact met een klant die jou koos, geen gegarandeerde opdracht.
           </p>
         </div>
       </section>

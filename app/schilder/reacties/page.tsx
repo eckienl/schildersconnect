@@ -12,7 +12,7 @@ export default async function Page() {
   if (!painter || painter.status !== 'approved') redirect('/schilder');
   const { data } = await db()
     .from('responses')
-    .select('id, job_id, status, created_at, credits_charged, jobs(title, city, match_cost, status)')
+    .select('id, job_id, status, created_at, jobs(title, city, status)')
     .eq('painter_id', painter.id)
     .order('created_at', { ascending: false });
 
@@ -29,14 +29,18 @@ export default async function Page() {
                 <h3>{r.jobs?.title}</h3>
                 <div className="meta"><span>{r.jobs?.city}</span><span>Gereageerd {new Date(r.created_at).toLocaleDateString('nl-NL')}</span></div>
               </div>
-              {r.status === 'chosen' ? (
-                <span className="badge badge-green">Gekozen · {r.credits_charged} credits · contactgegevens beschikbaar</span>
+              {r.status === 'awaiting_payment' ? (
+                <span className="badge badge-orange">Klant kiest jou · bevestig binnen 48 uur</span>
+              ) : r.status === 'chosen' ? (
+                <span className="badge badge-green">Contactgegevens beschikbaar</span>
               ) : r.status === 'refunded' ? (
-                <span className="badge">Teruggeboekt</span>
+                <span className="badge">Terugbetaald</span>
+              ) : r.status === 'expired' ? (
+                <span className="badge">Niet op tijd bevestigd</span>
               ) : r.jobs?.status !== 'open' ? (
                 <span className="badge">Opdracht gesloten</span>
               ) : (
-                <span className="badge badge-yellow">Wacht op klant · bij match {r.jobs?.match_cost} credits</span>
+                <span className="badge badge-yellow">Wacht op klant · gratis tot de klant jou kiest</span>
               )}
             </Link>
           ))}

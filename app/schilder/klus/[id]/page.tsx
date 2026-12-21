@@ -2,142 +2,165 @@ import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import { requireProfile } from '@/lib/session';
 import { db } from '@/lib/supabase/admin';
-import { budgetLabel, euro, sizeForJob, sizeLabel } from "@/lib/budget";
-import { CREDIT_PRICE_EX, eur, matchPriceEx } from '@/lib/config';
+import { budgetLabel } from '@/lib/budget';
+import { PAY_WINDOW_HOURS, leadPriceText } from '@/lib/config';
+import { expireUnpaidLeads } from '@/lib/leads';
+import { syncMolliePayment } from '@/lib/payments';
 import { Flash } from '@/app/components/Flash';
 import { DashShell } from '@/app/components/DashShell';
 import { Icon } from '@/app/components/Icon';
 import { painterMenu } from '@/lib/menus';
 import { JobDetails } from '@/app/components/JobDetails';
-import { reportMatch, respond } from '../../actions';
+import { payLead, reportMatch, respond } from '../../actions';
 
 export const dynamic = 'force-dynamic';
 
-export default async function Page({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ m?: string }> }) {
+export default async function Page({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ m?: string; betaling?: string }> }) {
   const { id } = await params;
-  const { m } = await searchParams;
+  const { m, betaling } = await searchParams;
   const { painter } = await requireProfile(`/schilder/klus/${id}`, 'schilder');
   if (!painter || painter.status !== 'approved') redirect('/schilder');
   const client = db();
+
+  // Back from iDEAL: ask Mollie directly, so the contact details show up right away (the webhook may be a few seconds late).
+  if (betaling) {
+    const { data: purchase } = await client.from('purchases').select('id, status, mollie_payment_id').eq('id', betaling).eq('painter_id', painter.id).maybeSingle();
+    if (purchase?.mollie_payment_id && purchase.status !== 'paid') {
+      const status = await syncMolliePayment(purchase.mollie_payment_id).catch(() => 'unknown');
+      redirect(`/schilder/klus/${id}?m=${status === 'paid' ? 'lead_betaald' : status === 'cancelled' ? 'betaling_mislukt' : 'betaling_wacht'}`);
+    }
+    redirect(`/schilder/klus/${id}?m=${purchase?.status === 'paid' ? 'lead_betaald' : 'betaling_wacht'}`);
+  }
+
+  await expireUnpaidLeads();
   const { data: job } = await client.from('jobs').select('*, profiles(full_name, phone, email)').eq('id', id).maybeSingle();
   if (!job || job.status === 'removed') notFound();
   const { data: mine } = await client.from('responses').select('*').eq('job_id', id).eq('painter_id', painter.id).maybeSingle();
-  const enough = painter.credits >= job.match_cost;
+  const { data: invoice } = mine
+    ? await client.from('purchases').select('id, invoice_number').eq('response_id', mine.id).eq('kind', 'lead').in('status', ['paid', 'refunded']).maybeSingle()
+    : { data: null };
 
   return (
     <DashShell title="Schildersaccount" icon="roller" menu={await painterMenu(painter)} active="/schilder/opdrachten">
-        <Link href="/schilder/opdrachten" className="back"><Icon name="back" size={16} /> Beschikbare opdrachten</Link>
-        <div className="dash-head">
-          <div>
-            <h1>{job.title}</h1>
-            <div className="meta"><span>{job.city}</span><span>Geplaatst {new Date(job.created_at).toLocaleDateString('nl-NL')}</span></div>
-          </div>
-          <div style={{ textAlign: 'right' }}>
-            <div className="small muted">{budgetLabel(job).startsWith('Richtprijs') ? 'Richtprijs klant' : 'Budget klant'}</div>
-            <strong>{budgetLabel(job).replace(/^(Budget|Richtprijs klant): /, '')}</strong>
-            <div className="small muted">Matchprijs: {job.match_cost} credits ({eur(matchPriceEx(job.match_cost))} excl. btw)</div>
-          </div>
+      <Link href="/schilder/opdrachten" className="back"><Icon name="back" size={16} /> Beschikbare opdrachten</Link>
+      <div className="dash-head">
+        <div>
+          <h1>{job.title}</h1>
+          <div className="meta"><span>{job.city}</span><span>Geplaatst {new Date(job.created_at).toLocaleDateString('nl-NL')}</span></div>
         </div>
-        <div className="stack">
-          <Flash code={m} />
-          <div className="card"><JobDetails job={job} showFullPostcode={mine?.status === 'chosen'} /></div>
-          <MatchPriceExplainer job={job} />
+        <div style={{ textAlign: 'right' }}>
+          <div className="small muted">{budgetLabel(job).startsWith('Richtprijs') ? 'Richtprijs klant' : 'Budget klant'}</div>
+          <strong>{budgetLabel(job).replace(/^(Budget|Richtprijs klant): /, '')}</strong>
+          <div className="small muted">Lead: {leadPriceText()}, alleen als de klant jou kiest</div>
+        </div>
+      </div>
+      <div className="stack">
+        <Flash code={m} />
 
-          {mine ? (
-            <div className="card">
-              <h3>Jouw reactie</h3>
-              <p style={{ whiteSpace: 'pre-wrap' }}>{mine.message}</p>
-              {mine.price_indication && <p className="small muted">Prijsindicatie: {mine.price_indication}</p>}
-              {mine.status === 'chosen' ? (
-                <div className="alert alert-success">
-                  <strong>De klant heeft jou gekozen!</strong> Er zijn {mine.credits_charged} credits afgeschreven. Neem contact op met{' '}
-                  {job.profiles?.full_name}: <a href={`tel:${job.profiles?.phone}`}>{job.profiles?.phone}</a> ·{' '}
-                  <a href={`mailto:${job.profiles?.email}`}>{job.profiles?.email}</a>. Adres: {job.postcode} {job.city}.
+        {mine?.status === 'awaiting_payment' && (
+          <div className="card" style={{ borderColor: 'var(--orange)', borderWidth: 2 }}>
+            <span className="badge badge-orange">De klant kiest jou</span>
+            <h2 style={{ fontSize: '1.4rem', margin: '10px 0 6px' }}>Bevestig en ontvang de contactgegevens</h2>
+            <p style={{ margin: '0 0 14px' }}>
+              {job.profiles?.full_name?.split(' ')[0] ?? 'De klant'} wil met jou in contact komen. Betaal de lead van <strong>{leadPriceText()}</strong> via
+              iDEAL en je ziet direct naam, telefoonnummer, e-mail en adres. Bevestig uiterlijk <strong>{deadline(mine.selected_at)}</strong>; daarna
+              vervalt de keuze. Een lead is contact met een klant die jou koos, geen gegarandeerde opdracht.
+            </p>
+            <form action={payLead}>
+              <input type="hidden" name="response_id" value={mine.id} />
+              <button className="btn btn-lg">Bevestigen en betalen met iDEAL</button>
+            </form>
+            <p className="small muted" style={{ margin: '12px 0 0' }}>Je ontvangt direct een factuur. Blijkt de klant nep of onbereikbaar, dan krijg je het bedrag terug.</p>
+          </div>
+        )}
+
+        {mine?.status === 'chosen' && (
+          <div className="alert alert-success">
+            <strong>Contact met de klant.</strong> {job.profiles?.full_name}: <a href={`tel:${job.profiles?.phone}`}>{job.profiles?.phone}</a> ·{' '}
+            <a href={`mailto:${job.profiles?.email}`}>{job.profiles?.email}</a> · {job.postcode} {job.city}. Neem snel contact op.
+            {invoice && <> <Link href={`/factuur/${invoice.id}`}>Factuur {invoice.invoice_number}</Link></>}
+          </div>
+        )}
+
+        <div className="card"><JobDetails job={job} showFullPostcode={mine?.status === 'chosen'} /></div>
+
+        {mine ? (
+          <div className="card">
+            <h3>Jouw reactie</h3>
+            <p style={{ whiteSpace: 'pre-wrap' }}>{mine.message}</p>
+            {mine.price_indication && <p className="small muted">Prijsindicatie: {mine.price_indication}</p>}
+
+            {mine.status === 'sent' && (
+              <div className="alert alert-info">Wacht op de klant. Je betaalt alleen als de klant jou kiest: {leadPriceText()}.</div>
+            )}
+            {mine.status === 'expired' && (
+              <div className="alert alert-info">De klant had jou gekozen, maar je hebt niet binnen {PAY_WINDOW_HOURS} uur bevestigd. De klant kan je opnieuw kiezen.</div>
+            )}
+            {mine.status === 'refunded' && (
+              <div className="alert alert-info">Deze lead is terugbetaald; je ontvangt een creditnota in je betalingen.</div>
+            )}
+            {mine.status === 'chosen' && (
+              mine.report_status ? (
+                <div className="alert alert-info" style={{ marginTop: 12 }}>
+                  Je melding ({mine.report_reason}) is {mine.report_status === 'open' ? 'in behandeling' : mine.report_status === 'teruggeboekt' ? 'toegekend: het bedrag is teruggestort' : 'beoordeeld en niet toegekend'}.
                 </div>
-              ) : null}
-              {mine.status === 'chosen' && (
-                mine.report_status ? (
-                  <div className="alert alert-info" style={{ marginTop: 12 }}>
-                    Je melding ({mine.report_reason}) is {mine.report_status === 'open' ? 'in behandeling' : mine.report_status === 'teruggeboekt' ? 'toegekend: de credits zijn teruggeboekt' : 'beoordeeld en niet toegekend'}.
-                  </div>
-                ) : (
-                  <details style={{ marginTop: 12 }}>
-                    <summary className="link-arrow" style={{ cursor: 'pointer' }}>Probleem met deze match melden</summary>
-                    <form action={reportMatch} className="form" style={{ marginTop: 12 }}>
-                      <input type="hidden" name="response_id" value={mine.id} />
-                      <input type="hidden" name="job_id" value={job.id} />
-                      <div className="field">
-                        <label htmlFor="reason">Wat is er aan de hand?</label>
-                        <select id="reason" name="reason" required defaultValue="">
-                          <option value="" disabled>Kies…</option>
-                          <option>Klant is na 3 pogingen onbereikbaar</option>
-                          <option>Contactgegevens kloppen niet</option>
-                          <option>Nepaanvraag of geen echte opdracht</option>
-                          <option>Opdracht klopt duidelijk niet met het opgegeven budget</option>
-                        </select>
-                      </div>
-                      <div className="field">
-                        <label htmlFor="note">Toelichting</label>
-                        <textarea id="note" name="note" placeholder="Wanneer heb je contact gezocht, wat klopt er niet?" />
-                      </div>
-                      <p className="small muted" style={{ margin: 0 }}>Niet gekozen worden na een offerte is geen reden voor terugboeken: een match is contact, geen gegarandeerde opdracht.</p>
-                      <button className="btn btn-ghost">Melding versturen</button>
-                    </form>
-                  </details>
-                )
-              )}
-              {mine.status === 'refunded' && (
-                <div className="alert alert-info">Deze match is teruggeboekt; de credits staan weer op je account.</div>
-              )}
-              {mine.status === 'sent' && (
-                <div className="alert alert-info">Wacht op de klant. Je betaalt pas als de klant jou kiest ({job.match_cost} credits).</div>
-              )}
-            </div>
-          ) : job.status !== 'open' ? (
-            <div className="alert alert-info">Deze klus is gesloten.</div>
-          ) : (
-            <div className="card">
-              <h3>Reageer gratis</h3>
-              <p className="small muted">
-                Kiest de klant jou, dan worden er <strong>{job.match_cost} credits</strong> afgeschreven en krijgen jullie elkaars
-                contactgegevens. Een match is contact met de klant, geen gegarandeerde opdracht. Telefoonnummers, e-mailadressen en links worden uit je bericht gefilterd; contact buiten het platform om vóór een match is niet toegestaan.
-              </p>
-              {!enough && (
-                <div className="alert alert-warn" style={{ marginBottom: 12 }}>
-                  Je hebt {painter.credits} credits; voor deze klus heb je er minimaal {job.match_cost} nodig.{' '}
-                  <Link href="/schilder/credits">Credits kopen</Link>
-                </div>
-              )}
-              <form action={respond} className="form">
-                <input type="hidden" name="job_id" value={job.id} />
-                <div className="field">
-                  <label htmlFor="message">Je bericht aan de klant</label>
-                  <textarea id="message" name="message" minLength={20} maxLength={1500} required placeholder="Stel jezelf kort voor, hoe je het zou aanpakken en wanneer je kunt beginnen." />
-                </div>
-                <div className="field">
-                  <label htmlFor="price_indication">Prijsindicatie (optioneel)</label>
-                  <input id="price_indication" name="price_indication" type="text" maxLength={60} placeholder="Bijv. € 1.450 incl. btw, of € 32 per m²" />
-                </div>
-                <button className="btn btn-lg" disabled={!enough}>Reactie versturen</button>
-              </form>
-            </div>
-          )}
-        </div>
+              ) : (
+                <details style={{ marginTop: 12 }}>
+                  <summary className="link-arrow" style={{ cursor: 'pointer' }}>Probleem met deze lead melden</summary>
+                  <form action={reportMatch} className="form" style={{ marginTop: 12 }}>
+                    <input type="hidden" name="response_id" value={mine.id} />
+                    <input type="hidden" name="job_id" value={job.id} />
+                    <div className="field">
+                      <label htmlFor="reason">Wat is er aan de hand?</label>
+                      <select id="reason" name="reason" required defaultValue="">
+                        <option value="" disabled>Kies…</option>
+                        <option>Klant is na 3 pogingen onbereikbaar</option>
+                        <option>Contactgegevens kloppen niet</option>
+                        <option>Nepaanvraag of geen echte opdracht</option>
+                        <option>Opdracht klopt duidelijk niet met de omschrijving</option>
+                      </select>
+                    </div>
+                    <div className="field">
+                      <label htmlFor="note">Toelichting</label>
+                      <textarea id="note" name="note" placeholder="Wanneer heb je contact gezocht, wat klopt er niet?" />
+                    </div>
+                    <p className="small muted" style={{ margin: 0 }}>Niet gekozen worden na een offerte is geen reden voor terugbetaling: een lead is contact, geen gegarandeerde opdracht.</p>
+                    <button className="btn btn-ghost">Melding versturen</button>
+                  </form>
+                </details>
+              )
+            )}
+          </div>
+        ) : job.status !== 'open' ? (
+          <div className="alert alert-info">Deze klus is gesloten.</div>
+        ) : (
+          <div className="card">
+            <h3>Reageer gratis</h3>
+            <p className="small muted">
+              Reageren kost niets. Kiest de klant jou, dan bevestig je met een betaling van <strong>{leadPriceText()}</strong> en krijgen jullie
+              elkaars contactgegevens. Telefoonnummers, e-mailadressen en links worden uit je bericht gefilterd; contact buiten het platform om
+              vóór een keuze van de klant is niet toegestaan.
+            </p>
+            <form action={respond} className="form">
+              <input type="hidden" name="job_id" value={job.id} />
+              <div className="field">
+                <label htmlFor="message">Je bericht aan de klant</label>
+                <textarea id="message" name="message" minLength={20} maxLength={1500} required placeholder="Stel jezelf kort voor, hoe je het zou aanpakken en wanneer je kunt beginnen." />
+              </div>
+              <div className="field">
+                <label htmlFor="price_indication">Prijsindicatie (optioneel)</label>
+                <input id="price_indication" name="price_indication" type="text" maxLength={60} placeholder="Bijv. € 1.450 incl. btw, of € 32 per m²" />
+              </div>
+              <button className="btn btn-lg">Reactie versturen</button>
+            </form>
+          </div>
+        )}
+      </div>
     </DashShell>
   );
 }
 
-function MatchPriceExplainer({ job }: { job: any }) {
-  const s = sizeForJob(job);
-  const label = sizeLabel(job.size_class);
-  return (
-    <div className="card-flat small">
-      <strong>Waarom {job.match_cost} credits ({eur(matchPriceEx(job.match_cost))} excl. btw)?</strong>
-      <p className="muted" style={{ margin: '6px 0 0' }}>
-        Op basis van de opdracht ({job.job_type.toLowerCase()}, ca. {job.surface_m2} m²{job.condition && job.condition !== 'Weet ik niet' ? `, ${job.condition.toLowerCase()}` : ''}) schatten wij de klus op ongeveer {euro(s.estimate)}.
-        {' '}{budgetLabel(job)}. De hoogste van de twee bepaalt de klusgrootte: <strong>{label}</strong>.
-        {' '}1 credit kost {eur(CREDIT_PRICE_EX)} excl. btw (minder bij grotere bundels). Klopt de opdracht achteraf niet? Meld het na de match, dan corrigeren we de prijs.
-      </p>
-    </div>
-  );
+function deadline(selectedAt: string | null) {
+  const d = new Date(new Date(selectedAt ?? Date.now()).getTime() + PAY_WINDOW_HOURS * 3600 * 1000);
+  return d.toLocaleString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Amsterdam' });
 }

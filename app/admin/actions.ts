@@ -4,7 +4,8 @@ import { redirect } from 'next/navigation';
 import { db } from '@/lib/supabase/admin';
 import { getSession } from '@/lib/session';
 import { clean } from '@/lib/sanitize';
-import { MATCH_COST, WELCOME_CREDITS, WELCOME_LIMIT } from '@/lib/config';
+import { eur, inclVat } from '@/lib/config';
+import { MOLLIE_ENABLED, refundPayment } from '@/lib/mollie';
 import { sendMail } from '@/lib/mail';
 import { siteUrl } from '@/lib/site';
 import { mailPaid } from '@/lib/notify';
@@ -23,22 +24,13 @@ async function requireAdmin() {
 export async function approvePainter(formData: FormData) {
   await requireAdmin();
   const id = clean(formData.get('id'), 64);
-  const client = db();
-  // Welcome credits only for the first WELCOME_LIMIT painters (demo accounts excluded).
-  const { count } = await client.from('credit_transactions').select('id', { count: 'exact', head: true }).eq('reason', 'welkom').neq('note', 'Demo');
-  const welcome = (count ?? 0) < WELCOME_LIMIT;
-  if (welcome) {
-    await client.rpc('approve_painter', { p_painter: id }); // grants WELCOME_CREDITS once
-  } else {
-    await client.from('painters').update({ status: 'approved', approved_at: new Date().toISOString(), admin_note: '' }).eq('id', id);
-  }
+  await db().from('painters').update({ status: 'approved', approved_at: new Date().toISOString(), admin_note: '' }).eq('id', id);
   const c = await painterContact(id);
   await sendMail(c.email, 'Je aanmelding is goedgekeurd', `Welkom bij SchildersConnect, ${c.company ?? ''}!`,
-    `<p>Je aanmelding is goedgekeurd. Je kunt nu opdrachten bekijken en er gratis op reageren.${welcome ? ` Als een van de eerste ${WELCOME_LIMIT} schilders hebben we ${WELCOME_CREDITS} gratis credits op je account gezet, genoeg voor je eerste match.` : ''}</p>`,
+    `<p>Je aanmelding is goedgekeurd. Je kunt nu opdrachten bekijken en er gratis op reageren. Je betaalt alleen als een klant jou kiest.</p>`,
     { label: 'Bekijk opdrachten', url: `${await siteUrl()}/schilder/opdrachten` });
-  redirect(welcome ? '/admin?m=goedgekeurd' : '/admin?m=goedgekeurd_zonder_welkom');
+  redirect('/admin?m=goedgekeurd');
 }
-void WELCOME_CREDITS;
 
 export async function setPainterStatus(formData: FormData) {
   await requireAdmin();
@@ -78,19 +70,33 @@ export async function cancelPurchase(formData: FormData) {
   redirect('/admin?tab=aankopen&m=opgeslagen');
 }
 
+/** Pays a lead back: Mollie refunds the money, the lead is marked refunded and a credit note gets its own number. */
 export async function refundMatch(formData: FormData) {
   await requireAdmin();
   const id = clean(formData.get('id'), 64);
   const client = db();
-  const { data } = await client.rpc('refund_response', { p_response: id });
+  const { data: purchase } = await client.from('purchases').select('id, price_eur, mollie_payment_id, method').eq('response_id', id).eq('kind', 'lead').eq('status', 'paid').maybeSingle();
+
+  // First the money (if paid through Mollie); only when that worked do we change the records.
+  if (purchase?.mollie_payment_id && MOLLIE_ENABLED) {
+    try {
+      await refundPayment(purchase.mollie_payment_id, Math.round(purchase.price_eur * 1.21), 'Terugbetaling lead SchildersConnect');
+    } catch (e) {
+      console.error('[refund]', e);
+      redirect('/admin?tab=matches&m=terugbetaling_mislukt');
+    }
+  }
+  const { data } = await client.rpc('refund_lead', { p_response: id });
   if (data === 'ok') {
     await client.from('responses').update({ report_status: 'teruggeboekt' }).eq('id', id).neq('report_status', '');
-    const { data: r } = await client.from('responses').select('painter_id, credits_charged, jobs(title)').eq('id', id).maybeSingle();
+    const { data: r } = await client.from('responses').select('painter_id, jobs(title)').eq('id', id).maybeSingle();
     const x: any = r;
     if (x) {
       const c = await painterContact(x.painter_id);
-      await sendMail(c.email, 'Credits teruggeboekt', 'We hebben je credits teruggeboekt',
-        `<p>Voor de match op "${x.jobs?.title}" hebben we ${x.credits_charged} credits teruggezet op je account.</p>`);
+      const amount = purchase ? eur(inclVat(purchase.price_eur)) : '';
+      await sendMail(c.email, 'Lead terugbetaald', 'We hebben je betaling teruggestort',
+        `<p>Voor de lead "${x.jobs?.title}" storten we ${amount} terug${purchase?.method === 'ideal' ? ' op de rekening waarmee je betaalde (meestal binnen een paar werkdagen)' : ''}. De creditnota staat bij Betalingen.</p>`,
+        { label: 'Naar betalingen', url: `${await siteUrl()}/schilder/betalingen` });
     }
   }
   redirect(`/admin?tab=matches&m=${data === 'ok' ? 'teruggeboekt' : 'fout'}`);
@@ -106,17 +112,7 @@ export async function rejectReport(formData: FormData) {
   if (x) {
     const c = await painterContact(x.painter_id);
     await sendMail(c.email, 'Je melding is beoordeeld', 'Je melding is niet toegekend',
-      `<p>We hebben je melding over "${x.jobs?.title}" bekeken, maar zien geen reden om de credits terug te boeken. ${clean(formData.get('note'), 300)}</p>`);
+      `<p>We hebben je melding over "${x.jobs?.title}" bekeken, maar zien geen reden om het bedrag terug te betalen. ${clean(formData.get('note'), 300)}</p>`);
   }
   redirect('/admin?tab=matches&m=opgeslagen');
 }
-
-export async function setMatchCost(formData: FormData) {
-  await requireAdmin();
-  const size = clean(formData.get('size'), 10);
-  const costs: Record<string, number> = { ...MATCH_COST };
-  if (!(size in costs)) redirect('/admin?tab=klussen&m=fout');
-  await db().from('jobs').update({ size_class: size, match_cost: costs[size] }).eq('id', clean(formData.get('id'), 64));
-  redirect('/admin?tab=klussen&m=prijs_aangepast');
-}
-

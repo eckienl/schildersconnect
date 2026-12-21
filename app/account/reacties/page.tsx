@@ -33,7 +33,7 @@ export default async function Page() {
                   {r.price_indication && <span>Indicatie: {r.price_indication}</span>}
                 </div>
               </div>
-              {r.status === 'chosen' ? <span className="badge badge-green">Gekozen</span> : r.status === 'refunded' ? <span className="badge">Vervallen</span> : <span className="badge badge-orange">Nieuw</span>}
+              {r.status === 'chosen' ? <span className="badge badge-green">Contact gedeeld</span> : r.status === 'awaiting_payment' ? <span className="badge badge-yellow">Gekozen, wacht op bevestiging</span> : r.status === 'refunded' || r.status === 'expired' ? <span className="badge">Vervallen</span> : <span className="badge badge-orange">Nieuw</span>}
             </Link>
           ))}
         </div>

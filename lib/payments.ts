@@ -12,10 +12,15 @@ export async function syncMolliePayment(paymentId: string): Promise<'paid' | 'ca
   if (!MOLLIE_ENABLED || !paymentId.startsWith('tr_')) return 'unknown';
   const payment = await getPayment(paymentId);
   const client = db();
-  const { data: purchase } = await client.from('purchases').select('id, status').eq('mollie_payment_id', payment.id).maybeSingle();
+  let { data: purchase } = await client.from('purchases').select('id, status').eq('mollie_payment_id', payment.id).maybeSingle();
+  // A painter may have started a second payment for the same lead; the first one can still be paid.
+  if (!purchase && payment.metadata?.purchaseId) {
+    ({ data: purchase } = await client.from('purchases').select('id, status').eq('id', payment.metadata.purchaseId).maybeSingle());
+  }
   if (!purchase) return 'unknown';
   if (payment.status === 'paid') {
-    if (purchase.status === 'open') {
+    // 'cancelled' too: a lead that lapsed after 48 hours but was paid anyway is still honoured.
+    if (purchase.status === 'open' || purchase.status === 'cancelled') {
       const { data } = await client.rpc('confirm_purchase', { p_purchase: purchase.id });
       if (data === 'ok') await mailPaid(purchase.id);
     }

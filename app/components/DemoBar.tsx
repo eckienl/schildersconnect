@@ -21,7 +21,6 @@ export async function DemoBar() {
       <form action={demoReset}>
         <button className="demobar-reset" title="Zet alle demodata terug naar het begin">Reset demo</button>
       </form>
-      {painter && painter.status === 'approved' && <span className="demobar-credits">{painter.credits} credits</span>}
     </div>
   );
 }

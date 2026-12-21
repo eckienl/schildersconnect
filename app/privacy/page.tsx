@@ -18,13 +18,13 @@ export default function Page() {
       <h2>Waarvoor gebruiken we ze?</h2>
       <ul>
         <li>Om opdrachtgevers en schilders met elkaar in contact te brengen (uitvoering van de overeenkomst).</li>
-        <li>Om schilders te controleren, credits te verwerken en facturen te maken (wettelijke plicht en overeenkomst).</li>
-        <li>Om je e-mails te sturen over je opdracht, reacties, matches en betalingen.</li>
+        <li>Om schilders te controleren, betalingen te verwerken en facturen te maken (wettelijke plicht en overeenkomst).</li>
+        <li>Om je e-mails te sturen over je opdracht, reacties, leads en betalingen.</li>
       </ul>
       <h2>Met wie delen we ze?</h2>
       <p>
         Contactgegevens van een opdrachtgever worden alleen gedeeld met schilders die de opdrachtgever zelf kiest. Schilders zien
-        vóór een match alleen de plaats en de eerste cijfers van de postcode. We gebruiken verwerkers voor hosting (Vercel),
+        vóórdat de klant hem kiest alleen de plaats en de eerste cijfers van de postcode. We gebruiken verwerkers voor hosting (Vercel),
         database en opslag (Supabase, servers in de EU), betalingen (Mollie) en e-mail. Met hen sluiten we
         verwerkersovereenkomsten. We verkopen je gegevens nooit.
       </p>

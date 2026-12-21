@@ -2,13 +2,14 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getSession } from '@/lib/session';
 import { db } from '@/lib/supabase/admin';
-import { budgetLabel } from '@/lib/budget';
+import { budgetLabel, sizeLabel } from '@/lib/budget';
 import { adminMenu } from '@/lib/menus';
-import { MATCH_COST, SIZE_CLASSES, eur } from '@/lib/config';
+import { LEAD_PRICE_CENTS, eur, inclVat } from '@/lib/config';
+import { MOLLIE_ENABLED } from '@/lib/mollie';
+import { expireUnpaidLeads } from '@/lib/leads';
 import { DashShell } from '@/app/components/DashShell';
-import { outstandingPaidCredits } from '@/lib/liability';
 import { Flash } from '@/app/components/Flash';
-import { approvePainter, cancelPurchase, confirmPurchase, refundMatch, rejectReport, removeJob, setMatchCost, setPainterStatus } from './actions';
+import { approvePainter, cancelPurchase, confirmPurchase, refundMatch, rejectReport, removeJob, setPainterStatus } from './actions';
 
 export const dynamic = 'force-dynamic';
 
@@ -26,13 +27,18 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
   if (profile.role !== 'admin') redirect('/');
   const tab = ['schilders', 'klussen', 'aankopen', 'matches'].includes(sp.tab ?? '') ? sp.tab : 'schilders';
   const client = db();
+  await expireUnpaidLeads();
 
-  const [{ count: pendingCount }, { count: openPurchases }, { count: openJobs }] = await Promise.all([
+  const monthStart = new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString();
+  const [{ count: pendingCount }, { count: openJobs }, { data: month }, { count: reports }] = await Promise.all([
     client.from('painters').select('id', { count: 'exact', head: true }).in('status', ['pending']),
-    client.from('purchases').select('id', { count: 'exact', head: true }).eq('status', 'open'),
     client.from('jobs').select('id', { count: 'exact', head: true }).eq('status', 'open'),
+    client.from('purchases').select('price_eur, kind').in('status', ['paid', 'refunded']).gte('paid_at', monthStart),
+    client.from('responses').select('id', { count: 'exact', head: true }).eq('report_status', 'open'),
   ]);
-  const owed = await outstandingPaidCredits();
+  // Revenue this month excl. VAT: paid leads minus credit notes. A refunded lead counts, its credit note subtracts it again.
+  const revenue = (month ?? []).reduce((sum: number, p: any) => sum + p.price_eur, 0) / 100;
+  const leadsThisMonth = (month ?? []).filter((p: any) => p.kind === 'lead').length;
 
   let content: React.ReactNode = null;
 
@@ -60,7 +66,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
               <dt>Verzekerd</dt><dd>{p.insured ? 'Ja (opgegeven)' : 'Nee / niet opgegeven'}</dd>
               <dt>Website</dt><dd>{p.website ? <a href={p.website} target="_blank" rel="noreferrer">{p.website}</a> : '–'}</dd>
               <dt>Specialisaties</dt><dd>{p.specialties?.join(', ') || '–'}</dd>
-              <dt>Credits</dt><dd>{p.credits}</dd>
               {p.description && (<><dt>Omschrijving</dt><dd style={{ whiteSpace: 'pre-wrap' }}>{p.description}</dd></>)}
               {p.admin_note && (<><dt>Notitie</dt><dd>{p.admin_note}</dd></>)}
             </dl>
@@ -93,7 +98,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
       .limit(100);
     content = !data || data.length === 0 ? <div className="empty">Nog geen klussen.</div> : (
       <table className="table">
-        <thead><tr><th>Opdracht</th><th>Klant</th><th>Budget en matchprijs</th><th>Reacties</th><th>Status</th><th></th></tr></thead>
+        <thead><tr><th>Opdracht</th><th>Klant</th><th>Budget en grootte</th><th>Reacties</th><th>Status</th><th></th></tr></thead>
         <tbody>
           {data.map((j: any) => (
             <tr key={j.id}>
@@ -101,15 +106,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
               <td>{j.profiles?.full_name}<div className="small muted">{j.profiles?.email}</div></td>
               <td>
                 <div className="small">{budgetLabel(j)}</div>
-                <form action={setMatchCost} className="row" style={{ gap: 6, marginTop: 6 }}>
-                  <input type="hidden" name="id" value={j.id} />
-                  <select name="size" defaultValue={j.size_class} style={{ padding: '6px 8px', width: 'auto' }}>
-                    {SIZE_CLASSES.map((c) => <option key={c.id} value={c.id}>{c.name} · {MATCH_COST[c.id]} cr</option>)}
-                  </select>
-                  <button className="btn btn-ghost btn-sm">Opslaan</button>
-                </form>
+                <div className="small muted">Inschatting: {sizeLabel(j.size_class)}</div>
               </td>
-              <td>{j.responses?.length ?? 0} ({j.responses?.filter((r: any) => r.status === 'chosen').length ?? 0} gekozen)</td>
+              <td>{j.responses?.length ?? 0} ({j.responses?.filter((r: any) => r.status === 'chosen').length ?? 0} leads)</td>
               <td><span className="badge">{j.status}</span></td>
               <td>
                 <form action={removeJob}>
@@ -125,21 +124,32 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
   }
 
   if (tab === 'aankopen') {
-    const { data } = await client.from('purchases').select('*, painters(company_name, profiles(email))').order('created_at', { ascending: false }).limit(100);
-    content = !data || data.length === 0 ? <div className="empty">Nog geen aankopen.</div> : (
+    const { data } = await client
+      .from('purchases')
+      .select('*, painters(company_name, profiles(email)), responses(jobs(title))')
+      .order('created_at', { ascending: false })
+      .limit(100);
+    const KIND: Record<string, string> = { lead: 'Lead', credit: 'Creditnota', bundel: 'Creditbundel (oud)' };
+    const STATE: Record<string, [string, string]> = { paid: ['Betaald', 'badge-green'], open: ['Wacht op betaling', 'badge-orange'], cancelled: ['Geannuleerd', ''], refunded: ['Terugbetaald', ''] };
+    content = !data || data.length === 0 ? <div className="empty">Nog geen betalingen.</div> : (
       <>
-        <p className="small muted">Stuur de schilder een betaalverzoek (bijv. via een Tikkie of factuur). Bevestig hier zodra er betaald is; de credits worden dan direct bijgeschreven.</p>
+        <p className="small muted">
+          {MOLLIE_ENABLED
+            ? 'Betalingen via iDEAL worden automatisch verwerkt. Handmatig bevestigen is alleen nodig als iemand per bankoverschrijving betaalde.'
+            : 'iDEAL staat nog niet aan. Stuur de schilder een betaalverzoek (bijv. een Tikkie) en bevestig hier zodra er betaald is; de contactgegevens worden dan direct gedeeld.'}
+        </p>
         <table className="table">
-          <thead><tr><th>Datum</th><th>Schilder</th><th>Bundel</th><th>Status</th><th></th></tr></thead>
+          <thead><tr><th>Datum</th><th>Schilder</th><th>Omschrijving</th><th style={{ textAlign: 'right' }}>Incl. btw</th><th>Status</th><th></th></tr></thead>
           <tbody>
             {data.map((p: any) => (
               <tr key={p.id}>
                 <td>{new Date(p.created_at).toLocaleDateString('nl-NL')}</td>
                 <td>{p.painters?.company_name}<div className="small muted">{p.painters?.profiles?.email}</div></td>
-                <td>{p.bundle} · {eur(p.price_eur / 100)} excl. btw ({eur(Math.round(p.price_eur * 1.21) / 100)} incl.) · {p.credits} credits</td>
-                <td><span className={`badge ${p.status === 'paid' ? 'badge-green' : p.status === 'open' ? 'badge-orange' : ''}`}>{p.status}</span></td>
+                <td>{KIND[p.kind] ?? p.kind}{p.responses?.jobs?.title ? `: ${p.responses.jobs.title}` : ''}</td>
+                <td style={{ textAlign: 'right' }}>{eur(inclVat(p.price_eur))}</td>
+                <td><span className={`badge ${STATE[p.status]?.[1] ?? ''}`}>{STATE[p.status]?.[0] ?? p.status}</span></td>
                 <td>
-                  {p.status === 'paid' && <a href={`/factuur/${p.id}`} target="_blank" className="link-arrow">Factuur {p.invoice_number ?? ''}</a>}
+                  {(p.status === 'paid' || p.status === 'refunded') && p.invoice_number && <a href={`/factuur/${p.id}`} target="_blank" className="link-arrow">{p.kind === 'credit' ? 'Creditnota' : 'Factuur'} {p.invoice_number}</a>}
                   {p.status === 'open' && (
                     <div className="row">
                       <form action={confirmPurchase}><input type="hidden" name="id" value={p.id} /><button className="btn btn-green btn-sm">Betaald</button></form>
@@ -159,22 +169,22 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
     const { data } = await client
       .from('responses')
       .select('*, painters(company_name), jobs(title, city, profiles(full_name, phone))')
-      .in('status', ['chosen', 'refunded'])
-      .order('chosen_at', { ascending: false })
+      .in('status', ['awaiting_payment', 'chosen', 'refunded'])
+      .order('selected_at', { ascending: false, nullsFirst: false })
       .limit(100);
     const rows = (data ?? []).sort((a: any, b: any) => Number(b.report_status === 'open') - Number(a.report_status === 'open'));
-    content = rows.length === 0 ? <div className="empty">Nog geen matches.</div> : (
+    content = rows.length === 0 ? <div className="empty">Nog geen leads.</div> : (
       <>
-        <p className="small muted">Meldingen van schilders staan bovenaan. Controleer ze (bel eventueel de klant) en boek terug of wijs af. De schilder krijgt automatisch bericht.</p>
+        <p className="small muted">Meldingen van schilders staan bovenaan. Controleer ze (bel eventueel de klant) en betaal terug of wijs af. Terugbetalen stort {eur(inclVat(LEAD_PRICE_CENTS))} terug via Mollie en maakt een creditnota; de schilder krijgt automatisch bericht.</p>
         <table className="table">
-          <thead><tr><th>Datum</th><th>Klus</th><th>Schilder</th><th>Credits</th><th></th></tr></thead>
+          <thead><tr><th>Gekozen</th><th>Klus</th><th>Schilder</th><th>Status</th><th></th></tr></thead>
           <tbody>
             {rows.map((r: any) => (
               <tr key={r.id}>
-                <td>{r.chosen_at ? new Date(r.chosen_at).toLocaleDateString('nl-NL') : '–'}</td>
+                <td>{r.selected_at || r.chosen_at ? new Date(r.selected_at ?? r.chosen_at).toLocaleDateString('nl-NL') : '–'}</td>
                 <td>{r.jobs?.title}<div className="small muted">{r.jobs?.city} · {r.jobs?.profiles?.full_name} {r.jobs?.profiles?.phone}</div></td>
                 <td>{r.painters?.company_name}</td>
-                <td>{r.credits_charged}</td>
+                <td>{r.status === 'awaiting_payment' ? <span className="badge badge-orange">Wacht op betaling</span> : r.status === 'chosen' ? <span className="badge badge-green">Betaald</span> : <span className="badge">Terugbetaald</span>}</td>
                 <td>
                   {r.report_status === 'open' && (
                     <div className="alert alert-warn" style={{ marginBottom: 8, padding: '8px 10px' }}>
@@ -183,12 +193,12 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
                   )}
                   {r.status === 'chosen' ? (
                     <div className="row">
-                      <form action={refundMatch}><input type="hidden" name="id" value={r.id} /><button className="btn btn-ghost btn-sm">Terugboeken</button></form>
+                      <form action={refundMatch}><input type="hidden" name="id" value={r.id} /><button className="btn btn-ghost btn-sm">Terugbetalen</button></form>
                       {r.report_status === 'open' && (
                         <form action={rejectReport}><input type="hidden" name="id" value={r.id} /><button className="btn btn-red btn-sm">Melding afwijzen</button></form>
                       )}
                     </div>
-                  ) : <span className="badge">Teruggeboekt</span>}
+                  ) : null}
                   {r.report_status === 'afgewezen' && <span className="badge" style={{ marginLeft: 6 }}>Melding afgewezen</span>}
                 </td>
               </tr>
@@ -206,20 +216,11 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
       </div>
       <div className="stack">
         <Flash code={sp.m} />
-        <div className="grid grid-3">
+        <div className="grid grid-4">
           <div className="stat"><div className="num">{pendingCount ?? 0}</div><div className="lbl">Schilders wachten op controle</div></div>
           <div className="stat"><div className="num">{openJobs ?? 0}</div><div className="lbl">Open opdrachten</div></div>
-          <div className="stat"><div className="num">{openPurchases ?? 0}</div><div className="lbl">Openstaande aankopen</div></div>
-        </div>
-        <div className="stat" style={{ marginTop: 16 }}>
-          <div className="row between" style={{ alignItems: 'baseline', flexWrap: 'wrap', gap: 8 }}>
-            <div className="lbl">Openstaande gekochte credits (apart houden)</div>
-            <div className="num">{eur(owed.exVat)} <span className="muted small" style={{ fontWeight: 400 }}>excl. btw · {eur(owed.inclVat)} incl. btw</span></div>
-          </div>
-          <p className="muted small" style={{ margin: '6px 0 0' }}>
-            {owed.credits} ongebruikte gekochte credits bij {owed.painters} {owed.painters === 1 ? 'schilder' : 'schilders'}, tegen de prijs die ze ervoor
-            betaalden. Dit is het maximum dat je zou moeten terugbetalen als je stopt. Welkomstcredits en demo-accounts tellen niet mee.
-          </p>
+          <div className="stat"><div className="num">{reports ?? 0}</div><div className="lbl">Meldingen te beoordelen</div></div>
+          <div className="stat"><div className="num">{eur(revenue)}</div><div className="lbl">Omzet deze maand excl. btw ({leadsThisMonth} leads)</div></div>
         </div>
         <div className="table-wrap">{content}</div>
       </div>
