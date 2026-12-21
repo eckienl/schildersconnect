@@ -6,18 +6,8 @@ import { createJob, updateJob } from './actions';
 import { CONDITIONS, JOB_TYPES, SUBSTRATES, TIMINGS } from '@/lib/config';
 import { BUDGETS, euro } from '@/lib/budget';
 import { Icon } from '@/app/components/Icon';
+import { TYPE_ICON } from '@/lib/jobIcons';
 
-const TYPE_ICON: Record<string, string> = {
-  'Muren en plafonds': 'wall',
-  'Latex spuitwerk': 'spray',
-  'Kozijnen en deuren': 'door',
-  'Buitengevel / houtwerk': 'house',
-  'Trap en trapgat': 'stairs',
-  'Behang en glasvlies': 'brush',
-  'Compleet huis': 'roller',
-  'Zakelijk / bedrijfspand': 'building',
-  Overig: 'plus',
-};
 
 export type JobDefaults = {
   id?: string;

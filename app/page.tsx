@@ -1,10 +1,20 @@
 import Link from 'next/link';
-import { leadPriceText } from '@/lib/config';
-import { Pricing } from './components/Pricing';
+import { JOB_TYPES, leadPriceText } from '@/lib/config';
+import { TYPE_ICON } from '@/lib/jobIcons';
+import { slugify } from '@/lib/places';
+import { priceRange } from './schilders/PlaceContent';
 import { Icon } from './components/Icon';
 import { Flash } from './components/Flash';
 
 export const dynamic = 'force-dynamic';
+
+const PICK = JOB_TYPES.filter((t) => t !== 'Overig');
+const CITIES = ['Amsterdam', 'Rotterdam', 'Den Haag', 'Utrecht', 'Eindhoven', 'Groningen', 'Tilburg', 'Almere', 'Breda', 'Nijmegen', 'Apeldoorn', 'Haarlem', 'Arnhem', 'Amersfoort', 'Zwolle', 'Maastricht'];
+const STEPS: [string, string][] = [
+  ['Beschrijf je klus', 'Kies wat er geschilderd moet worden, vul de maten in en voeg eventueel foto’s toe. Dat duurt een paar minuten.'],
+  ['Ontvang reacties', 'Gescreende schilders uit de buurt reageren met een bericht en een prijsindicatie. Je naam en nummer blijven afgeschermd.'],
+  ['Kies zelf', 'Vergelijk de reacties en kies er maximaal drie. Alleen die schilders krijgen je contactgegevens.'],
+];
 
 export default async function Home({ searchParams }: { searchParams: Promise<{ demo?: string }> }) {
   const sp = await searchParams;
@@ -15,148 +25,128 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
           <Flash code={sp.demo === 'reset' ? 'demo_reset' : 'demo_fout'} />
         </div>
       )}
-      <section className="hero">
-        <div className="container hero-grid">
-          <div className="hero-text">
-            <h1>
-              Vind de juiste schilder{' '}
-              <br />
-              voor jouw <span className="accent">schilderwerk</span>
-            </h1>
-            <p className="lead">
-              Dé marktplaats voor particulieren en bedrijven om eenvoudig en snel een professionele schilder te vinden.
-            </p>
-            <div className="hero-cta">
-              <Link href="/klus-plaatsen" className="cta-big primary">
-                <Icon name="user" size={30} />
-                <span>
-                  <strong>Ik zoek een schilder</strong>
-                  <small>Plaats een opdracht ›</small>
-                </span>
-              </Link>
-              <Link href="/voor-schilders" className="cta-big secondary">
-                <Icon name="roller" size={30} />
-                <span>
-                  <strong>Ik ben schilder</strong>
-                  <small>Ontvang opdrachten ›</small>
-                </span>
-              </Link>
-            </div>
-            <ul className="checks">
-              <li>Gescreende schilders</li>
-              <li>Vergelijk reacties</li>
-              <li>Jij kiest wie je spreekt</li>
-              <li>Door heel Nederland</li>
-            </ul>
-          </div>
-          <div className="hero-photo">
-            <img src="/img/hero-schilder.jpg" alt="Schilder aan het werk aan een gevel" />
-          </div>
-        </div>
-      </section>
 
-      <section className="features">
-        <div className="container features-grid">
-          {[
-            ['house', 'Particulier & Zakelijk', 'Voor woning, VvE, bedrijfspand en meer'],
-            ['roller', 'Alleen Schilders', 'Gespecialiseerd in schilderwerk'],
-            ['pin', 'Door heel Nederland', 'Schilders in alle 12 provincies'],
-            ['shield', 'Betrouwbaar', 'Gescreend op KvK en verzekering'],
-            ['handshake', 'Snel & Eenvoudig', 'Plaats een opdracht, ontvang reacties'],
-          ].map(([icon, title, text]) => (
-            <div key={title} className="feature">
-              <span className="ficon"><Icon name={icon} size={40} strokeWidth={1.7} /></span>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-            <section className="section band" id="hoe-werkt-het">
-        <div className="container">
-          <h2 className="center">Hoe werkt SchildersConnect?</h2>
-          <p className="center muted" style={{ marginBottom: 32 }}>Van klus naar schilder in drie stappen. Voor jou als klant kost het niets.</p>
-          <div className="grid grid-3">
-            {[
-              ['Plaats je opdracht', 'Vertel in een paar stappen wat er geschilderd moet worden. Voeg foto’s toe en geef je budget aan.'],
-              ['Ontvang reacties', 'Gescreende schilders uit jouw regio reageren met een bericht en een prijsindicatie. Je gegevens blijven verborgen.'],
-              ['Kies de juiste schilder', 'Vergelijk de reacties en prijsindicaties en kies er maximaal drie. Pas dan wisselen jullie contactgegevens uit.'],
-            ].map(([title, text], i) => (
-              <div key={title} className="card">
-                <div className="step-num">{i + 1}</div>
-                <h3>{title}</h3>
-                <p className="muted" style={{ margin: 0 }}>{text}</p>
-              </div>
-            ))}
-          </div>
-          <div className="center" style={{ marginTop: 30 }}>
-            <Link href="/klus-plaatsen" className="btn btn-lg">Plaats je opdracht</Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="section" id="zakelijk">
-        <div className="container grid grid-2" style={{ alignItems: 'center', gap: 40 }}>
+      <section className="h-hero">
+        <div className="container h-hero-grid">
           <div>
-            <span className="badge badge-navy">Voor bedrijven &amp; VvE</span>
-            <h2 style={{ marginTop: 12 }}>Zakelijk schilderwerk, planmatig geregeld</h2>
-            <p className="muted">
-              Bedrijfspand, kantoor of het meerjarig onderhoud van een VvE: plaats je opdracht en ontvang reacties van
-              schildersbedrijven die gewend zijn aan grotere projecten.
-            </p>
-            <ul className="checks" style={{ flexDirection: 'column', gap: 10, color: 'var(--ink)' }}>
-              <li>Schildersbedrijven met personeel en verzekering</li>
-              <li>Reacties in één vergelijkbaar overzicht</li>
-              <li>Geschikt voor onderhoudsplanning (MJOP)</li>
-            </ul>
-            <Link href="/klus-plaatsen" className="btn" style={{ marginTop: 20 }}>Zakelijke opdracht plaatsen</Link>
-          </div>
-          <div className="card">
-            <div className="row" style={{ gap: 14 }}>
-              <span className="side-icon" style={{ width: 48, height: 48 }}><Icon name="building" size={26} /></span>
-              <div>
-                <h3 style={{ margin: 0 }}>Onderhoud schilderwerk bedrijfspand</h3>
-                <div className="meta"><span>Utrecht</span><span>Buiten</span><span>Budget meer dan € 5.000</span></div>
+            <p className="h-eyebrow">Schilderwerk in heel Nederland</p>
+            <h1 className="h-title">Een goede schilder vinden, zonder gedoe</h1>
+            <p className="h-lead">Plaats je klus, ontvang reacties van gescreende schilders uit de buurt en kies zelf met wie je verder gaat.</p>
+
+            <div className="h-picker">
+              <p className="h-picker-label">Wat moet er geschilderd worden?</p>
+              <div className="h-tiles">
+                {PICK.map((t) => (
+                  <Link key={t} href={`/klus-plaatsen?soort=${encodeURIComponent(t)}`} className="h-tile">
+                    <Icon name={TYPE_ICON[t] ?? 'roller'} size={24} />
+                    <span>{t.replace(' / ', ' & ')}</span>
+                  </Link>
+                ))}
               </div>
+              <Link href="/klus-plaatsen" className="h-other">Iets anders? Beschrijf je klus <Icon name="arrow" size={16} /></Link>
             </div>
-            <p className="muted small" style={{ margin: '16px 0 0' }}>Voorbeeld van hoe een zakelijke opdracht eruitziet voor schilders.</p>
+
+            <ul className="h-trust">
+              <li><Icon name="shield" size={18} />Schilders gecontroleerd op KvK en verzekering</li>
+              <li><Icon name="user" size={18} />Jij kiest wie je gegevens krijgt</li>
+              <li><Icon name="check" size={18} />Kosteloos voor opdrachtgevers</li>
+            </ul>
           </div>
+
+          <aside className="h-example" aria-label="Voorbeeld van een reactie">
+            <div className="h-example-tag">Voorbeeld</div>
+            <div className="h-example-card">
+              <div className="h-example-head">
+                <span className="h-avatar">VD</span>
+                <div><strong>Van Dijk Schilderwerken</strong><span>Utrecht · gescreend</span></div>
+              </div>
+              <p>Goedemiddag, wij kunnen over twee weken starten en zijn in drie dagen klaar, inclusief afplakken en opruimen. Graag kom ik eerst even kijken.</p>
+              <div className="h-example-foot"><span>Prijsindicatie</span><strong>€ 1.650 incl. btw</strong></div>
+              <span className="btn btn-block" aria-hidden="true">Kies deze schilder</span>
+            </div>
+            <div className="h-example-card h-example-back" aria-hidden="true" />
+          </aside>
         </div>
       </section>
 
-      <section className="utrecht">
-        <div className="utrecht-grid">
-          <div className="utrecht-photo"><img src="/img/utrecht.jpg" alt="Nederlandse huizen en een kerktoren" /></div>
-          <div className="utrecht-text">
-            <span style={{ color: 'var(--orange)' }}><Icon name="pin" size={44} /></span>
-            <div>
-              <h2>Schilders in <span className="accent">heel Nederland</span></h2>
-              <p style={{ margin: '0 0 12px', opacity: 0.9 }}>Van Groningen tot Maastricht: voor particulieren, bedrijven en schilders in alle 12 provincies.</p>
-              <Link href="/schilders" className="link-arrow">Vind een schilder in jouw plaats <Icon name="arrow" size={16} /></Link>
-            </div>
-          </div>
-          <div className="utrecht-map"><div className="chips">{['Groningen','Friesland','Drenthe','Overijssel','Flevoland','Gelderland','Utrecht','Noord-Holland','Zuid-Holland','Zeeland','Noord-Brabant','Limburg'].map((p) => <span key={p} className="chip" style={{ background: 'rgba(255,255,255,0.08)', borderColor: 'rgba(255,255,255,0.2)', color: '#fff' }}>{p}</span>)}</div></div>
-        </div>
-      </section>
-
-      <section className="section" id="voor-schilders">
+      <section className="h-section" id="hoe-werkt-het">
         <div className="container">
-          <div className="section-head">
-            <div>
-              <h2>Voor schilders: {leadPriceText().split(' (')[0]} per lead</h2>
-              <p className="muted" style={{ margin: 0 }}>Je betaalt alleen als een klant jou kiest. Zo werkt het:</p>
-            </div>
-            <Link href="/voor-schilders" className="link-arrow">Zo werkt het voor schilders <Icon name="arrow" size={18} /></Link>
-          </div>
-          <Pricing />
-          <p className="small muted center" style={{ marginTop: 14 }}>
-            Een lead betekent contact met een klant die jou koos, geen gegarandeerde opdracht.
-          </p>
+          <h2 className="h-h2">Zo werkt het</h2>
+          <ol className="h-steps">
+            {STEPS.map(([title, text], i) => (
+              <li key={title}>
+                <span className="h-step-num">{i + 1}</span>
+                <div><h3>{title}</h3><p>{text}</p></div>
+              </li>
+            ))}
+          </ol>
+          <Link href="/klus-plaatsen" className="btn btn-lg h-hide-mobile">Plaats je klus</Link>
         </div>
       </section>
+
+      <section className="h-section h-soft">
+        <div className="container h-two">
+          <div>
+            <h2 className="h-h2">Wat kost een schilder?</h2>
+            <p className="h-muted">Indicatie per m², inclusief materiaal en btw. De echte prijs hangt af van de ondergrond, de staat van het werk en de bereikbaarheid. Schilders geven in hun reactie een prijsindicatie.</p>
+          </div>
+          <ul className="h-prices">
+            {PICK.map((t) => (
+              <li key={t}>
+                <Link href={`/klus-plaatsen?soort=${encodeURIComponent(t)}`}>
+                  <span><Icon name={TYPE_ICON[t] ?? 'roller'} size={20} />{t.replace(' / ', ' & ')}</span>
+                  <strong>{priceRange(t)} <small>per m²</small></strong>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="h-section" id="zakelijk">
+        <div className="container">
+          <div className="h-business">
+            <div>
+              <p className="h-eyebrow" style={{ color: '#ffb27f' }}>Voor bedrijven en VvE’s</p>
+              <h2 className="h-h2" style={{ color: '#fff' }}>Bedrijfspand of complex laten schilderen?</h2>
+              <p style={{ margin: 0, opacity: 0.85 }}>Plaats een zakelijke opdracht en ontvang reacties van schildersbedrijven die gewend zijn aan grotere projecten en meerjarig onderhoud.</p>
+            </div>
+            <Link href={`/klus-plaatsen?soort=${encodeURIComponent('Zakelijk / bedrijfspand')}`} className="btn btn-lg">Zakelijke opdracht plaatsen</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="h-section h-soft">
+        <div className="container">
+          <div className="h-head">
+            <h2 className="h-h2">Schilder in de buurt</h2>
+            <Link href="/schilders" className="link-arrow">Alle plaatsen <Icon name="arrow" size={16} /></Link>
+          </div>
+          <ul className="h-cities">
+            {CITIES.map((c) => (
+              <li key={c}><Link href={`/schilders/${slugify(c)}`}>Schilder {c}</Link></li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="h-section" id="voor-schilders">
+        <div className="container">
+          <div className="h-painters">
+            <div>
+              <h2 className="h-h2">Ben je schilder?</h2>
+              <p className="h-muted" style={{ margin: 0 }}>Reageer op opdrachten uit jouw regio. Kiest een klant jou, dan betaal je {leadPriceText()} per lead.</p>
+            </div>
+            <div className="h-painters-actions">
+              <Link href="/registreren?rol=schilder" className="btn btn-navy">Aanmelden als schilder</Link>
+              <Link href="/voor-schilders" className="link-arrow">Zo werkt het <Icon name="arrow" size={16} /></Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <div className="mobile-cta">
-        <Link href="/klus-plaatsen" className="btn btn-lg btn-block">Plaats je opdracht</Link>
+        <Link href="/klus-plaatsen" className="btn btn-lg btn-block">Plaats je klus</Link>
       </div>
     </>
   );
