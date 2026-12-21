@@ -19,8 +19,10 @@ export async function middleware(request: NextRequest) {
       },
     },
   });
-  // Refreshes the session cookie when needed.
-  await supabase.auth.getUser();
+  // Visitors without a login cookie never need Supabase here: public pages stay fast, even if Supabase is slow or down.
+  if (!request.cookies.getAll().some((c) => c.name.startsWith('sb-') && c.name.includes('auth-token'))) return response;
+  // Refreshes the session cookie when needed, but never holds a page up for more than 4 seconds.
+  await Promise.race([supabase.auth.getUser().catch(() => null), new Promise((resolve) => setTimeout(resolve, 4000))]);
   return response;
 }
 
