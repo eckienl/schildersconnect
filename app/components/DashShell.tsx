@@ -1,9 +1,16 @@
 import Link from 'next/link';
 import { Icon } from './Icon';
+import { getSession } from '@/lib/session';
+
+const VIEWS: [string, string, string][] = [
+  ['/account', 'Klant', 'house'],
+  ['/schilder', 'Schilder', 'roller'],
+  ['/admin', 'Admin', 'shield'],
+];
 
 export type MenuItem = { href: string; label: string; icon: string; badge?: number | string; badgeTone?: 'orange' | 'green' };
 
-export function DashShell({
+export async function DashShell({
   title,
   icon,
   menu,
@@ -16,8 +23,25 @@ export function DashShell({
   active: string;
   children: React.ReactNode;
 }) {
+  const { profile } = await getSession();
+  const isAdmin = profile?.role === 'admin';
+  const current = active.startsWith('/admin') ? '/admin' : active.startsWith('/schilder') ? '/schilder' : '/account';
   return (
     <div className="dash">
+      {isAdmin && (
+        <div className="view-switch">
+          <div className="container view-switch-inner">
+            <span>Bekijk als</span>
+            <nav aria-label="Wissel van omgeving">
+              {VIEWS.map(([href, label, icon]) => (
+                <Link key={href} href={href} className={current === href ? 'on' : ''} aria-current={current === href ? 'page' : undefined}>
+                  <Icon name={icon} size={16} />{label}
+                </Link>
+              ))}
+            </nav>
+          </div>
+        </div>
+      )}
       <div className="container dash-grid">
         <aside className="side">
           <div className="side-head">

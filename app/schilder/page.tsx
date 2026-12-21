@@ -12,8 +12,7 @@ export const dynamic = 'force-dynamic';
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ m?: string }> }) {
   const sp = await searchParams;
-  const { profile, painter } = await requireProfile('/schilder', 'schilder');
-  if (profile.role === 'admin' && !painter) redirect('/admin');
+  const { painter } = await requireProfile('/schilder', 'schilder');
   if (!painter) redirect('/schilder/aanmelden');
   const menu = await painterMenu(painter);
 

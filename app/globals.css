@@ -469,3 +469,50 @@ body.has-demo { padding-bottom: 76px; }
   .h-steps li:not(:last-child)::after { left: 52px; right: -24px; top: 19px; bottom: auto; width: auto; height: 2px; }
   .h-steps h3 { margin-top: 14px; }
 }
+
+/* Admin: switch between the customer, painter and admin views */
+.view-switch { background: #fff; border-bottom: 1px solid var(--line); }
+.view-switch-inner { display: flex; align-items: center; gap: 12px; padding-top: 10px; padding-bottom: 10px; overflow-x: auto; }
+.view-switch-inner > span { font-size: 0.85rem; color: var(--muted); font-weight: 600; white-space: nowrap; }
+.view-switch nav { display: flex; gap: 4px; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+.view-switch a { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: 999px; text-decoration: none; color: var(--ink); font-weight: 600; font-size: 0.9rem; white-space: nowrap; }
+.view-switch a.on { background: var(--navy); color: #fff; }
+.dash:has(.view-switch) { padding-top: 0; }
+.dash:has(.view-switch) .dash-grid { padding-top: 24px; }
+
+/* Shared h-* parts for the painter page and the place pages */
+.h-crumbs { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+.h-crumbs a { color: var(--muted); text-decoration: none; }
+.h-crumbs a:hover { color: var(--orange-dark); text-decoration: underline; }
+.h-cta { margin-top: 4px; }
+.h-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.h-note { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+.h-soft .h-note { background: #fff; }
+.h-note h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 1.05rem; }
+.h-note h3 svg { color: var(--green); }
+.h-note p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.h-price-card { margin-top: 24px; background: var(--navy); color: #fff; border-radius: 18px; padding: 24px; display: grid; gap: 2px; }
+.h-price-card > span { font-size: 0.9rem; opacity: 0.8; }
+.h-price-card > strong { font-size: 2.6rem; line-height: 1.1; font-weight: 800; }
+.h-price-card > small { font-size: 0.9rem; opacity: 0.8; }
+.h-price-card ul { list-style: none; padding: 16px 0 0; margin: 14px 0 0; border-top: 1px solid rgba(255,255,255,0.15); display: grid; gap: 8px; }
+.h-price-card li { display: flex; align-items: center; gap: 8px; font-size: 0.95rem; }
+.h-price-card li svg { color: #ffb27f; }
+.h-provinces { display: grid; gap: 32px; }
+.h-province h2 { font-size: 1.2rem; margin: 0 0 4px; }
+.h-province h2 a { color: var(--navy); text-decoration: none; }
+.h-province h2 a:hover { color: var(--orange-dark); }
+.h-cities-tight { margin-top: 4px; }
+@media (min-width: 720px) {
+  .h-provinces { grid-template-columns: repeat(2, 1fr); gap: 40px 48px; }
+  .h-cities-tight { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 900px) {
+  .h-steps-4 { grid-template-columns: repeat(4, 1fr); }
+}
+@media (min-width: 1000px) {
+  .h-hero-grid.h-hero-single { display: block; }
+  .h-hero-single .h-lead { max-width: 40rem; }
+  .h-price-card { margin-top: 0; padding: 32px; }
+  .h-provinces { grid-template-columns: repeat(3, 1fr); }
+}

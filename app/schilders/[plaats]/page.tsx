@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { findPlace } from '@/lib/places';
-import { JOB_TYPES } from '@/lib/config';
-import { HowItWorks, JobLinks, NearbyLinks, PlaceHero, priceRange } from '../PlaceContent';
+import { HowItWorks, JobLinks, NearbyLinks, PlaceHero, PriceList } from '../PlaceContent';
 
 export async function generateMetadata({ params }: { params: Promise<{ plaats: string }> }): Promise<Metadata> {
   const p = findPlace((await params).plaats);
@@ -20,25 +19,30 @@ export default async function Page({ params }: { params: Promise<{ plaats: strin
   return (
     <>
       <PlaceHero
-        title={<>Schilder in <span className="accent">{p.name}</span></>}
+        title={<>Schilder in {p.name}</>}
         intro={`Een betrouwbare schilder vinden in ${where}? Plaats gratis je opdracht met maten en foto's. Gescreende schilders uit de buurt reageren, en jij kiest zelf met wie je in contact komt.`}
         cta={`/klus-plaatsen${p.isProvince ? '' : `?plaats=${encodeURIComponent(p.name)}`}`}
       />
-      <section className="section">
+      <section className="h-section">
         <div className="container">
-          <h2>Wat kost een schilder in {p.name}?</h2>
-          <p className="muted">Indicatieve prijzen per m², inclusief materiaal en btw. De echte prijs hangt af van de ondergrond, de staat van het huidige werk en de bereikbaarheid. Schilders geven in hun reactie een prijsindicatie.</p>
-          <div className="table-wrap">
-            <table className="table">
-              <thead><tr><th>Soort werk</th><th>Indicatie per m²</th></tr></thead>
-              <tbody>{JOB_TYPES.filter((t) => t !== 'Overig').map((t) => <tr key={t}><td>{t}</td><td>{priceRange(t)}</td></tr>)}</tbody>
-            </table>
-          </div>
-          <h2 style={{ marginTop: 44 }}>Zo werkt het</h2>
+          <h2 className="h-h2">Zo werkt het</h2>
           <HowItWorks />
-          <h2 style={{ marginTop: 44 }}>Soorten schilderwerk in {p.name}</h2>
+        </div>
+      </section>
+      <section className="h-section h-soft">
+        <div className="container h-two">
+          <div>
+            <h2 className="h-h2">Wat kost een schilder in {p.name}?</h2>
+            <p className="h-muted">Indicatie per m², inclusief materiaal en btw. De echte prijs hangt af van de ondergrond, de staat van het huidige werk en de bereikbaarheid. Schilders geven in hun reactie een prijsindicatie.</p>
+          </div>
+          <PriceList place={p} />
+        </div>
+      </section>
+      <section className="h-section">
+        <div className="container">
+          <h2 className="h-h2">Soorten schilderwerk in {p.name}</h2>
           <JobLinks place={p} />
-          <h2 style={{ marginTop: 44 }}>{p.isProvince ? `Plaatsen in ${p.name}` : `Schilders in de buurt van ${p.name}`}</h2>
+          <h2 className="h-h2" style={{ marginTop: 40 }}>{p.isProvince ? `Plaatsen in ${p.name}` : `In de buurt van ${p.name}`}</h2>
           <NearbyLinks place={p} />
         </div>
       </section>

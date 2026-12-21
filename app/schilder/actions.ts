@@ -12,7 +12,7 @@ import { siteUrl } from '@/lib/site';
 async function requirePainterProfile() {
   const s = await getSession();
   if (!s.profile) redirect('/inloggen?next=/schilder');
-  if (s.profile.role !== 'schilder') redirect('/account');
+  if (s.profile.role !== 'schilder' && s.profile.role !== 'admin') redirect('/account');
   return s;
 }
 

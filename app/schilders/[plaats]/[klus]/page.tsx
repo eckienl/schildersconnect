@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { JOB_SLUGS, findPlace } from '@/lib/places';
 import { RATE_PER_M2, euro } from '@/lib/budget';
 import { HowItWorks, JobLinks, NearbyLinks, PlaceHero, priceRange } from '../../PlaceContent';
+import { Icon } from '@/app/components/Icon';
 
 const EXAMPLE_M2: Record<string, number> = {
   'Muren en plafonds': 60, 'Latex spuitwerk': 80, 'Kozijnen en deuren': 30, 'Buitengevel / houtwerk': 45,
@@ -30,29 +31,35 @@ export default async function Page({ params }: { params: Promise<{ plaats: strin
   return (
     <>
       <PlaceHero
-        title={<>{type} in <span className="accent">{p.name}</span></>}
+        title={<>{type} in {p.name}</>}
+        crumb={{ href: `/schilders/${p.slug}`, label: p.name }}
         intro={`${type} laten doen in ${p.isProvince ? 'de provincie ' + p.name : p.name}? Beschrijf je opdracht in een paar stappen en ontvang reacties van gescreende schilders uit de buurt. Gratis en vrijblijvend.`}
         cta={`/klus-plaatsen?soort=${encodeURIComponent(type)}${p.isProvince ? '' : `&plaats=${encodeURIComponent(p.name)}`}`}
       />
-      <section className="section">
-        <div className="container">
-          <div className="grid grid-2" style={{ alignItems: 'start' }}>
-            <div className="card">
-              <h2 style={{ fontSize: '1.3rem' }}>Wat kost {type.toLowerCase()} in {p.name}?</h2>
-              <p>Reken op ongeveer <strong>{priceRange(type)} per m²</strong>, inclusief materiaal en btw.</p>
-              <p className="muted">Voorbeeld: {m2} m² kost dan rond de {euro(Math.round(m2 * rate * 0.85))} tot {euro(Math.round(m2 * rate * 1.15))}. Slecht schilderwerk, houtrot of een steiger maken het duurder.</p>
-            </div>
-            <div className="card">
-              <h2 style={{ fontSize: '1.3rem' }}>Veilig en vrijblijvend</h2>
-              <p>Alle schilders zijn gecontroleerd op KvK-inschrijving en verzekering.</p>
-              <p className="muted" style={{ margin: 0 }}>Opdrachtgevers betalen niets. Alleen de schilders die jij kiest krijgen je contactgegevens.</p>
-            </div>
+      <section className="h-section">
+        <div className="container h-two">
+          <div>
+            <h2 className="h-h2">Wat kost {type.toLowerCase()} in {p.name}?</h2>
+            <p>Reken op ongeveer <strong>{priceRange(type)} per m²</strong>, inclusief materiaal en btw.</p>
+            <p className="h-muted">Voorbeeld: {m2} m² kost dan rond de {euro(Math.round(m2 * rate * 0.85))} tot {euro(Math.round(m2 * rate * 1.15))}. Slecht schilderwerk, houtrot of een steiger maken het duurder.</p>
           </div>
-          <h2 style={{ marginTop: 44 }}>Zo werkt het</h2>
+          <div className="h-note">
+            <h3><Icon name="shield" size={20} />Veilig en vrijblijvend</h3>
+            <p>Alle schilders zijn gecontroleerd op KvK-inschrijving en verzekering. Opdrachtgevers betalen niets, en alleen de schilders die jij kiest krijgen je contactgegevens.</p>
+          </div>
+        </div>
+      </section>
+      <section className="h-section h-soft">
+        <div className="container">
+          <h2 className="h-h2">Zo werkt het</h2>
           <HowItWorks />
-          <h2 style={{ marginTop: 44 }}>Ander schilderwerk in {p.name}</h2>
-          <JobLinks place={p} />
-          <h2 style={{ marginTop: 44 }}>In de buurt</h2>
+        </div>
+      </section>
+      <section className="h-section">
+        <div className="container">
+          <h2 className="h-h2">Ander schilderwerk in {p.name}</h2>
+          <JobLinks place={p} except={type} />
+          <h2 className="h-h2" style={{ marginTop: 40 }}>In de buurt</h2>
           <NearbyLinks place={p} />
         </div>
       </section>

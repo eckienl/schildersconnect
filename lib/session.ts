@@ -50,7 +50,7 @@ export const getSession = cache(async (): Promise<{ profile: Profile | null; pai
     profile = created;
   }
   let painter: Painter | null = null;
-  if (profile?.role === 'schilder') {
+  if (profile?.role === 'schilder' || profile?.role === 'admin') {
     const { data: p } = await client.from('painters').select('*').eq('id', profile.id).maybeSingle();
     painter = p as Painter | null;
   }
