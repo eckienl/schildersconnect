@@ -5,6 +5,7 @@
   --orange: #f26a1b;
   --orange-dark: #d4560c;
   --orange-soft: #fff1e7;
+  --orange-btn: #c84f0e; /* button background: white text at 4.6:1 */
   --orange-text: #b54708; /* orange for text on white: 5:1 contrast */
   --ink: #12213b;
   --muted: #5a6478;
@@ -85,10 +86,10 @@ p { margin: 0 0 1em; }
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   padding: 11px 20px; border-radius: 10px; border: 1.5px solid transparent;
   font-weight: 700; font-size: 0.95rem; text-decoration: none; cursor: pointer; white-space: nowrap;
-  background: var(--orange); color: var(--white); transition: background 0.15s, border-color 0.15s, transform 0.05s;
+  background: var(--orange-btn); color: var(--white); transition: background 0.15s, border-color 0.15s, transform 0.05s;
   font-family: inherit; line-height: 1.2;
 }
-.btn:hover { background: var(--orange-dark); }
+.btn:hover { background: var(--orange-text); }
 .btn:active { transform: translateY(1px); }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .btn-outline-light { background: transparent; border-color: rgba(255,255,255,0.85); color: var(--white); }
