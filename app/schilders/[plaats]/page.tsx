@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { findPlace } from '@/lib/places';
 import { JOB_TYPES } from '@/lib/config';
-import { placeCounts } from '@/lib/seo';
 import { HowItWorks, JobLinks, NearbyLinks, PlaceHero, priceRange } from '../PlaceContent';
 
 export async function generateMetadata({ params }: { params: Promise<{ plaats: string }> }): Promise<Metadata> {
@@ -17,7 +16,6 @@ export async function generateMetadata({ params }: { params: Promise<{ plaats: s
 export default async function Page({ params }: { params: Promise<{ plaats: string }> }) {
   const p = findPlace((await params).plaats);
   if (!p) notFound();
-  const counts = await placeCounts(p.isProvince ? p.cities : [p.name]);
   const where = p.isProvince ? `de provincie ${p.name}` : p.name;
   return (
     <>
@@ -28,12 +26,7 @@ export default async function Page({ params }: { params: Promise<{ plaats: strin
       />
       <section className="section">
         <div className="container">
-          <div className="counters">
-            <div className="counter"><div><div className="num">{counts.jobs}</div><div className="lbl">open opdrachten in {p.name}</div></div></div>
-            <div className="counter"><div><div className="num">{counts.painters}</div><div className="lbl">gescreende schilders in {p.name}</div></div></div>
-            <div className="counter"><div><div className="num">€ 0</div><div className="lbl">kosten voor jou als opdrachtgever</div></div></div>
-          </div>
-          <h2 style={{ marginTop: 44 }}>Wat kost een schilder in {p.name}?</h2>
+          <h2>Wat kost een schilder in {p.name}?</h2>
           <p className="muted">Indicatieve prijzen per m², inclusief materiaal en btw. De echte prijs hangt af van de ondergrond, de staat van het huidige werk en de bereikbaarheid. Schilders geven in hun reactie een prijsindicatie.</p>
           <div className="table-wrap">
             <table className="table">

@@ -6,7 +6,6 @@ import { Icon } from './Icon';
 
 const NAV = [
   ['/', 'Home'],
-  ['/opdrachten', 'Opdrachten'],
   ['/voor-schilders', 'Voor schilders'],
   ['/#zakelijk', 'Voor bedrijven'],
   ['/#hoe-werkt-het', 'Hoe werkt het?'],

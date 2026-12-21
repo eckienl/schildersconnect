@@ -18,7 +18,6 @@ export function Footer() {
         <div>
           <h4>Schilders</h4>
           <Link href="/voor-schilders">Voor schilders</Link>
-          <Link href="/opdrachten">Opdrachten</Link>
           <Link href="/schilders">Schilders per plaats</Link>
           <Link href="/registreren?rol=schilder">Aanmelden</Link>
         </div>

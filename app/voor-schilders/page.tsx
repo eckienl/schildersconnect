@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { publicStats } from '@/lib/stats';
 import { LEAD_PRICE_CENTS, PAY_WINDOW_HOURS, eur, exVat, leadPriceText } from '@/lib/config';
 import { Icon } from '../components/Icon';
 import { Pricing } from '../components/Pricing';
@@ -7,7 +6,6 @@ import { Pricing } from '../components/Pricing';
 export const dynamic = 'force-dynamic';
 
 export default async function Page() {
-  const stats = await publicStats();
   return (
     <>
       <section className="hero">
@@ -17,12 +15,11 @@ export default async function Page() {
             {eur(exVat(LEAD_PRICE_CENTS))} per lead.<br />Alleen als de klant <span className="accent">jou kiest</span>.
           </h1>
           <p className="lead" style={{ maxWidth: 640, opacity: 0.9 }}>
-            Eén vaste prijs voor elke klus, excl. btw. Nu {stats.openJobs} open
-            opdrachten in Nederland.
+            Eén vaste prijs voor elke klus, excl. btw. Opdrachten uit heel Nederland.
           </p>
           <div className="row" style={{ marginTop: 22 }}>
             <Link href="/registreren?rol=schilder" className="btn btn-lg">Aanmelden als schilder</Link>
-            <Link href="/opdrachten" className="btn btn-lg btn-outline-light">Bekijk aantallen opdrachten</Link>
+            <Link href="/veelgestelde-vragen" className="btn btn-lg btn-outline-light">Veelgestelde vragen</Link>
           </div>
         </div>
       </section>

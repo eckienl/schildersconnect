@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { publicStats } from '@/lib/stats';
 import { leadPriceText } from '@/lib/config';
 import { Pricing } from './components/Pricing';
 import { Icon } from './components/Icon';
@@ -9,7 +8,6 @@ export const dynamic = 'force-dynamic';
 
 export default async function Home({ searchParams }: { searchParams: Promise<{ demo?: string }> }) {
   const sp = await searchParams;
-  const stats = await publicStats();
   return (
     <>
       {sp.demo && (
@@ -75,29 +73,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
-          <div className="section-head">
-            <div>
-              <h2>Nu op <span className="accent">SchildersConnect</span></h2>
-              <p className="muted" style={{ margin: 0 }}>Opdrachten zijn alleen zichtbaar voor gescreende schilders. Dit zijn de actuele aantallen.</p>
-            </div>
-            <Link href="/opdrachten" className="link-arrow">Bekijk per soort en plaats <Icon name="arrow" size={18} /></Link>
-          </div>
-          <div className="counters">
-            <div className="counter"><span className="cicon"><Icon name="list" size={26} /></span><div><div className="num">{stats.openJobs}</div><div className="lbl">open schilderopdrachten</div></div></div>
-            <div className="counter"><span className="cicon"><Icon name="shield" size={26} /></span><div><div className="num">{stats.painters}</div><div className="lbl">gescreende schilders</div></div></div>
-            <div className="counter"><span className="cicon"><Icon name="pin" size={26} /></span><div><div className="num">{stats.cities}</div><div className="lbl">plaatsen met opdrachten</div></div></div>
-          </div>
-          {stats.byType.length > 0 && (
-            <div className="chips" style={{ marginTop: 20 }}>
-              {stats.byType.map(([t, n]) => <span key={t} className="chip"><b>{n}</b> {t}</span>)}
-            </div>
-          )}
-        </div>
-      </section>
-
-      <section className="section band" id="hoe-werkt-het">
+            <section className="section band" id="hoe-werkt-het">
         <div className="container">
           <h2 className="center">Hoe werkt SchildersConnect?</h2>
           <p className="center muted" style={{ marginBottom: 32 }}>Van klus naar schilder in drie stappen. Voor jou als klant kost het niets.</p>

@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { JOB_SLUGS, findPlace } from '@/lib/places';
 import { RATE_PER_M2, euro } from '@/lib/budget';
-import { placeCounts } from '@/lib/seo';
 import { HowItWorks, JobLinks, NearbyLinks, PlaceHero, priceRange } from '../../PlaceContent';
 
 const EXAMPLE_M2: Record<string, number> = {
@@ -26,7 +25,6 @@ export default async function Page({ params }: { params: Promise<{ plaats: strin
   const p = findPlace(plaats);
   const type = JOB_SLUGS[klus];
   if (!p || !type) notFound();
-  const counts = await placeCounts(p.isProvince ? p.cities : [p.name]);
   const m2 = EXAMPLE_M2[type] ?? 50;
   const rate = RATE_PER_M2[type] ?? 20;
   return (
@@ -45,8 +43,8 @@ export default async function Page({ params }: { params: Promise<{ plaats: strin
               <p className="muted">Voorbeeld: {m2} m² kost dan rond de {euro(Math.round(m2 * rate * 0.85))} tot {euro(Math.round(m2 * rate * 1.15))}. Slecht schilderwerk, houtrot of een steiger maken het duurder.</p>
             </div>
             <div className="card">
-              <h2 style={{ fontSize: '1.3rem' }}>Nu in {p.name}</h2>
-              <p><strong>{counts.jobs}</strong> open opdrachten en <strong>{counts.painters}</strong> gescreende schilders.</p>
+              <h2 style={{ fontSize: '1.3rem' }}>Veilig en vrijblijvend</h2>
+              <p>Alle schilders zijn gecontroleerd op KvK-inschrijving en verzekering.</p>
               <p className="muted" style={{ margin: 0 }}>Opdrachtgevers betalen niets. Alleen de schilders die jij kiest krijgen je contactgegevens.</p>
             </div>
           </div>
