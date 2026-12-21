@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import { requireProfile } from '@/lib/session';
 import { db } from '@/lib/supabase/admin';
+import { logDataView } from '@/lib/security';
 import { budgetLabel } from '@/lib/budget';
 import { PAY_WINDOW_HOURS, leadPriceText } from '@/lib/config';
 import { expireUnpaidLeads } from '@/lib/leads';
@@ -18,7 +19,7 @@ export const dynamic = 'force-dynamic';
 export default async function Page({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ m?: string; betaling?: string }> }) {
   const { id } = await params;
   const { m, betaling } = await searchParams;
-  const { painter } = await requireProfile(`/schilder/klus/${id}`, 'schilder');
+  const { profile, painter } = await requireProfile(`/schilder/klus/${id}`, 'schilder');
   if (!painter || painter.status !== 'approved') redirect('/schilder');
   const client = db();
 
@@ -36,6 +37,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const { data: job } = await client.from('jobs').select('*, profiles(full_name, phone, email)').eq('id', id).maybeSingle();
   if (!job || job.status === 'removed') notFound();
   const { data: mine } = await client.from('responses').select('*').eq('job_id', id).eq('painter_id', painter.id).maybeSingle();
+  if (mine?.status === 'chosen') await logDataView(profile, `contactgegevens klant bij klus ${id}`);
   const { data: invoice } = mine
     ? await client.from('purchases').select('id, invoice_number').eq('response_id', mine.id).eq('kind', 'lead').in('status', ['paid', 'refunded']).maybeSingle()
     : { data: null };

@@ -8,6 +8,7 @@ import { homeFor } from '@/lib/session';
 import { clean } from '@/lib/sanitize';
 import { isConfigured } from '@/lib/env';
 import { QUICK_LOGIN_EMAIL, quickLoginOn } from '@/lib/quickLogin';
+import { logFailedLogin, logLogin } from '@/lib/security';
 
 function safeNext(next: string) {
   return next && next.startsWith('/') && !next.startsWith('//') ? next : '';
@@ -38,6 +39,8 @@ export async function signIn(_prev: AuthState, formData: FormData): Promise<Auth
     if (linkError || !token_hash) return { error: 'Snel inloggen lukte niet. Probeer het opnieuw.' };
     const { data: verified, error: otpError } = await supabase.auth.verifyOtp({ type: 'magiclink', token_hash });
     if (otpError || !verified.user) return { error: 'Snel inloggen lukte niet. Probeer het opnieuw.' };
+    const { data: qp } = await db().from('profiles').select('role').eq('id', verified.user.id).maybeSingle();
+    await logLogin({ id: verified.user.id, email, role: qp?.role }, 'zonder_wachtwoord');
     redirect(next || '/admin');
   }
   if (!password) return { error: 'Vul je wachtwoord in.' };
@@ -47,9 +50,11 @@ export async function signIn(_prev: AuthState, formData: FormData): Promise<Auth
     if (error?.message?.toLowerCase().includes('confirm')) {
       return { error: 'Bevestig eerst je e-mailadres via de link in je mailbox.' };
     }
+    await logFailedLogin(email);
     return { error: 'E-mailadres of wachtwoord klopt niet.' };
   }
   const { data: profile } = await db().from('profiles').select('role').eq('id', data.user.id).maybeSingle();
+  await logLogin({ id: data.user.id, email, role: profile?.role }, 'wachtwoord');
   redirect(next || homeFor((profile?.role as any) ?? 'particulier'));
 }
 

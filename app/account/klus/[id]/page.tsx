@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { requireProfile } from '@/lib/session';
 import { db } from '@/lib/supabase/admin';
+import { logDataView } from '@/lib/security';
 import { budgetLabel } from '@/lib/budget';
 import { stripContact } from '@/lib/sanitize';
 import { customerMenu } from '@/lib/menus';
@@ -30,6 +31,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
     .eq('job_id', id)
     .order('created_at', { ascending: true });
 
+  if ((responses ?? []).some((r: any) => r.status === 'chosen')) await logDataView(profile, `contactgegevens schilder bij klus ${id}`);
   const chosenCount = (responses ?? []).filter((r: any) => r.status === 'chosen' || r.status === 'awaiting_payment').length;
   const canChoose = job.status === 'open' && chosenCount < MAX_CHOSEN_PER_JOB;
 

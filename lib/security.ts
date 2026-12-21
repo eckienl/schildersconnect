@@ -1,0 +1,102 @@
+import 'server-only';
+import { headers } from 'next/headers';
+import { db } from './supabase/admin';
+import { ADMIN_EMAIL, sendMail } from './mail';
+import { siteUrl } from './site';
+
+/** More views of contact details than this within one hour, by one account, raises an alarm. */
+const VIEW_ALARM_PER_HOUR = 40;
+/** More failed logins than this within one hour, for one address, raises an alarm. */
+const FAILED_LOGIN_ALARM_PER_HOUR = 8;
+
+type Who = { id?: string | null; email?: string | null };
+
+async function requestInfo() {
+  try {
+    const h = await headers();
+    const ip = (h.get('x-forwarded-for') ?? '').split(',')[0].trim() || h.get('x-real-ip') || '';
+    const ua = (h.get('user-agent') ?? '').slice(0, 300);
+    const city = h.get('x-vercel-ip-city');
+    const country = h.get('x-vercel-ip-country');
+    const where = [city ? decodeURIComponent(city) : '', country ?? ''].filter(Boolean).join(', ');
+    return { ip, ua, where };
+  } catch {
+    return { ip: '', ua: '', where: '' };
+  }
+}
+
+function device(ua: string) {
+  const os = /iPhone|iPad/.test(ua) ? 'iPhone/iPad' : /Android/.test(ua) ? 'Android' : /Windows/.test(ua) ? 'Windows' : /Mac OS X/.test(ua) ? 'Mac' : /Linux/.test(ua) ? 'Linux' : 'onbekend apparaat';
+  const browser = /Edg\//.test(ua) ? 'Edge' : /Chrome\//.test(ua) ? 'Chrome' : /Firefox\//.test(ua) ? 'Firefox' : /Safari\//.test(ua) ? 'Safari' : 'browser';
+  return `${browser} op ${os}`;
+}
+
+function nlTime(d = new Date()) {
+  return d.toLocaleString('nl-NL', { timeZone: 'Europe/Amsterdam', dateStyle: 'medium', timeStyle: 'short' });
+}
+
+async function insert(who: Who, action: string, detail: string) {
+  const info = await requestInfo();
+  await db()
+    .from('security_log')
+    .insert({ user_id: who.id ?? null, email: (who.email ?? '').toLowerCase(), action, detail: detail.slice(0, 500), ip: info.ip, ua: info.ua })
+    .then(() => null, () => null);
+  return info;
+}
+
+async function recentCount(filter: { user_id?: string; email?: string }, actions: string[], minutes = 60) {
+  let q = db().from('security_log').select('id', { count: 'exact', head: true }).in('action', actions).gte('at', new Date(Date.now() - minutes * 60_000).toISOString());
+  if (filter.user_id) q = q.eq('user_id', filter.user_id);
+  if (filter.email) q = q.eq('email', filter.email);
+  const { count } = await q;
+  return count ?? 0;
+}
+
+async function raiseAlarm(who: Who, reason: string) {
+  const filter = who.id ? { user_id: who.id } : { email: (who.email ?? '').toLowerCase() };
+  if ((await recentCount(filter, ['alarm'])) > 0) return; // at most one alarm per hour per account
+  const info = await insert(who, 'alarm', reason);
+  await sendMail(
+    ADMIN_EMAIL,
+    'Beveiligingsalarm SchildersConnect',
+    'Er gebeurt iets ongewoons',
+    `<p><strong>${reason}</strong></p>
+     <p>Account: ${who.email || 'onbekend'}<br>Tijd: ${nlTime()}<br>Apparaat: ${device(info.ua)}${info.where ? `<br>Locatie (ongeveer): ${info.where}` : ''}<br>IP-adres: ${info.ip || 'onbekend'}</p>
+     <p>Ben jij dit niet of klopt het niet? Blokkeer het account in Supabase (Authentication, Users), wijzig je wachtwoorden en volg het datalekprotocol in het go-liveplan.</p>`,
+    { label: 'Bekijk het logboek', url: `${await siteUrl()}/admin?tab=beveiliging` },
+  ).catch(() => null);
+}
+
+/** Every successful login. For admins also an e-mail, so a login that was not you stands out at once. */
+export async function logLogin(who: Who & { role?: string }, how: 'wachtwoord' | 'zonder_wachtwoord') {
+  const info = await insert(who, who.role === 'admin' ? 'admin_inlog' : 'inlog', how === 'zonder_wachtwoord' ? 'zonder wachtwoord (testfase)' : '');
+  if (who.role !== 'admin') return;
+  const to = [ADMIN_EMAIL, who.email].filter(Boolean).map((e) => e!.toLowerCase());
+  for (const addr of [...new Set(to)]) {
+    await sendMail(
+      addr,
+      'Nieuwe inlog op het beheer van SchildersConnect',
+      'Er is ingelogd op het beheer',
+      `<p>Account: ${who.email}<br>Tijd: ${nlTime()}<br>Apparaat: ${device(info.ua)}${info.where ? `<br>Locatie (ongeveer): ${info.where}` : ''}<br>IP-adres: ${info.ip || 'onbekend'}${how === 'zonder_wachtwoord' ? '<br>Manier: zonder wachtwoord (testfase)' : ''}</p>
+       <p>Was jij dit? Dan hoef je niets te doen. Zo niet: wijzig direct je wachtwoord en blokkeer het account in Supabase.</p>`,
+    ).catch(() => null);
+  }
+}
+
+/** Failed login. Many in a short time for one address means someone is guessing passwords. */
+export async function logFailedLogin(email: string) {
+  const e = email.toLowerCase();
+  await insert({ email: e }, 'inlog_mislukt', '');
+  if ((await recentCount({ email: e }, ['inlog_mislukt'])) >= FAILED_LOGIN_ALARM_PER_HOUR) {
+    await raiseAlarm({ email: e }, `Meer dan ${FAILED_LOGIN_ALARM_PER_HOUR} mislukte inlogpogingen binnen een uur voor ${e}.`);
+  }
+}
+
+/** Someone saw personal contact details. Many in a short time means someone may be copying the database. */
+export async function logDataView(who: Who, detail: string) {
+  if (!who.id) return;
+  await insert(who, 'gegevens_bekeken', detail);
+  if ((await recentCount({ user_id: who.id }, ['gegevens_bekeken'])) >= VIEW_ALARM_PER_HOUR) {
+    await raiseAlarm(who, `Ongewoon veel contactgegevens bekeken: meer dan ${VIEW_ALARM_PER_HOUR} keer binnen een uur.`);
+  }
+}

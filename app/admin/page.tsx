@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getSession } from '@/lib/session';
 import { db } from '@/lib/supabase/admin';
+import { logDataView } from '@/lib/security';
 import { budgetLabel, sizeLabel } from '@/lib/budget';
 import { adminMenu } from '@/lib/menus';
 import { LEAD_PRICE_CENTS, eur, inclVat } from '@/lib/config';
@@ -26,7 +27,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
   const { profile } = await getSession();
   if (!profile) redirect('/inloggen?next=/admin');
   if (profile.role !== 'admin') redirect('/');
-  const tab = ['schilders', 'klussen', 'aankopen', 'matches'].includes(sp.tab ?? '') ? sp.tab : 'schilders';
+  const tab = ['schilders', 'klussen', 'aankopen', 'matches', 'beveiliging'].includes(sp.tab ?? '') ? sp.tab : 'schilders';
+  if (tab === 'schilders' || tab === 'matches') await logDataView(profile, `beheer: overzicht ${tab}`);
   const client = db();
   await expireUnpaidLeads();
 
@@ -162,6 +164,39 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
             ))}
           </tbody>
         </table>
+      </>
+    );
+  }
+
+  if (tab === 'beveiliging') {
+    const { data } = await client.from('security_log').select('*').order('at', { ascending: false }).limit(150);
+    const label: Record<string, [string, string]> = {
+      admin_inlog: ['Inlog beheer', 'badge-orange'], inlog: ['Inlog', ''], inlog_mislukt: ['Mislukte inlog', 'badge-yellow'],
+      gegevens_bekeken: ['Gegevens bekeken', ''], alarm: ['Alarm', 'badge-red'],
+    };
+    content = (
+      <>
+        <p className="small muted">
+          Alle inlogs, mislukte inlogpogingen en momenten waarop iemand contactgegevens bekeek. Bij elke inlog op het beheer krijg je een mail.
+          Een alarm komt bij meer dan 8 mislukte inlogs binnen een uur, of als één account meer dan 40 keer per uur gegevens bekijkt.
+          Herken je iets niet? Blokkeer het account in Supabase en volg het datalekprotocol.
+        </p>
+        {!data || data.length === 0 ? <div className="empty">Nog niets gelogd.</div> : (
+          <table className="table">
+            <thead><tr><th>Tijd</th><th>Wat</th><th>Account</th><th>Details</th><th>IP-adres</th></tr></thead>
+            <tbody>
+              {data.map((e: any) => (
+                <tr key={e.id}>
+                  <td className="small">{new Date(e.at).toLocaleString('nl-NL', { timeZone: 'Europe/Amsterdam', dateStyle: 'short', timeStyle: 'short' })}</td>
+                  <td><span className={`badge ${label[e.action]?.[1] ?? ''}`}>{label[e.action]?.[0] ?? e.action}</span></td>
+                  <td className="small">{e.email || '–'}</td>
+                  <td className="small">{e.detail}</td>
+                  <td className="small muted">{e.ip || '–'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
       </>
     );
   }
