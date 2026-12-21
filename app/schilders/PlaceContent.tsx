@@ -7,7 +7,7 @@ import { Icon } from '@/app/components/Icon';
 
 export function priceRange(jobType: string) {
   const r = RATE_PER_M2[jobType] ?? 20;
-  return `${euro(Math.round(r * 0.85))} – ${euro(Math.round(r * 1.15))}`;
+  return `${euro(Math.round(r * 0.85))} tot ${euro(Math.round(r * 1.15))}`;
 }
 
 export function PlaceHero({ title, intro, cta, crumb }: { title: React.ReactNode; intro: string; cta: string; crumb?: { href: string; label: string } }) {

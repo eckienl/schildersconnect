@@ -25,7 +25,7 @@ export function range(type: string, m2 = 1) {
 
 export function rangeText(type: string, m2 = 1) {
   const [lo, hi] = range(type, m2);
-  return `${euro(lo)} – ${euro(hi)}`;
+  return `${euro(lo)} tot ${euro(hi)}`;
 }
 
 const BTW_FAQ: [string, string] = [

@@ -5,8 +5,8 @@ export type SizeClass = keyof typeof MATCH_COST;
 /** Budget options the customer picks from. They also set the match price for painters. */
 export const BUDGETS = [
   { id: 'klein', label: 'Tot € 500', hint: 'Bijv. één kamer, een deur of een plafond', low: 0, high: 500, size: 'klein' as SizeClass },
-  { id: 'middel', label: '€ 500 – € 2.000', hint: 'Bijv. een paar kamers of een trapgat', low: 500, high: 2000, size: 'middel' as SizeClass },
-  { id: 'groot', label: '€ 2.000 – € 5.000', hint: 'Bijv. een verdieping of alle kozijnen buiten', low: 2000, high: 5000, size: 'groot' as SizeClass },
+  { id: 'middel', label: '€ 500 tot € 2.000', hint: 'Bijv. een paar kamers of een trapgat', low: 500, high: 2000, size: 'middel' as SizeClass },
+  { id: 'groot', label: '€ 2.000 tot € 5.000', hint: 'Bijv. een verdieping of alle kozijnen buiten', low: 2000, high: 5000, size: 'groot' as SizeClass },
   { id: 'extra', label: 'Meer dan € 5.000', hint: 'Bijv. een heel huis, buitengevel, bedrijfspand of VvE', low: 5000, high: 0, size: 'extra' as SizeClass },
   { id: 'onbekend', label: 'Weet ik nog niet', hint: 'De schilder adviseert je', low: 0, high: 0, size: 'middel' as SizeClass },
 ] as const;
@@ -54,7 +54,7 @@ export function budgetLabel(job: { estimate_low: number; estimate_high: number }
   if (low === 0 && high === 0) return 'Budget: nog onbekend';
   if (high === 0) return `Budget: meer dan ${euro(low)}`;
   if (low === 0) return `Budget: tot ${euro(high)}`;
-  return `Budget: ${euro(low)} – ${euro(high)}`;
+  return `Budget: ${euro(low)} tot ${euro(high)}`;
 }
 
 /**
