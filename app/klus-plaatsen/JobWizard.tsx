@@ -120,7 +120,7 @@ export function JobWizard({ loggedIn, defaults = {}, budgetLocked = false }: { l
         <span>Stap {step + 1} van {steps.length}: {steps[step]}</span>
         <span>{Math.round(((step + 1) / steps.length) * 100)}%</span>
       </div>
-      <div className="wizard-progress"><span style={{ width: `${((step + 1) / steps.length) * 100}%` }} /></div>
+      <div className="wizard-progress"><span style={{ transform: `scaleX(${(step + 1) / steps.length})` }} /></div>
 
       <div className="card" style={{ marginTop: 18 }}>
         {error && <div className="alert alert-error" style={{ marginBottom: 16 }}>{error}</div>}

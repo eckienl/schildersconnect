@@ -113,7 +113,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
         <div className="container">
           <div className="h-business">
             <div>
-              <h2 className="h-h2" style={{ color: '#fff' }}>Bedrijfspand, VvE of complex laten schilderen?</h2>
+              <h2 className="h-h2" style={{ color: 'var(--white)' }}>Bedrijfspand, VvE of complex laten schilderen?</h2>
               <p style={{ margin: 0, opacity: 0.85 }}>Plaats een zakelijke opdracht en ontvang reacties van schildersbedrijven die gewend zijn aan grotere projecten en meerjarig onderhoud.</p>
             </div>
             <Link href={`/klus-plaatsen?soort=${encodeURIComponent('Zakelijk / bedrijfspand')}`} className="btn btn-lg">Zakelijke opdracht plaatsen</Link>

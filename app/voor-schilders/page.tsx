@@ -71,7 +71,7 @@ export default async function Page() {
         <div className="container">
           <div className="h-business">
             <div>
-              <h2 className="h-h2" style={{ color: '#fff' }}>Klaar om te beginnen?</h2>
+              <h2 className="h-h2" style={{ color: 'var(--white)' }}>Klaar om te beginnen?</h2>
               <p style={{ margin: 0, opacity: 0.85 }}>Aanmelden kost een paar minuten. Na de controle zie je direct de opdrachten in jouw regio.</p>
             </div>
             <Link href="/registreren?rol=schilder" className="btn btn-lg">Aanmelden als schilder</Link>

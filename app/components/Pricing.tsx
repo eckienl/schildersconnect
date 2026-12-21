@@ -11,7 +11,7 @@ export function Pricing() {
   ];
   return (
     <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
-      <div className="row" style={{ background: 'var(--navy)', color: '#fff', padding: '28px 32px', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16 }}>
+      <div className="row" style={{ background: 'var(--navy)', color: 'var(--white)', padding: '28px 32px', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16 }}>
         <div>
           <div style={{ fontSize: '0.95rem', opacity: 0.8 }}>Prijs per lead</div>
           <div style={{ fontSize: '2.6rem', fontWeight: 800, lineHeight: 1.1 }}>{eur(exVat(LEAD_PRICE_CENTS))} <span style={{ fontSize: '1rem', fontWeight: 600, opacity: 0.8 }}>excl. btw</span></div>

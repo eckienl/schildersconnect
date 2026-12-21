@@ -6,7 +6,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ e
   return (
     <div className="auth-wrap">
       <div className="container auth-card">
-        <div className="card center">
+        <div className="auth-done center">
           <span style={{ color: 'var(--green)', display: 'inline-flex' }}><Icon name="check" size={56} strokeWidth={2.4} /></span>
           <h1 style={{ fontSize: '1.7rem' }}>Je opdracht is geplaatst!</h1>
           <p>

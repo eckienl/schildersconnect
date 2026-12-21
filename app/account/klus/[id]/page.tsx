@@ -76,7 +76,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
               const p = r.painters;
               const chosen = r.status === 'chosen';
               return (
-                <div key={r.id} className="card" style={chosen ? { borderColor: '#9fd8b6' } : undefined}>
+                <div key={r.id} className="card" style={chosen ? { borderColor: 'var(--mint-text)' } : undefined}>
                   <div className="row between">
                     <div>
                       <h3 style={{ margin: 0 }}>{p?.company_name}</h3>
@@ -102,9 +102,10 @@ export default async function Page({ params, searchParams }: { params: Promise<{
                   )}
                   {chosen ? (
                     <div className="alert alert-success">
-                      <strong>Gekozen.</strong> Contact: {p?.profiles?.full_name} · <a href={`tel:${p?.profiles?.phone}`}>{p?.profiles?.phone}</a> ·{' '}
-                      <a href={`mailto:${p?.profiles?.email}`}>{p?.profiles?.email}</a>
-                      {p?.website && <> · <a href={p.website} target="_blank" rel="noreferrer">website</a></>}
+                      <strong>Gekozen.</strong> Neem contact op met {p?.profiles?.full_name}:
+                      <br />Telefoon: <a href={`tel:${p?.profiles?.phone}`}>{p?.profiles?.phone}</a>
+                      <br />E-mail: <a href={`mailto:${p?.profiles?.email}`}>{p?.profiles?.email}</a>
+                      {p?.website && <><br />Website: <a href={p.website} target="_blank" rel="noreferrer">{p.website.replace(/^https?:\/\//, '')}</a></>}
                     </div>
                   ) : r.status === 'awaiting_payment' ? (
                     <div className="alert alert-info">

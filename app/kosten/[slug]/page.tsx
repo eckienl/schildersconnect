@@ -46,7 +46,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           <p className="h-lead">{g.intro}</p>
           <div className="h-answer">
             <span>Gemiddelde prijs</span>
-            <strong>{euro(lo)} – {euro(hi)} <small>per m²</small></strong>
+            <strong>{euro(lo)} tot {euro(hi)} <small>per m²</small></strong>
             <span>inclusief materiaal en btw</span>
           </div>
           <Link href={cta} className="btn btn-lg h-cta">Vraag prijzen aan voor jouw klus</Link>

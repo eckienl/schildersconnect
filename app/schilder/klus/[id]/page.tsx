@@ -61,8 +61,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
 
         {mine?.status === 'awaiting_payment' && (
           <div className="card" style={{ borderColor: 'var(--orange)', borderWidth: 2 }}>
-            <span className="badge badge-orange">De klant kiest jou</span>
-            <h2 style={{ fontSize: '1.4rem', margin: '10px 0 6px' }}>Bevestig en ontvang de contactgegevens</h2>
+            <h2 style={{ fontSize: '1.4rem', margin: '0 0 6px' }}>De klant kiest jou: bevestig en ontvang de contactgegevens</h2>
             <p style={{ margin: '0 0 14px' }}>
               {job.profiles?.full_name?.split(' ')[0] ?? 'De klant'} wil met jou in contact komen. Betaal de lead van <strong>{leadPriceText()}</strong> via
               iDEAL en je ziet direct naam, telefoonnummer, e-mail en adres. Bevestig uiterlijk <strong>{deadline(mine.selected_at)}</strong>; daarna

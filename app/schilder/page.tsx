@@ -31,21 +31,18 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
           <div className="card">
             {painter.status === 'rejected' ? (
               <>
-                <span className="badge badge-red">Afgewezen</span>
-                <h1 style={{ fontSize: '1.6rem', marginTop: 10 }}>Je aanmelding is niet goedgekeurd</h1>
+                <h1 style={{ fontSize: '1.6rem' }}>Je aanmelding is niet goedgekeurd</h1>
                 <p className="muted">{painter.admin_note || 'Neem contact met ons op als je denkt dat dit niet klopt.'}</p>
               </>
             ) : painter.status === 'needs_info' ? (
               <>
-                <span className="badge badge-yellow">Aanvulling nodig</span>
-                <h1 style={{ fontSize: '1.6rem', marginTop: 10 }}>We hebben nog iets van je nodig</h1>
+                <h1 style={{ fontSize: '1.6rem' }}>Aanvulling nodig: we hebben nog iets van je nodig</h1>
                 <p>{painter.admin_note}</p>
                 <Link href="/schilder/aanmelden" className="btn">Gegevens aanvullen</Link>
               </>
             ) : (
               <>
-                <span className="badge badge-orange">In behandeling</span>
-                <h1 style={{ fontSize: '1.6rem', marginTop: 10 }}>Je aanmelding is in behandeling</h1>
+                <h1 style={{ fontSize: '1.6rem' }}>Je aanmelding is in behandeling</h1>
                 <p className="muted">
                   We controleren de gegevens van {painter.company_name}, meestal binnen 2 werkdagen. Je krijgt bericht zodra je
                   opdrachten kunt bekijken.
@@ -53,7 +50,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
                 <ol style={{ paddingLeft: 0, listStyle: 'none', display: 'grid', gap: 10 }}>
                   {steps.map(([label, done], i) => (
                     <li key={label} className="row" style={{ gap: 10 }}>
-                      <span className="step-num" style={{ margin: 0, width: 30, height: 30, fontSize: '0.9rem', background: done ? 'var(--green)' : 'var(--line)', color: done ? '#fff' : 'var(--muted)' }}>
+                      <span className="step-num" style={{ margin: 0, width: 30, height: 30, fontSize: '0.9rem', background: done ? 'var(--green-text)' : 'var(--line)', color: done ? 'var(--white)' : 'var(--muted)' }}>
                         {done ? <Icon name="check" size={16} strokeWidth={3} /> : i + 1}
                       </span>
                       <span style={{ fontWeight: done ? 700 : 500 }}>{label}</span>

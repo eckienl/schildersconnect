@@ -13,8 +13,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ r
         <div className="card">
           {role === 'schilder' ? (
             <>
-              <span className="badge badge-orange">Voor schilders</span>
-              <h1 style={{ fontSize: '1.7rem', marginTop: 10 }}>Aanmelden als schilder</h1>
+              <h1 style={{ fontSize: '1.7rem' }}>Aanmelden als schilder</h1>
               <p className="muted">
                 Stap 1 van 2: maak een account aan. Daarna vul je je bedrijfsgegevens in en controleren wij je aanmelding.
                 Reageren is gratis; je betaalt alleen als een klant jou kiest.
