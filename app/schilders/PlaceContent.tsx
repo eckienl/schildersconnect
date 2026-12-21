@@ -23,6 +23,7 @@ export function PlaceHero({ title, intro, cta }: { title: React.ReactNode; intro
           <li>Gescreende schilders</li><li>Maximaal 3 schilders krijgen je gegevens</li><li>Reacties meestal binnen 24 uur</li>
         </ul>
       </div>
+      <div className="mobile-cta"><Link href={cta} className="btn btn-lg btn-block">Plaats je opdracht</Link></div>
     </section>
   );
 }

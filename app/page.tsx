@@ -19,7 +19,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
         <div className="container hero-grid">
           <div className="hero-text">
             <h1>
-              Vind de juiste schilder
+              Vind de juiste schilder{' '}
               <br />
               voor jouw <span className="accent">schilderwerk</span>
             </h1>
@@ -43,10 +43,10 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
               </Link>
             </div>
             <ul className="checks">
-              <li>Geverifieerde schilders</li>
+              <li>Gescreende schilders</li>
               <li>Vergelijk reacties</li>
-              <li>Echte beoordelingen</li>
-              <li>Landelijke dekking</li>
+              <li>Jij kiest wie je spreekt</li>
+              <li>Door heel Nederland</li>
             </ul>
           </div>
           <div className="hero-photo">
@@ -61,7 +61,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
             ['house', 'Particulier & Zakelijk', 'Voor woning, VvE, bedrijfspand en meer'],
             ['roller', 'Alleen Schilders', 'Gespecialiseerd in schilderwerk'],
             ['pin', 'Door heel Nederland', 'Schilders in alle 12 provincies'],
-            ['shield', 'Betrouwbaar', 'Gescreende bedrijven en echte reviews'],
+            ['shield', 'Betrouwbaar', 'Gescreend op KvK en verzekering'],
             ['handshake', 'Snel & Eenvoudig', 'Plaats een opdracht, ontvang reacties'],
           ].map(([icon, title, text]) => (
             <div key={title} className="feature">
@@ -81,7 +81,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
             {[
               ['Plaats je opdracht', 'Vertel in een paar stappen wat er geschilderd moet worden. Voeg foto’s toe en geef je budget aan.'],
               ['Ontvang reacties', 'Gescreende schilders uit jouw regio reageren met een bericht en een prijsindicatie. Je gegevens blijven verborgen.'],
-              ['Kies de juiste schilder', 'Vergelijk profielen en reviews en kies er maximaal drie. Pas dan wisselen jullie contactgegevens uit.'],
+              ['Kies de juiste schilder', 'Vergelijk de reacties en prijsindicaties en kies er maximaal drie. Pas dan wisselen jullie contactgegevens uit.'],
             ].map(([title, text], i) => (
               <div key={title} className="card">
                 <div className="step-num">{i + 1}</div>
@@ -155,6 +155,9 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
           </p>
         </div>
       </section>
+      <div className="mobile-cta">
+        <Link href="/klus-plaatsen" className="btn btn-lg btn-block">Plaats je opdracht</Link>
+      </div>
     </>
   );
 }

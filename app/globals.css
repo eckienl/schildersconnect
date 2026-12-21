@@ -338,3 +338,46 @@ body.has-demo { padding-bottom: 76px; }
 .faq summary::after { content: '+'; color: var(--orange); font-weight: 800; }
 .faq details[open] summary::after { content: '–'; }
 .faq details p { margin: 10px 0 0; color: var(--muted); }
+
+
+/* ---------- Mobile-first polish (dec 2026) ---------- */
+/* Hero checks: tidy 2x2 grid instead of ragged wrapping */
+.checks { display: grid; grid-template-columns: repeat(2, max-content); gap: 10px 28px; }
+@media (max-width: 420px) { .checks { grid-template-columns: 1fr; gap: 8px; } }
+@media (max-width: 560px) {
+  .hero-text h1 br { display: none; }
+  .hero-text h1 { font-size: 2.05rem; }
+  .hero-text p.lead { font-size: 1.05rem; }
+  .hero-photo { height: 220px; }
+}
+/* Feature strip on phones: compact rows with the icon on the left, no orphan tile */
+@media (max-width: 900px) {
+  .features-grid { grid-template-columns: 1fr; padding-top: 8px; padding-bottom: 8px; }
+  .feature { display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; text-align: left; padding: 14px 0; border-right: 0; border-bottom: 1px solid var(--line); align-items: center; }
+  .feature:last-child { border-bottom: 0; }
+  .feature .ficon { grid-row: span 2; margin: 0; }
+  .feature .ficon svg { width: 32px; height: 32px; }
+  .feature h3 { margin: 0; font-size: 1rem; }
+  .feature p { font-size: 0.9rem; }
+}
+/* Netherlands band: keep the chips inside the page width on desktop */
+@media (min-width: 901px) {
+  .utrecht-map { padding: 24px max(24px, calc((100vw - 1200px) / 2 + 24px)) 24px 12px; }
+  .utrecht-text { padding: 36px 24px 36px 36px; }
+}
+@media (max-width: 900px) { .utrecht-text { padding: 28px 24px; } }
+/* Section heads stack neatly on phones */
+@media (max-width: 640px) {
+  .section { padding: 48px 0; }
+  .section-head { flex-direction: column; align-items: flex-start; gap: 8px; }
+}
+/* Sticky call to action on phones so customers always find it */
+.mobile-cta { display: none; }
+@media (max-width: 720px) {
+  .mobile-cta { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,255,255,0.96); border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(14,33,64,0.08); }
+  .mobile-cta .btn { min-height: 48px; }
+  body:has(.mobile-cta) .footer { padding-bottom: 96px; }
+}
+/* Touch targets */
+@media (max-width: 720px) { .btn { min-height: 44px; } .footer a { padding: 4px 0; } }
+@media (max-width: 800px) { .footer-grid > div:first-child { grid-column: 1 / -1; } }

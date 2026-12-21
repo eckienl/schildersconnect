@@ -10,7 +10,7 @@ export function Pricing() {
     [`Je betaalt ${eur(exVat(LEAD_PRICE_CENTS))}`, `Binnen ${PAY_WINDOW_HOURS} uur via iDEAL, met factuur. Direct daarna zie je naam, telefoon, e-mail en adres.`],
   ];
   return (
-    <div className="card" style={{ maxWidth: 980, margin: '0 auto', padding: 0, overflow: 'hidden' }}>
+    <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
       <div className="row" style={{ background: 'var(--navy)', color: '#fff', padding: '28px 32px', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16 }}>
         <div>
           <div style={{ fontSize: '0.95rem', opacity: 0.8 }}>Prijs per lead</div>
