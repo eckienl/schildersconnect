@@ -5,6 +5,7 @@
   --orange: #f26a1b;
   --orange-dark: #d4560c;
   --orange-soft: #fff1e7;
+  --orange-text: #b54708; /* orange for text on white: 5:1 contrast */
   --ink: #12213b;
   --muted: #5a6478;
   --line: #e2e6ee;
@@ -583,3 +584,18 @@ body.tour-focus .side { position: relative; z-index: 201; box-shadow: 0 0 0 4px 
   .h-factors { grid-template-columns: repeat(2, 1fr); }
 }
 .masked { letter-spacing: 0.02em; color: var(--muted); }
+
+/* Wizard: job types as compact tiles, same as the picker on the home page */
+.options.types { grid-template-columns: 1fr 1fr; gap: 8px; }
+.options.types .option > span { flex-direction: row; justify-content: flex-start; text-align: left; gap: 10px; min-height: 60px; padding: 10px 12px; font-weight: 600; line-height: 1.25; }
+.options.types .option > span svg { flex-shrink: 0; }
+@media (min-width: 720px) {
+  .options.types { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .options.types .option > span { min-height: 72px; padding: 14px 16px; }
+}
+/* Steps: text starts right under the number, whatever the length of the neighbours */
+.h-steps li { align-content: start; }
+/* Text links: underline instead of an arrow */
+.link-arrow, .h-other { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+
+.link-arrow, .h-other, .label-row a { color: var(--orange-text); }

@@ -15,7 +15,7 @@ export function Pricing() {
         <div>
           <div style={{ fontSize: '0.95rem', opacity: 0.8 }}>Prijs per lead</div>
           <div style={{ fontSize: '2.6rem', fontWeight: 800, lineHeight: 1.1 }}>{eur(exVat(LEAD_PRICE_CENTS))} <span style={{ fontSize: '1rem', fontWeight: 600, opacity: 0.8 }}>excl. btw</span></div>
-          <div style={{ fontSize: '0.95rem', opacity: 0.8 }}>{eur(inclVat(LEAD_PRICE_CENTS))} incl. btw · voor elke klus dezelfde prijs</div>
+          <div style={{ fontSize: '0.95rem', opacity: 0.8 }}>{eur(inclVat(LEAD_PRICE_CENTS))} incl. btw, voor elke klus dezelfde prijs</div>
         </div>
         <Link href="/registreren?rol=schilder" className="btn btn-lg">Aanmelden als schilder</Link>
       </div>

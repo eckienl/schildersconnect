@@ -30,7 +30,7 @@ export default async function Page() {
                 <div className="meta"><span>{r.jobs?.city}</span><span>Gereageerd {new Date(r.created_at).toLocaleDateString('nl-NL')}</span></div>
               </div>
               {r.status === 'awaiting_payment' ? (
-                <span className="badge badge-orange">Klant kiest jou · bevestig binnen 48 uur</span>
+                <span className="badge badge-orange">De klant kiest jou: bevestig binnen 48 uur</span>
               ) : r.status === 'chosen' ? (
                 <span className="badge badge-green">Contactgegevens beschikbaar</span>
               ) : r.status === 'refunded' ? (
@@ -40,7 +40,7 @@ export default async function Page() {
               ) : r.jobs?.status !== 'open' ? (
                 <span className="badge">Opdracht gesloten</span>
               ) : (
-                <span className="badge badge-yellow">Wacht op klant · gratis tot de klant jou kiest</span>
+                <span className="badge badge-yellow">Wacht op de klant, gratis tot hij jou kiest</span>
               )}
             </Link>
           ))}

@@ -104,7 +104,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
         </div>
         <div className="row between" style={{ marginTop: 18 }}>
           <h2 style={{ fontSize: '1.2rem', margin: 0 }}>Nieuwste opdrachten</h2>
-          <Link href="/schilder/opdrachten" className="link-arrow">Alle {fresh.length} opdrachten <Icon name="arrow" size={16} /></Link>
+          <Link href="/schilder/opdrachten" className="link-arrow">Alle {fresh.length} opdrachten</Link>
         </div>
         {fresh.length === 0 ? (
           <div className="empty">Er staan op dit moment geen nieuwe opdrachten voor je klaar. Je betaalt niets zolang er niets gebeurt.</div>

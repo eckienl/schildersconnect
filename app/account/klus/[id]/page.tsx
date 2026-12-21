@@ -69,7 +69,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
 
           {!responses || responses.length === 0 ? (
             <div className="empty">
-              Nog geen reacties. Gescreende schilders in de buurt van {job.city} zien je opdracht nu. Meestal komen de eerste reacties binnen 24 uur.
+              Nog geen reacties. Gescreende schilders in de buurt van {job.city} zien je opdracht nu. We mailen je zodra er een reactie binnenkomt.
             </div>
           ) : (
             responses.map((r: any) => {

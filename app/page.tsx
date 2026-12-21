@@ -49,7 +49,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
                   </Link>
                 ))}
               </div>
-              <Link href="/klus-plaatsen" className="h-other">Iets anders? Beschrijf je klus <Icon name="arrow" size={16} /></Link>
+              <Link href="/klus-plaatsen" className="h-other">Iets anders? Beschrijf je klus</Link>
             </div>
 
             <ul className="h-trust">
@@ -64,13 +64,12 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
             <div className="h-example-card">
               <div className="h-example-head">
                 <span className="h-avatar">VD</span>
-                <div><strong>Van Dijk Schilderwerken</strong><span>Utrecht · gescreend</span></div>
+                <div><strong>Van Dijk Schilderwerken</strong><span>Utrecht, gescreend</span></div>
               </div>
               <p>Goedemiddag, wij kunnen over twee weken starten en zijn in drie dagen klaar, inclusief afplakken en opruimen. Graag kom ik eerst even kijken.</p>
               <div className="h-example-foot"><span>Prijsindicatie</span><strong>€ 1.650 incl. btw</strong></div>
               <span className="btn btn-block" aria-hidden="true">Kies deze schilder</span>
             </div>
-            <div className="h-example-card h-example-back" aria-hidden="true" />
           </aside>
         </div>
       </section>
@@ -95,7 +94,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
           <div>
             <h2 className="h-h2">Wat kost een schilder?</h2>
             <p className="h-muted">Indicatie per m², inclusief materiaal en btw. De echte prijs hangt af van de ondergrond, de staat van het werk en de bereikbaarheid. Klik op een soort werk voor rekenvoorbeelden en tips.</p>
-            <Link href="/kosten" className="link-arrow">Alle prijzen <Icon name="arrow" size={16} /></Link>
+            <Link href="/kosten" className="link-arrow">Alle prijzen</Link>
           </div>
           <ul className="h-prices">
             {PICK.map((t) => (
@@ -126,7 +125,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
         <div className="container">
           <div className="h-head">
             <h2 className="h-h2">Schilder in de buurt</h2>
-            <Link href="/schilders" className="link-arrow">Alle plaatsen <Icon name="arrow" size={16} /></Link>
+            <Link href="/schilders" className="link-arrow">Alle plaatsen</Link>
           </div>
           <ul className="h-cities">
             {CITIES.map((c) => (
@@ -145,7 +144,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
             </div>
             <div className="h-painters-actions">
               <Link href="/registreren?rol=schilder" className="btn btn-navy">Aanmelden als schilder</Link>
-              <Link href="/voor-schilders" className="link-arrow">Zo werkt het <Icon name="arrow" size={16} /></Link>
+              <Link href="/voor-schilders" className="link-arrow">Zo werkt het</Link>
             </div>
           </div>
         </div>

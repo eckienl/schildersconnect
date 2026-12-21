@@ -48,11 +48,11 @@ export default async function Page({ params }: { params: Promise<{ plaats: strin
             <h2 className="h-h2">Wat kost {type.toLowerCase()} in {p.name}?</h2>
             <p>Reken op ongeveer <strong>{priceRange(type)} per m²</strong>, inclusief materiaal en btw.</p>
             <p className="h-muted">Voorbeeld: {m2} m² kost dan rond de {euro(Math.round(m2 * rate * 0.85))} tot {euro(Math.round(m2 * rate * 1.15))}. Slecht schilderwerk, houtrot of een steiger maken het duurder.</p>
-            {costGuideForType(type) && <Link href={`/kosten/${costGuideForType(type)!.slug}`} className="link-arrow">Complete prijsgids {type.toLowerCase()} <Icon name="arrow" size={16} /></Link>}
+            {costGuideForType(type) && <Link href={`/kosten/${costGuideForType(type)!.slug}`} className="link-arrow">Complete prijsgids {type.toLowerCase()}</Link>}
           </div>
           <div className="h-note">
             <h3><Icon name="shield" size={20} />Veilig en vrijblijvend</h3>
-            <p>Alle schilders zijn gecontroleerd op KvK-inschrijving en verzekering. Opdrachtgevers betalen niets, en alleen de schilders die jij kiest krijgen je contactgegevens.</p>
+            <p>Alle schilders zijn gecontroleerd op KvK-inschrijving en verzekering. Opdrachtgevers betalen niets, en alleen de schilder die jij kiest krijgt je contactgegevens.</p>
           </div>
         </div>
       </section>

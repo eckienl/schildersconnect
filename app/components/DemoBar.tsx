@@ -12,7 +12,7 @@ export async function DemoBar() {
   const options: [string, string][] = [['bezoeker', 'Bezoeker'], ...Object.entries(DEMO_USERS).map(([k, u]) => [k, u.label] as [string, string])];
   return (
     <div className="demobar" role="region" aria-label="Demomodus">
-      <span className="demobar-label">Demo · bekijk als</span>
+      <span className="demobar-label">Demo: bekijk als</span>
       <form action={demoSwitch} className="demobar-options">
         {options.map(([k, label]) => (
           <button key={k} name="role" value={k} className={current === k ? 'active' : ''}>{label}</button>

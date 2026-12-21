@@ -27,13 +27,13 @@ export default async function Page() {
             <p className="h-lead">Reageer op schilderopdrachten in jouw regio. Pas als een klant jou uitkiest, betaal je {price} excl. btw voor zijn contactgegevens.</p>
             <div className="h-actions">
               <Link href="/registreren?rol=schilder" className="btn btn-lg">Aanmelden als schilder</Link>
-              <Link href="/veelgestelde-vragen" className="link-arrow">Veelgestelde vragen <Icon name="arrow" size={16} /></Link>
+              <Link href="/veelgestelde-vragen" className="link-arrow">Veelgestelde vragen</Link>
             </div>
           </div>
           <aside className="h-price-card" aria-label="Prijs per lead">
             <span>Prijs per lead</span>
             <strong>{price}</strong>
-            <small>excl. btw · {eur(inclVat(LEAD_PRICE_CENTS))} incl. btw</small>
+            <small>excl. btw ({eur(inclVat(LEAD_PRICE_CENTS))} incl. btw)</small>
             <ul>
               <li><Icon name="check" size={18} />Reageren is gratis</li>
               <li><Icon name="check" size={18} />Elke klus dezelfde prijs</li>

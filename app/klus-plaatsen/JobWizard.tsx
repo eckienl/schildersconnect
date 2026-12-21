@@ -117,7 +117,7 @@ export function JobWizard({ loggedIn, defaults = {}, budgetLocked = false }: { l
   return (
     <form ref={formRef} onSubmit={onSubmit} className="wizard" noValidate>
       <div className="row between small muted">
-        <span>Stap {step + 1} van {steps.length} · {steps[step]}</span>
+        <span>Stap {step + 1} van {steps.length}: {steps[step]}</span>
         <span>{Math.round(((step + 1) / steps.length) * 100)}%</span>
       </div>
       <div className="wizard-progress"><span style={{ width: `${((step + 1) / steps.length) * 100}%` }} /></div>
@@ -129,11 +129,11 @@ export function JobWizard({ loggedIn, defaults = {}, budgetLocked = false }: { l
         <div className="wizard-step" style={show(0)}>
           <h2>Wat moet er geschilderd worden?</h2>
           <p className="muted">Kies wat het beste past. Je kunt het straks toelichten.</p>
-          <div className="options big">
+          <div className="options types">
             {JOB_TYPES.map((t) => (
               <label key={t} className="option">
-                <input type="radio" name="job_type" value={t} checked={v.job_type === t} onChange={set('job_type')} />
-                <span><Icon name={TYPE_ICON[t] ?? 'roller'} size={28} />{t}</span>
+                <input type="radio" name="job_type" value={t} checked={v.job_type === t} onChange={(e) => { set('job_type')(e); if (!edit) { setError(''); setStep(1); window.scrollTo({ top: 0, behavior: 'smooth' }); } }} />
+                <span><Icon name={TYPE_ICON[t] ?? 'roller'} size={24} />{t.replace(' / ', ' & ')}</span>
               </label>
             ))}
           </div>
@@ -294,7 +294,7 @@ export function JobWizard({ loggedIn, defaults = {}, budgetLocked = false }: { l
           <h2>{edit ? 'Controleer je wijzigingen' : loggedIn ? 'Controleer je opdracht' : 'Bijna klaar! Waar mogen schilders je bereiken?'}</h2>
           <dl className="summary" style={{ margin: '14px 0 20px' }}>
             <dt>Opdracht</dt><dd>{v.title || '–'}</dd>
-            <dt>Soort werk</dt><dd>{v.job_type || '–'} · {v.location_type || '–'}</dd>
+            <dt>Soort werk</dt><dd>{v.job_type || '–'}, {(v.location_type || '–').toLowerCase()}</dd>
             <dt>Oppervlakte</dt><dd>{v.surface_m2 ? `ca. ${v.surface_m2} m²` : '–'}</dd>
             <dt>Planning</dt><dd>{v.timing || '–'}</dd>
             <dt>Budget</dt><dd>{budgetText}</dd>
@@ -304,7 +304,7 @@ export function JobWizard({ loggedIn, defaults = {}, budgetLocked = false }: { l
             <div className="form">
               <p className="muted" style={{ margin: 0 }}>
                 We maken een gratis account voor je aan, zodat je reacties kunt bekijken en je opdracht kunt aanpassen. Je
-                gegevens gaan alleen naar schilders die jij kiest.
+                gegevens gaan alleen naar de schilder die jij kiest.
               </p>
               <div className="field">
                 <label htmlFor="full_name">Je naam</label>
@@ -339,7 +339,7 @@ export function JobWizard({ loggedIn, defaults = {}, budgetLocked = false }: { l
             <button type="button" className="btn btn-ghost" onClick={prev}><Icon name="back" size={18} /> Vorige</button>
           ) : <span />}
           {step < last ? (
-            <button type="button" className="btn" onClick={next}>Volgende <Icon name="arrow" size={18} /></button>
+            <button type="button" className="btn" onClick={next}>Volgende</button>
           ) : (
             <button type="submit" className="btn btn-lg" disabled={pending}>
               {pending ? 'Bezig…' : edit ? 'Wijzigingen opslaan' : 'Opdracht gratis plaatsen'}
@@ -347,7 +347,7 @@ export function JobWizard({ loggedIn, defaults = {}, budgetLocked = false }: { l
           )}
         </div>
       </div>
-      {!edit && <p className="small muted center" style={{ marginTop: 12 }}>Gratis en vrijblijvend · Alleen schilders die jij kiest krijgen je contactgegevens</p>}
+      {!edit && <p className="small muted center" style={{ marginTop: 12 }}>Gratis en vrijblijvend. Alleen de schilder die jij kiest krijgt je contactgegevens.</p>}
     </form>
   );
 }

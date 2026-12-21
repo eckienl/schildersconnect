@@ -8,7 +8,7 @@ export const metadata = { title: 'Veelgestelde vragen – SchildersConnect' };
 const PARTICULIER: [string, string][] = [
   ['Wat kost het om een opdracht te plaatsen?', 'Niets. Plaatsen, reacties ontvangen en een schilder kiezen is gratis en vrijblijvend.'],
   ['Wie krijgt mijn telefoonnummer?', 'Alleen de schilder die jij kiest en die daarna bevestigt. Je kiest één schilder per opdracht. Andere schilders zien alleen je plaats en de eerste cijfers van je postcode.'],
-  ['Hoe snel krijg ik reacties?', 'Meestal binnen 24 uur. Garanderen kunnen we het niet: het hangt af van hoeveel schilders er in jouw regio beschikbaar zijn.'],
+  ['Hoe snel krijg ik reacties?', 'Dat hangt af van hoeveel schilders er in jouw regio beschikbaar zijn. We mailen je zodra er een reactie binnenkomt. Komt er na een paar dagen niets, pas dan je omschrijving aan of neem contact met ons op.'],
   ['Kan ik mijn opdracht nog aanpassen?', 'Ja, zolang hij open staat. Ga naar je opdracht en klik op Bewerken. Heb je al een schilder gekozen, dan ligt het budget vast.'],
   ['Zijn de schilders gecontroleerd?', 'Ja. We controleren elke schilder voordat hij opdrachten ziet: KvK-inschrijving, verzekering en portfolio.'],
 ];

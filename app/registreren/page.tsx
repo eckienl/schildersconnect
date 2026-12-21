@@ -23,7 +23,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ r
           ) : (
             <>
               <h1 style={{ fontSize: '1.7rem' }}>Account aanmaken</h1>
-              <p className="muted">Gratis en vrijblijvend. Je kiest zelf welke schilders je gegevens krijgen.</p>
+              <p className="muted">Gratis en vrijblijvend. Je kiest zelf welke schilder je gegevens krijgt.</p>
             </>
           )}
           <SignupForm role={role} next={sp.next ?? ''} />

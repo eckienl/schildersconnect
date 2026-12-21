@@ -3,7 +3,7 @@ const MESSAGES: Record<string, { type: 'error' | 'success' | 'info'; text: strin
   opgeslagen: { type: 'success', text: 'Opgeslagen.' },
   fout: { type: 'error', text: 'Er ging iets mis. Probeer het opnieuw.' },
   // customer
-  klus_geplaatst: { type: 'success', text: 'Je opdracht staat online. Gescreende schilders kunnen nu reageren; meestal binnen 24 uur. Je ziet hun reacties hier.' },
+  klus_geplaatst: { type: 'success', text: 'Je opdracht staat online. Gescreende schilders uit de buurt kunnen nu reageren. Je ziet hun reacties hier en we mailen je bij elke nieuwe reactie.' },
   ok: { type: 'success', text: 'Gelukt!' },
   gekozen: { type: 'success', text: 'Gekozen! We laten de schilder het weten. Zodra hij bevestigt (binnen 48 uur) zien jullie elkaars contactgegevens en krijg je een mail.' },
   niet_beschikbaar: { type: 'error', text: 'Deze schilder is niet meer beschikbaar voor deze klus.' },
