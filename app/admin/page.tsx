@@ -22,13 +22,27 @@ const STATUS: Record<string, [string, string]> = {
   rejected: ['Afgewezen', 'badge-red'],
 };
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ tab?: string; m?: string }> }) {
+function mask(v: string, kind: 'email' | 'phone') {
+  if (kind === 'email') {
+    const [user, domain] = v.split('@');
+    return `${user.slice(0, 1)}•••@${domain ?? ''}`;
+  }
+  const digits = v.replace(/\s/g, '');
+  return `${digits.slice(0, 3)} •••• ${digits.slice(-2)}`;
+}
+
+export default async function Page({ searchParams }: { searchParams: Promise<{ tab?: string; m?: string; toon?: string }> }) {
   const sp = await searchParams;
   const { profile } = await getSession();
   if (!profile) redirect('/inloggen?next=/admin');
   if (profile.role !== 'admin') redirect('/');
   const tab = ['schilders', 'klussen', 'aankopen', 'matches', 'beveiliging'].includes(sp.tab ?? '') ? sp.tab : 'schilders';
-  if (tab === 'schilders' || tab === 'matches') await logDataView(profile, `beheer: overzicht ${tab}`);
+  const shown = typeof sp.toon === 'string' ? sp.toon.slice(0, 64) : '';
+  if (shown) await logDataView(profile, `beheer: contactgegevens bekeken (${tab}, ${shown})`);
+  const reveal = (id: string, text: string | undefined | null, kind: 'email' | 'phone') =>
+    !text ? null : shown === id ? <span>{text}</span> : <span className="masked">{mask(text, kind)}</span>;
+  const showLink = (id: string) =>
+    shown === id ? null : <Link href={`/admin?tab=${tab}&toon=${id}`} className="small" scroll={false}>Toon contactgegevens</Link>;
   const client = db();
   await expireUnpaidLeads();
 
@@ -57,7 +71,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
               <div>
                 <h3 style={{ margin: 0 }}>{p.company_name}</h3>
                 <div className="meta">
-                  <span>{p.profiles?.full_name}</span><span>{p.profiles?.email}</span><span>{p.profiles?.phone}</span>
+                  <span>{p.profiles?.full_name}</span>{reveal(p.id, p.profiles?.email, 'email')}{reveal(p.id, p.profiles?.phone, 'phone')}{showLink(p.id)}
                 </div>
               </div>
               <span className={`badge ${STATUS[p.status]?.[1]}`}>{STATUS[p.status]?.[0]}</span>
@@ -106,7 +120,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
           {data.map((j: any) => (
             <tr key={j.id}>
               <td><strong>{j.title}</strong><div className="small muted">{j.postcode} {j.city} · {j.job_type} · {j.surface_m2} m²</div></td>
-              <td>{j.profiles?.full_name}<div className="small muted">{j.profiles?.email}</div></td>
+              <td>{j.profiles?.full_name}<div className="small muted">{reveal(j.id, j.profiles?.email, 'email')} {showLink(j.id)}</div></td>
               <td>
                 <div className="small">{budgetLabel(j)}</div>
                 <div className="small muted">Inschatting: {sizeLabel(j.size_class)}</div>
@@ -218,7 +232,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
             {rows.map((r: any) => (
               <tr key={r.id}>
                 <td>{r.selected_at || r.chosen_at ? new Date(r.selected_at ?? r.chosen_at).toLocaleDateString('nl-NL') : '–'}</td>
-                <td>{r.jobs?.title}<div className="small muted">{r.jobs?.city} · {r.jobs?.profiles?.full_name} {r.jobs?.profiles?.phone}</div></td>
+                <td>{r.jobs?.title}<div className="small muted">{r.jobs?.city} · {r.jobs?.profiles?.full_name} {reveal(r.id, r.jobs?.profiles?.phone, 'phone')} {showLink(r.id)}</div></td>
                 <td>{r.painters?.company_name}</td>
                 <td>{r.status === 'awaiting_payment' ? <span className="badge badge-orange">Wacht op betaling</span> : r.status === 'chosen' ? <span className="badge badge-green">Betaald</span> : <span className="badge">Terugbetaald</span>}</td>
                 <td>

@@ -582,3 +582,4 @@ body.tour-focus .side { position: relative; z-index: 201; box-shadow: 0 0 0 4px 
   .h-guides { grid-template-columns: repeat(2, 1fr); }
   .h-factors { grid-template-columns: repeat(2, 1fr); }
 }
+.masked { letter-spacing: 0.02em; color: var(--muted); }
