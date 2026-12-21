@@ -8,6 +8,7 @@ import { LEAD_PRICE_CENTS, eur, inclVat } from '@/lib/config';
 import { MOLLIE_ENABLED } from '@/lib/mollie';
 import { expireUnpaidLeads } from '@/lib/leads';
 import { DashShell } from '@/app/components/DashShell';
+import { QUICK_LOGIN_EMAIL, quickLoginOn } from '@/lib/quickLogin';
 import { Flash } from '@/app/components/Flash';
 import { approvePainter, cancelPurchase, confirmPurchase, refundMatch, rejectReport, removeJob, setPainterStatus } from './actions';
 
@@ -215,6 +216,11 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
         <div><div className="muted small">Beheer</div><h1>SchildersConnect admin</h1></div>
       </div>
       <div className="stack">
+        {quickLoginOn() && (
+          <div className="alert alert-info">
+            Testfase: {QUICK_LOGIN_EMAIL} kan inloggen zonder wachtwoord. Dit gaat vanzelf uit met een live Mollie-sleutel; haal het vóór de livegang weg (lib/quickLogin.ts).
+          </div>
+        )}
         <Flash code={sp.m} />
         <div className="grid grid-4">
           <div className="stat"><div className="num">{pendingCount ?? 0}</div><div className="lbl">Schilders wachten op controle</div></div>

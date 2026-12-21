@@ -19,7 +19,7 @@ export function LoginForm({ next }: { next: string }) {
           <label htmlFor="password">Wachtwoord</label>
           <Link href="/wachtwoord-vergeten" className="small">Wachtwoord vergeten?</Link>
         </div>
-        <input id="password" name="password" type="password" autoComplete="current-password" required />
+        <input id="password" name="password" type="password" autoComplete="current-password" />
       </div>
       <button className="btn btn-lg" disabled={pending}>{pending ? 'Bezig…' : 'Inloggen'}</button>
       <p className="small muted center">
