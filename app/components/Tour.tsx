@@ -21,7 +21,7 @@ const STEPS: Record<TourView, Step[]> = {
     { icon: 'building', title: 'Vul je bedrijfsprofiel in', text: 'Zet je KvK-nummer, verzekering en werkgebied in je bedrijfsprofiel. Wij controleren dat binnen 2 werkdagen. Daarna zie je de opdrachten.', href: '/schilder/aanmelden' },
     { icon: 'list', title: 'Reageer op opdrachten', text: 'Onder “Beschikbare opdrachten” zie je de klussen met omschrijving, m² en foto’s. Stuur een duidelijk bericht met een prijsindicatie; dat is wat de klant vergelijkt.', href: '/schilder/opdrachten' },
     { icon: 'coins', title: 'De klant kiest jou', text: 'De klant kiest één schilder per klus, dus de lead is alleen voor jou. Je krijgt een mail. Bevestig binnen 48 uur onder “Betalingen” met iDEAL (€ 25 excl. btw). Direct daarna zie je naam, telefoon, e-mail en adres, en staat je factuur klaar.', href: '/schilder/betalingen' },
-    { icon: 'shield', title: 'Geld terug als het niet klopt', text: 'Is de klant nep of onbereikbaar, of klopt de opdracht duidelijk niet? Meld het bij de opdracht en je krijgt je geld terug.', cta: ['/schilder/opdrachten', 'Bekijk de opdrachten'] },
+    { icon: 'shield', title: 'Klopt er iets niet?', text: 'Vermoed je een nepaanvraag of misbruik? Meld het bij de opdracht. Wij kijken ernaar en weren klanten die er misbruik van maken.', cta: ['/schilder/opdrachten', 'Bekijk de opdrachten'] },
   ],
   admin: [
     { icon: 'shield', title: 'Beheer', text: 'Hier houd je het platform op orde. Een korte rondleiding langs de tabbladen.' },

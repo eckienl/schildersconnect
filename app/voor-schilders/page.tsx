@@ -61,8 +61,8 @@ export default async function Page() {
             <p className="h-muted">Een lead is een klant die jou zelf heeft gekozen uit de reacties op zijn opdracht. Je krijgt dan zijn naam, telefoonnummer, e-mailadres en adres.</p>
           </div>
           <div className="h-note">
-            <h3><Icon name="shield" size={20} />Geld terug als het niet klopt</h3>
-            <p>Blijkt de klant nep of onbereikbaar, of klopt de opdracht duidelijk niet met de omschrijving? Dan krijg je je geld terug. Of je de opdracht krijgt, hangt af van jouw offerte en het gesprek met de klant; dat kunnen wij niet garanderen.</p>
+            <h3><Icon name="shield" size={20} />Echte klanten, geen gedeelde leads</h3>
+            <p>De klant kiest één schilder per klus, dus de lead deel je met niemand. Of je de opdracht krijgt, hangt af van jouw offerte en het gesprek met de klant; dat kunnen wij niet garanderen.</p>
           </div>
         </div>
       </section>

@@ -28,8 +28,8 @@ export default function Page() {
       <ol>
         <li>Na aanmelding controleert SchildersConnect je gegevens (onder meer KvK, verzekering en portfolio). Wijzen we een aanmelding af, dan laten we je weten waarom.</li>
         <li>Reageren op opdrachten is gratis. Kiest een opdrachtgever jou, dan is dat een <strong>lead</strong>. Je bevestigt de lead door binnen {PAY_WINDOW_HOURS} uur {leadPriceText()} te betalen via iDEAL; daarna krijgen jullie elkaars contactgegevens. Bevestig je niet op tijd, dan vervalt de keuze zonder kosten.</li>
-        <li>Een lead is contact met een opdrachtgever die jou koos en <strong>geen gegarandeerde opdracht</strong>. Wordt de opdracht daarna niet aan jou gegund, dan betalen we de lead niet terug.</li>
-        <li>We betalen een lead terug als de opdrachtgever na drie pogingen onbereikbaar is, de contactgegevens onjuist zijn, de aanvraag nep is, of de opdracht duidelijk niet overeenkomt met de omschrijving. Meld dit binnen 14 dagen na de betaling via je dashboard. SchildersConnect beslist over de melding en laat je weten waarom. Bij terugbetaling ontvang je een creditnota.</li>
+        <li>Een lead is contact met een opdrachtgever die jou koos en <strong>geen gegarandeerde opdracht</strong>. Een betaalde lead wordt <strong>niet terugbetaald</strong>, ook niet als de opdracht niet aan jou wordt gegund of als je de opdrachtgever niet bereikt.</li>
+        <li>Vermoed je een nepaanvraag of misbruik, meld het dan via je dashboard. We gebruiken meldingen om opdrachtgevers die misbruik maken te weren. Een melding geeft geen recht op terugbetaling; SchildersConnect kan alleen in uitzonderlijke gevallen, naar eigen inzicht, een bedrag crediteren.</li>
         <li>Je mag vóórdat een opdrachtgever jou kiest geen contactgegevens uitwisselen of contact buiten het platform om zoeken. Bij misbruik kan SchildersConnect je account blokkeren en de leadprijs alsnog in rekening brengen.</li>
         <li>Reacties op een opdracht ziet de opdrachtgever op volgorde van binnenkomst. SchildersConnect betaalt of rekent niets voor een hogere plek.</li>
         <li>

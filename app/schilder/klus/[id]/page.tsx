@@ -70,7 +70,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
               <input type="hidden" name="response_id" value={mine.id} />
               <button className="btn btn-lg">Bevestigen en betalen met iDEAL</button>
             </form>
-            <p className="small muted" style={{ margin: '12px 0 0' }}>Je ontvangt direct een factuur. Blijkt de klant nep of onbereikbaar, dan krijg je het bedrag terug.</p>
+            <p className="small muted" style={{ margin: '12px 0 0' }}>Je ontvangt direct een factuur.</p>
           </div>
         )}
 
@@ -106,7 +106,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
                 </div>
               ) : (
                 <details style={{ marginTop: 12 }}>
-                  <summary className="link-arrow" style={{ cursor: 'pointer' }}>Probleem met deze lead melden</summary>
+                  <summary className="link-arrow" style={{ cursor: 'pointer' }}>Nepaanvraag of misbruik melden</summary>
                   <form action={reportMatch} className="form" style={{ marginTop: 12 }}>
                     <input type="hidden" name="response_id" value={mine.id} />
                     <input type="hidden" name="job_id" value={job.id} />
@@ -114,7 +114,6 @@ export default async function Page({ params, searchParams }: { params: Promise<{
                       <label htmlFor="reason">Wat is er aan de hand?</label>
                       <select id="reason" name="reason" required defaultValue="">
                         <option value="" disabled>Kies…</option>
-                        <option>Klant is na 3 pogingen onbereikbaar</option>
                         <option>Contactgegevens kloppen niet</option>
                         <option>Nepaanvraag of geen echte opdracht</option>
                         <option>Opdracht klopt duidelijk niet met de omschrijving</option>
@@ -124,7 +123,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
                       <label htmlFor="note">Toelichting</label>
                       <textarea id="note" name="note" placeholder="Wanneer heb je contact gezocht, wat klopt er niet?" />
                     </div>
-                    <p className="small muted" style={{ margin: 0 }}>Niet gekozen worden na een offerte is geen reden voor terugbetaling: een lead is contact, geen gegarandeerde opdracht.</p>
+                    <p className="small muted" style={{ margin: 0 }}>We gebruiken meldingen om misbruik aan te pakken. Een melding geeft geen recht op terugbetaling.</p>
                     <button className="btn btn-ghost">Melding versturen</button>
                   </form>
                 </details>
