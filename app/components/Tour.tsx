@@ -43,10 +43,12 @@ export function Tour({ view, autoOpen }: { view: TourView; autoOpen: boolean }) 
   useEffect(() => {
     document.querySelectorAll('.tour-hl').forEach((el) => el.classList.remove('tour-hl'));
     const href = open ? steps[i]?.href : undefined;
-    if (!href) return;
-    const el = document.querySelector(`.side-menu a[href="${href}"]`);
-    el?.classList.add('tour-hl');
-    el?.scrollIntoView({ block: 'nearest', inline: 'center' });
+    const el = href ? document.querySelector(`.side-menu a[href="${href}"]`) : null;
+    document.body.classList.toggle('tour-focus', !!el);
+    if (!el) return;
+    el.classList.add('tour-hl');
+    el.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    return () => document.body.classList.remove('tour-focus');
   }, [open, i, steps]);
 
   useEffect(() => {

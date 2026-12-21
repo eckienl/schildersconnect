@@ -5,10 +5,10 @@ import { Logo } from './Logo';
 import { Icon } from './Icon';
 
 const NAV = [
-  ['/', 'Home'],
-  ['/voor-schilders', 'Voor schilders'],
-  ['/#zakelijk', 'Voor bedrijven'],
   ['/#hoe-werkt-het', 'Hoe werkt het?'],
+  ['/kosten', 'Prijzen'],
+  ['/#zakelijk', 'Voor bedrijven'],
+  ['/voor-schilders', 'Voor schilders'],
 ] as const;
 
 export async function Header() {

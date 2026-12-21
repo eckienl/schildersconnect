@@ -1,12 +1,19 @@
 import Link from 'next/link';
 import { JOB_TYPES, leadPriceText } from '@/lib/config';
 import { TYPE_ICON } from '@/lib/jobIcons';
+import { costGuideForType } from '@/lib/costGuides';
 import { slugify } from '@/lib/places';
 import { priceRange } from './schilders/PlaceContent';
 import { Icon } from './components/Icon';
 import { Flash } from './components/Flash';
 
 export const dynamic = 'force-dynamic';
+
+export const metadata = {
+  title: 'Schilder nodig? Vergelijk gratis gescreende schilders | SchildersConnect',
+  description: 'Plaats gratis je schilderklus en ontvang reacties en prijsindicaties van gescreende schilders uit jouw regio. Jij kiest zelf met wie je verder gaat. In heel Nederland.',
+  alternates: { canonical: '/' },
+};
 
 const PICK = JOB_TYPES.filter((t) => t !== 'Overig');
 const CITIES = ['Amsterdam', 'Rotterdam', 'Den Haag', 'Utrecht', 'Eindhoven', 'Groningen', 'Tilburg', 'Almere', 'Breda', 'Nijmegen', 'Apeldoorn', 'Haarlem', 'Arnhem', 'Amersfoort', 'Zwolle', 'Maastricht'];
@@ -29,7 +36,6 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
       <section className="h-hero">
         <div className="container h-hero-grid">
           <div>
-            <p className="h-eyebrow">Schilderwerk in heel Nederland</p>
             <h1 className="h-title">Een goede schilder vinden, zonder gedoe</h1>
             <p className="h-lead">Plaats je klus, ontvang reacties van gescreende schilders uit de buurt en kies zelf met wie je verder gaat.</p>
 
@@ -88,12 +94,13 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
         <div className="container h-two">
           <div>
             <h2 className="h-h2">Wat kost een schilder?</h2>
-            <p className="h-muted">Indicatie per m², inclusief materiaal en btw. De echte prijs hangt af van de ondergrond, de staat van het werk en de bereikbaarheid. Schilders geven in hun reactie een prijsindicatie.</p>
+            <p className="h-muted">Indicatie per m², inclusief materiaal en btw. De echte prijs hangt af van de ondergrond, de staat van het werk en de bereikbaarheid. Klik op een soort werk voor rekenvoorbeelden en tips.</p>
+            <Link href="/kosten" className="link-arrow">Alle prijzen <Icon name="arrow" size={16} /></Link>
           </div>
           <ul className="h-prices">
             {PICK.map((t) => (
               <li key={t}>
-                <Link href={`/klus-plaatsen?soort=${encodeURIComponent(t)}`}>
+                <Link href={costGuideForType(t) ? `/kosten/${costGuideForType(t)!.slug}` : `/klus-plaatsen?soort=${encodeURIComponent(t)}`}>
                   <span><Icon name={TYPE_ICON[t] ?? 'roller'} size={20} />{t.replace(' / ', ' & ')}</span>
                   <strong>{priceRange(t)} <small>per m²</small></strong>
                 </Link>
@@ -107,8 +114,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
         <div className="container">
           <div className="h-business">
             <div>
-              <p className="h-eyebrow" style={{ color: '#ffb27f' }}>Voor bedrijven en VvE’s</p>
-              <h2 className="h-h2" style={{ color: '#fff' }}>Bedrijfspand of complex laten schilderen?</h2>
+              <h2 className="h-h2" style={{ color: '#fff' }}>Bedrijfspand, VvE of complex laten schilderen?</h2>
               <p style={{ margin: 0, opacity: 0.85 }}>Plaats een zakelijke opdracht en ontvang reacties van schildersbedrijven die gewend zijn aan grotere projecten en meerjarig onderhoud.</p>
             </div>
             <Link href={`/klus-plaatsen?soort=${encodeURIComponent('Zakelijk / bedrijfspand')}`} className="btn btn-lg">Zakelijke opdracht plaatsen</Link>

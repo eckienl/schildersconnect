@@ -16,3 +16,6 @@ export const COMPANY = {
   iban: process.env.COMPANY_IBAN || '[IBAN nog in te vullen]',
   email: process.env.CONTACT_EMAIL || 'info@schildersconnect.nl',
 };
+
+/** Public base URL for canonical links, sitemap and structured data (no request needed). */
+export const SITE_BASE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://schildersconnect-eckiemedia.vercel.app').replace(/\/$/, '');

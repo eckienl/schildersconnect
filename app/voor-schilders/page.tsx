@@ -5,6 +5,7 @@ import { Icon } from '../components/Icon';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
+  alternates: { canonical: '/voor-schilders' },
   title: 'Voor schilders: € 25 per lead – SchildersConnect',
   description: 'Reageer gratis op schilderopdrachten in jouw regio. Kiest de klant jou, dan betaal je € 25 excl. btw per lead. Geen abonnement.',
 };
@@ -22,7 +23,6 @@ export default async function Page() {
       <section className="h-hero">
         <div className="container h-hero-grid">
           <div>
-            <p className="h-eyebrow">Voor schilders</p>
             <h1 className="h-title">Betaal alleen als de klant jou kiest</h1>
             <p className="h-lead">Reageer op schilderopdrachten in jouw regio. Pas als een klant jou uitkiest, betaal je {price} excl. btw voor zijn contactgegevens.</p>
             <div className="h-actions">

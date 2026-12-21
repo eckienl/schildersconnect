@@ -13,6 +13,8 @@ export function Footer() {
           <h4>Particulieren</h4>
           <Link href="/klus-plaatsen">Klus plaatsen</Link>
           <Link href="/#hoe-werkt-het">Hoe werkt het?</Link>
+          <Link href="/kosten">Wat kost een schilder?</Link>
+          <Link href="/tips">Tips</Link>
           <Link href="/inloggen">Inloggen</Link>
         </div>
         <div>

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { JsonLd, faqPage } from '../components/JsonLd';
 import { PAY_WINDOW_HOURS, leadPriceText } from '@/lib/config';
 import { LegalPage } from '../components/LegalPage';
 
@@ -24,6 +25,7 @@ const SCHILDER: [string, string][] = [
 export default function Page() {
   return (
     <LegalPage title="Veelgestelde vragen">
+      <JsonLd data={faqPage([...PARTICULIER, ...SCHILDER] as [string, string][])} />
       <h2>Voor opdrachtgevers</h2>
       <div className="faq">{PARTICULIER.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
       <h2>Voor schilders</h2>

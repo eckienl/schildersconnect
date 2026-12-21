@@ -4,6 +4,10 @@ import { JOB_SLUGS, findPlace } from '@/lib/places';
 import { RATE_PER_M2, euro } from '@/lib/budget';
 import { HowItWorks, JobLinks, NearbyLinks, PlaceHero, priceRange } from '../../PlaceContent';
 import { Icon } from '@/app/components/Icon';
+import Link from 'next/link';
+import { costGuideForType } from '@/lib/costGuides';
+import { SITE_BASE } from '@/lib/site';
+import { JsonLd, breadcrumbs } from '@/app/components/JsonLd';
 
 const EXAMPLE_M2: Record<string, number> = {
   'Muren en plafonds': 60, 'Latex spuitwerk': 80, 'Kozijnen en deuren': 30, 'Buitengevel / houtwerk': 45,
@@ -16,6 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ plaats: s
   const type = JOB_SLUGS[klus];
   if (!p || !type) return {};
   return {
+    alternates: { canonical: `/schilders/${p.slug}/${klus}` },
     title: `${type} in ${p.name} – vergelijk schilders | SchildersConnect`,
     description: `${type} laten doen in ${p.name}? Indicatie ${priceRange(type)} per m². Plaats gratis je opdracht en ontvang reacties van gescreende schilders.`,
   };
@@ -30,6 +35,7 @@ export default async function Page({ params }: { params: Promise<{ plaats: strin
   const rate = RATE_PER_M2[type] ?? 20;
   return (
     <>
+      <JsonLd data={breadcrumbs(SITE_BASE, [['Home', '/'], ['Schilders', '/schilders'], [p.name, `/schilders/${p.slug}`], [type, `/schilders/${p.slug}/${klus}`]])} />
       <PlaceHero
         title={<>{type} in {p.name}</>}
         crumb={{ href: `/schilders/${p.slug}`, label: p.name }}
@@ -42,6 +48,7 @@ export default async function Page({ params }: { params: Promise<{ plaats: strin
             <h2 className="h-h2">Wat kost {type.toLowerCase()} in {p.name}?</h2>
             <p>Reken op ongeveer <strong>{priceRange(type)} per m²</strong>, inclusief materiaal en btw.</p>
             <p className="h-muted">Voorbeeld: {m2} m² kost dan rond de {euro(Math.round(m2 * rate * 0.85))} tot {euro(Math.round(m2 * rate * 1.15))}. Slecht schilderwerk, houtrot of een steiger maken het duurder.</p>
+            {costGuideForType(type) && <Link href={`/kosten/${costGuideForType(type)!.slug}`} className="link-arrow">Complete prijsgids {type.toLowerCase()} <Icon name="arrow" size={16} /></Link>}
           </div>
           <div className="h-note">
             <h3><Icon name="shield" size={20} />Veilig en vrijblijvend</h3>
