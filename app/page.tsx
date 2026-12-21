@@ -37,7 +37,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
         <div className="container h-hero-grid">
           <div>
             <h1 className="h-title">Een goede schilder vinden, zonder gedoe</h1>
-            <p className="h-lead">Plaats je klus, ontvang reacties van gescreende schilders uit de buurt en kies zelf met wie je verder gaat.</p>
+            <p className="h-lead">Gescreende schilders uit de buurt reageren, en jij kiest wie je spreekt.</p>
 
             <div className="h-picker">
               <p className="h-picker-label">Wat moet er geschilderd worden?</p>

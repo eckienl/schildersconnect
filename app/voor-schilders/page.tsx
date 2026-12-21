@@ -24,7 +24,7 @@ export default async function Page() {
         <div className="container h-hero-grid">
           <div>
             <h1 className="h-title">Betaal alleen als de klant jou kiest</h1>
-            <p className="h-lead">Reageer op schilderopdrachten in jouw regio. Pas als een klant jou uitkiest, betaal je {price} excl. btw voor zijn contactgegevens.</p>
+            <p className="h-lead">Reageer gratis op klussen uit je regio; betaal alleen voor gekozen leads.</p>
             <div className="h-actions">
               <Link href="/registreren?rol=schilder" className="btn btn-lg">Aanmelden als schilder</Link>
               <Link href="/veelgestelde-vragen" className="link-arrow">Veelgestelde vragen</Link>

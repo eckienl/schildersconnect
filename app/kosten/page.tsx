@@ -20,7 +20,7 @@ export default function Page() {
         <div className="container h-hero-grid h-hero-single">
           <nav className="h-crumbs" aria-label="Kruimelpad"><Link href="/">Home</Link><span>/</span><span>Kosten</span></nav>
           <h1 className="h-title">Wat kost een schilder?</h1>
-          <p className="h-lead">Prijzen per m² voor elk soort schilderwerk, inclusief materiaal en btw. Klik door voor rekenvoorbeelden, waar de prijs van afhangt en tips om te besparen.</p>
+          <p className="h-lead">Prijzen per m² voor elk soort schilderwerk, inclusief materiaal en btw.</p>
         </div>
       </section>
       <section className="h-section">
