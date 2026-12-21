@@ -98,7 +98,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
         )}
         <div className="grid grid-3">
           <div className="stat"><div className="num">{waiting}</div><div className="lbl">Wachten op jouw bevestiging</div></div>
-          <div className="stat"><div className="num">{mine?.length ?? 0}</div><div className="lbl">Reacties verstuurd (gratis)</div></div>
+          <div className="stat"><div className="num">{mine?.length ?? 0}</div><div className="lbl">Reacties verstuurd</div></div>
           <div className="stat"><div className="num">{matches}</div><div className="lbl">Leads: klanten met wie je contact hebt</div></div>
         </div>
         <div className="row between" style={{ marginTop: 18 }}>
