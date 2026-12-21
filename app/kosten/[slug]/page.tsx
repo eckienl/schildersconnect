@@ -18,7 +18,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const g = findCostGuide((await params).slug);
   if (!g) return {};
-  return { title: g.metaTitle, description: g.metaDescription, alternates: { canonical: `/kosten/${g.slug}` }, openGraph: { title: g.metaTitle, description: g.metaDescription, url: `/kosten/${g.slug}` } };
+  return { title: g.metaTitle, description: g.metaDescription, alternates: { canonical: `/kosten/${g.slug}` }, openGraph: { title: g.metaTitle, description: g.metaDescription, url: `/kosten/${g.slug}`, images: ['/opengraph-image'] } };
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {

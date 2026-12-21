@@ -12,7 +12,7 @@ export const ARTICLES: Article[] = [
   {
     slug: 'goede-schilder-kiezen',
     title: 'Een goede schilder kiezen: hier let je op',
-    metaTitle: 'Een goede schilder kiezen: 7 dingen om op te letten',
+    metaTitle: 'Een goede schilder kiezen: 5 dingen om op te letten',
     metaDescription: 'Hoe vind je een betrouwbare schilder? Waar je op let bij KvK, verzekering, offerte, garantie en planning, en welke vragen je stelt voordat je kiest.',
     intro:
       'Een schilder kies je niet alleen op prijs. Het verschil tussen een mooi resultaat en een klus die je twee keer moet laten doen, zit in het voorwerk, de verf en de afspraken. Met deze punten maak je een goede keus.',

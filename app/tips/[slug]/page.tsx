@@ -13,7 +13,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const a = findArticle((await params).slug);
   if (!a) return {};
-  return { title: a.metaTitle, description: a.metaDescription, alternates: { canonical: `/tips/${a.slug}` }, openGraph: { type: 'article', title: a.metaTitle, description: a.metaDescription, url: `/tips/${a.slug}` } };
+  return { title: a.metaTitle, description: a.metaDescription, alternates: { canonical: `/tips/${a.slug}` }, openGraph: { type: 'article', title: a.metaTitle, description: a.metaDescription, url: `/tips/${a.slug}`, images: ['/opengraph-image'] } };
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
