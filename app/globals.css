@@ -830,7 +830,7 @@ input, select, textarea { min-width: 0; max-width: 100%; }
 .nl-map { width: 100%; max-width: 460px; height: auto; justify-self: center; overflow: visible; }
 .nl-land { fill: var(--photo-wall); stroke: var(--photo-edge); stroke-width: 1.5; stroke-linejoin: round; }
 .nl-water { fill: var(--bg); stroke: var(--photo-edge); stroke-width: 1.2; }
-.nl-city text { font-family: var(--face-body); font-size: 12px; font-weight: 600; fill: var(--ink); paint-order: stroke; stroke: var(--photo-wall); stroke-width: 5px; stroke-linejoin: round; }
+.nl-city text { font-family: var(--face-body); font-size: 13px; font-weight: 600; fill: var(--ink); paint-order: stroke; stroke: var(--photo-wall); stroke-width: 5px; stroke-linejoin: round; }
 .nl-hit { fill: transparent; }
 .nl-dot { fill: var(--orange); stroke: var(--white); stroke-width: 2.5; transform-box: fill-box; transform-origin: center; transition: transform 160ms ease; }
 .nl-city:hover .nl-dot, .nl-city:focus-visible .nl-dot { transform: scale(1.35); }
@@ -861,7 +861,7 @@ input, select, textarea { min-width: 0; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) { .side-summary-chev { transition: none; } }
 
 .nl-city:not(.major) text { opacity: 0; transition: opacity 120ms ease; pointer-events: none; }
-.nl-city:not(.major) .nl-dot { fill: var(--navy); opacity: 0.45; }
+.nl-city:not(.major) .nl-dot { fill: var(--orange); opacity: 0.55; }
 .nl-city:not(.major):hover .nl-dot, .nl-city:not(.major):focus-visible .nl-dot { opacity: 1; fill: var(--orange); }
 .nl-city:hover text, .nl-city:focus-visible text { opacity: 1; }
 .nl-city:hover, .nl-city:focus-visible { z-index: 1; }
@@ -910,3 +910,16 @@ input, select, textarea { min-width: 0; max-width: 100%; }
   .search-go { min-height: 0; height: auto; margin: var(--space-1); border-radius: calc(var(--radius-ctl) - 3px); padding-inline: var(--space-5); }
 }
 .search-field select { margin-left: -4px; }
+
+/* Calmer map: no outline, soft land, labels only for the main cities; the rest name themselves on hover */
+.nl-land { stroke: none; }
+.nl-water { stroke: none; }
+.nl-city text { stroke-width: 3px; }
+.nl-city:not(.major) text { font-size: 12px; fill: var(--orange-text); }
+
+/* Sticky phone button: only after the page's own button is out of view */
+@media (max-width: 760px) {
+  .mobile-cta { transform: translateY(110%); transition: transform 200ms var(--ease-out, ease); }
+  .mobile-cta.show { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .mobile-cta { transition: none; } }

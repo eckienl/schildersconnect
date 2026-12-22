@@ -3,6 +3,7 @@ import './globals.css';
 import { Instrument_Sans } from 'next/font/google';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
+import { MobileCtaWatcher } from './components/MobileCtaWatcher';
 import { SetupNotice } from './components/SetupNotice';
 import { DemoBar } from './components/DemoBar';
 import { isConfigured } from '@/lib/env';
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {!isConfigured && <SetupNotice />}
         <main>{children}</main>
         <Footer />
+        <MobileCtaWatcher />
         {isConfigured && <DemoBar />}
       </body>
     </html>
