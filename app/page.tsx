@@ -1,6 +1,7 @@
 import Link from 'next/link';
+import { NlMap } from './components/NlMap';
 import { JOB_TYPES, leadPriceText } from '@/lib/config';
-import { JOB_SLUGS, slugify } from '@/lib/places';
+import { JOB_SLUGS } from '@/lib/places';
 import { costGuideForType } from '@/lib/costGuides';
 import { priceRange } from './schilders/PlaceContent';
 import { Icon } from './components/Icon';
@@ -18,7 +19,6 @@ export const metadata = {
 };
 
 const POPULAR = ['Muren en plafonds', 'Kozijnen en deuren', 'Buitengevel / houtwerk', 'Compleet huis'];
-const CITIES = ['Amsterdam', 'Rotterdam', 'Den Haag', 'Utrecht', 'Eindhoven', 'Groningen', 'Tilburg', 'Almere', 'Breda', 'Nijmegen', 'Arnhem', 'Zwolle'];
 const slugFor = (t: string) => Object.entries(JOB_SLUGS).find(([, v]) => v === t)?.[0] ?? '';
 const nice = (t: string) => t.replace(' / ', ' en ');
 
@@ -125,12 +125,13 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
       </section>
 
       <section className="c-wrap c-section">
-        <div className="c-head">
-          <h2 className="c-h2">Schilder in de buurt</h2>
-          <Link href="/schilders" className="link-arrow">Alle plaatsen</Link>
-        </div>
-        <div className="c-cities">
-          {CITIES.map((c) => <Link key={c} href={`/schilders/${slugify(c)}`} className="chip-pill">{c}</Link>)}
+        <div className="c-map">
+          <div className="c-map-copy">
+            <h2 className="c-h2">Schilder in de buurt</h2>
+            <p>Van Groningen tot Maastricht: plaats je klus en schilders uit jouw regio reageren. Kies je stad op de kaart.</p>
+            <Link href="/schilders" className="link-arrow">Alle plaatsen</Link>
+          </div>
+          <NlMap />
         </div>
       </section>
 

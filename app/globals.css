@@ -824,3 +824,19 @@ input, select, textarea { min-width: 0; max-width: 100%; }
 .pager { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--space-3); margin-top: var(--space-5); }
 .pager > :last-child { justify-self: end; }
 @media (max-width: 560px) { .job-filter { max-width: none; flex-basis: 100%; } }
+/* Homepage map of the Netherlands */
+.c-map { display: grid; gap: var(--space-6); align-items: center; }
+.c-map-copy p { color: var(--muted); max-width: 34ch; margin: var(--space-3) 0 var(--space-4); }
+.nl-map { width: 100%; max-width: 460px; height: auto; justify-self: center; overflow: visible; }
+.nl-land { fill: var(--photo-wall); stroke: var(--photo-edge); stroke-width: 1.5; stroke-linejoin: round; }
+.nl-water { fill: var(--bg); stroke: var(--photo-edge); stroke-width: 1.2; }
+.nl-city text { font-family: var(--face-body); font-size: 15px; font-weight: 600; fill: var(--ink); paint-order: stroke; stroke: var(--photo-wall); stroke-width: 5px; stroke-linejoin: round; }
+.nl-hit { fill: transparent; }
+.nl-dot { fill: var(--orange); stroke: var(--white); stroke-width: 2.5; transform-box: fill-box; transform-origin: center; transition: transform 160ms ease; }
+.nl-city:hover .nl-dot, .nl-city:focus-visible .nl-dot { transform: scale(1.35); }
+.nl-city:hover text, .nl-city:focus-visible text { fill: var(--orange-text); }
+.nl-city:focus-visible { outline: none; }
+.nl-city:focus-visible .nl-hit { stroke: var(--orange-btn); stroke-width: 2; }
+@media (min-width: 900px) { .c-map { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); } }
+@media (max-width: 480px) { .nl-city text { font-size: 20px; } .nl-dot { r: 8px; } }
+@media (prefers-reduced-motion: reduce) { .nl-dot { transition: none; } }
