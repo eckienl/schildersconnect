@@ -840,3 +840,14 @@ input, select, textarea { min-width: 0; max-width: 100%; }
 @media (min-width: 900px) { .c-map { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); } }
 @media (max-width: 480px) { .nl-city text { font-size: 20px; } .nl-dot { r: 8px; } }
 @media (prefers-reduced-motion: reduce) { .nl-dot { transition: none; } }
+/* Phone: every dashboard menu item visible at once, no hidden side-scroll */
+@media (max-width: 900px) {
+  .side-menu { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; gap: var(--space-2); padding: var(--space-3); }
+  .side-menu a { white-space: normal; min-height: 48px; padding: var(--space-2) var(--space-3); background: var(--bg); font-size: 0.9rem; line-height: 1.2; }
+  .side-menu a.active { background: var(--navy); color: var(--white); }
+  .side-menu a.active svg { color: var(--white); }
+  .side-menu a .side-badge { margin-left: auto; }
+  .view-switch-inner { flex-wrap: wrap; overflow: visible; gap: var(--space-2); }
+  .view-switch nav { flex: 1 1 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .view-switch a { justify-content: center; padding: 0 var(--space-2); }
+}
