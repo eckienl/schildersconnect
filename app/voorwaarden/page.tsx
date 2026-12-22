@@ -6,7 +6,7 @@ export const metadata = { title: 'Algemene voorwaarden – SchildersConnect' };
 
 export default function Page() {
   return (
-    <LegalPage title="Algemene voorwaarden" updated="concept november 2026">
+    <LegalPage title="Algemene voorwaarden" updated="concept december 2026">
       <div className="alert alert-warn" style={{ marginBottom: 20 }}>
         Concepttekst. Laat deze voorwaarden nakijken door een jurist voordat het platform officieel live gaat.
       </div>
@@ -47,25 +47,61 @@ export default function Page() {
         <li>SchildersConnect mag de prijs per lead aanpassen. Dat melden we minstens 15 dagen vooraf per e-mail. Een nieuwe prijs geldt alleen voor leads die na de ingangsdatum ontstaan.</li>
       </ul>
       <h2>5. Reviews</h2>
-      <p>Reviews moeten eerlijk zijn en gaan over een werkelijk uitgevoerde opdracht. SchildersConnect mag reviews die in strijd zijn met deze regels verwijderen.</p>
-      <h2>6. Aansprakelijkheid</h2>
+      <p>Reviews moeten eerlijk zijn en gaan over een werkelijk uitgevoerde opdracht. Een review kopen, ruilen of belonen mag niet. SchildersConnect mag reviews die in strijd zijn met deze regels verwijderen.</p>
+      <h2>6. Je account</h2>
+      <ul>
+        <li>Je account is persoonlijk. Je houdt je inloggegevens geheim en bent verantwoordelijk voor wat er met je account gebeurt. Denk je dat iemand anders toegang heeft, meld het dan direct via {COMPANY.email}.</li>
+        <li>Je kunt je account altijd laten verwijderen via {COMPANY.email}. Gegevens die we wettelijk moeten bewaren, zoals facturen, bewaren we zo lang als de wet vraagt.</li>
+        <li>Opdrachtgevers die misbruik maken, bijvoorbeeld met nepaanvragen, spam of ongepast gedrag tegenover schilders, kunnen we de toegang tot het platform ontzeggen.</li>
+      </ul>
+      <h2>7. Wat je plaatst: foto’s en teksten</h2>
+      <ul>
+        <li>Wat je uploadt (foto’s, omschrijvingen, reacties, portfolio) blijft van jou. Je geeft SchildersConnect toestemming om het op het platform te tonen voor zover dat nodig is om opdrachtgevers en schilders met elkaar in contact te brengen. Die toestemming stopt als je de inhoud of je account verwijdert.</li>
+        <li>Je plaatst alleen foto’s en teksten waarop je zelf de rechten hebt, en geen foto’s waarop mensen herkenbaar staan zonder hun toestemming.</li>
+        <li>Het platform zelf, zoals de vormgeving, de teksten, het logo en de software, is van SchildersConnect.</li>
+      </ul>
+      <h2>8. Eerlijk gebruik van het platform</h2>
       <p>
-        SchildersConnect is niet aansprakelijk voor schade die voortvloeit uit de overeenkomst tussen opdrachtgever en schilder,
-        of uit het (tijdelijk) niet beschikbaar zijn van het platform. Aansprakelijkheid is in alle gevallen beperkt tot het
-        bedrag dat de schilder in de drie maanden voor de schade aan SchildersConnect heeft betaald.
+        Het is niet toegestaan om gegevens van het platform automatisch te verzamelen (scrapen), het platform te overbelasten of
+        te proberen beveiligingen te omzeilen, of het platform te gebruiken voor reclame die niets met de opdracht te maken heeft.
       </p>
-      <h2>7. Inhoud melden en verwijderen</h2>
+      <h2>9. Beschikbaarheid en onderhoud</h2>
+      <p>
+        We doen ons best om het platform altijd bereikbaar te houden, maar kunnen dat niet garanderen. Voor onderhoud of
+        updates kan het platform kort niet beschikbaar zijn; groter onderhoud kondigen we waar mogelijk vooraf aan. Valt een
+        betaaltermijn van {PAY_WINDOW_HOURS} uur samen met een storing aan onze kant, dan verlengen we die termijn.
+      </p>
+      <h2>10. Overmacht</h2>
+      <p>
+        Kunnen we onze afspraken niet nakomen door iets waar we redelijkerwijs geen invloed op hebben, zoals een storing bij
+        een hosting-, database- of betaalpartij, een stroom- of internetstoring of een cyberaanval, dan zijn we daarvoor niet
+        aansprakelijk. We herstellen de dienst zo snel als we kunnen. Rechten die consumenten op grond van de wet hebben,
+        blijven daarbij altijd gelden.
+      </p>
+      <h2>11. Aansprakelijkheid</h2>
+      <ol>
+        <li>SchildersConnect brengt opdrachtgevers en schilders met elkaar in contact. We zijn geen partij bij de afspraken over het schilderwerk en niet aansprakelijk voor de offerte, de uitvoering of de kwaliteit van het werk. Daarvoor is de schilder verantwoordelijk.</li>
+        <li>Tegenover schilders en zakelijke opdrachtgevers zijn we alleen aansprakelijk voor directe schade, tot ten hoogste het bedrag dat in de twaalf maanden vóór de schade aan SchildersConnect is betaald, met een maximum van € 500.</li>
+        <li>Tegenover consumenten beperken we onze aansprakelijkheid niet verder dan de wet toestaat.</li>
+        <li>Deze beperkingen gelden niet bij opzet of bewuste roekeloosheid van SchildersConnect.</li>
+      </ol>
+      <h2>12. Links naar andere websites</h2>
+      <p>Via het platform kun je op websites van anderen komen, zoals de betaalpagina van Mollie of de website van een schilder. Voor die websites gelden hun eigen voorwaarden; wij zijn niet verantwoordelijk voor hun inhoud.</p>
+      <h2>13. Inhoud melden en verwijderen</h2>
       <p>
         Zie je een opdracht, reactie, foto of review die in strijd is met de wet of met deze voorwaarden? Meld het via{' '}
         {COMPANY.email} met een link en een korte uitleg. We bekijken elke melding. Verwijderen of beperken we iets, dan laten
         we de plaatser weten wat en waarom, en hoe hij bezwaar kan maken.
       </p>
-      <h2>8. Wijzigingen</h2>
-      <p>Wijzigingen in deze voorwaarden melden we minstens 15 dagen voordat ze ingaan, per e-mail en op deze pagina.</p>
-      <h2>9. Overig</h2>
+      <h2>14. Wijzigingen</h2>
+      <p>Wijzigingen in deze voorwaarden melden we minstens 15 dagen voordat ze ingaan, per e-mail en op deze pagina. Ga je niet akkoord, dan kun je je account voor die datum kosteloos opzeggen.</p>
+      <h2>15. Klachten en geschillen</h2>
       <p>
-        Op deze voorwaarden is Nederlands recht van toepassing. Contactpunt voor gebruikers en autoriteiten: {COMPANY.email}, in
-        het Nederlands of Engels. Klachten beantwoorden we binnen 14 dagen.
+        Heb je een klacht, mail die dan naar {COMPANY.email}, in het Nederlands of Engels. We reageren binnen 14 dagen. Komen we
+        er samen niet uit, dan is Nederlands recht van toepassing en beslist de bevoegde rechter in het arrondissement waar
+        SchildersConnect gevestigd is. Ben je consument, dan mag je binnen een maand nadat we je daarop hebben gewezen kiezen
+        voor de rechter die volgens de wet bevoegd is. Is een deel van deze voorwaarden ongeldig, dan blijft de rest gewoon
+        gelden.
       </p>
     </LegalPage>
   );
