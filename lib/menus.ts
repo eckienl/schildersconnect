@@ -2,20 +2,17 @@ import 'server-only';
 import { db } from './supabase/admin';
 import type { MenuItem } from '@/app/components/DashShell';
 import type { Painter, Profile } from './session';
+import { unseenReactions } from './alerts';
 
 export async function customerMenu(profile: Profile): Promise<MenuItem[]> {
   const client = db();
   const { data: jobs } = await client.from('jobs').select('id').eq('customer_id', profile.id).neq('status', 'removed');
   const ids = (jobs ?? []).map((j: any) => j.id);
-  let open = 0;
-  if (ids.length) {
-    const { count } = await client.from('responses').select('id', { count: 'exact', head: true }).in('job_id', ids).eq('status', 'sent');
-    open = count ?? 0;
-  }
+  const open = await unseenReactions(profile.id);
   return [
     { href: '/account', label: 'Mijn opdrachten', icon: 'house', badge: ids.length || undefined },
     { href: '/klus-plaatsen', label: 'Nieuwe opdracht', icon: 'plus' },
-    { href: '/account/reacties', label: 'Ontvangen reacties', icon: 'inbox', badge: open, badgeTone: 'orange' },
+    { href: '/account/reacties', label: 'Ontvangen reacties', icon: 'inbox', badge: open ? `${open} nieuw` : 0, badgeTone: 'orange' },
   ];
 }
 

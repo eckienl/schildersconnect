@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Icon } from './Icon';
 import { getSession } from '@/lib/session';
 import { Tour, type TourView } from './Tour';
+import { alertsFor } from '@/lib/alerts';
 
 const VIEWS: [string, string, string][] = [
   ['/account', 'Klant', 'house'],
@@ -28,6 +29,7 @@ export async function DashShell({
   const isAdmin = profile?.role === 'admin';
   const view: TourView = active.startsWith('/admin') ? 'admin' : active.startsWith('/schilder') ? 'schilder' : 'klant';
   const firstVisit = !!profile && !(profile.tours_seen ?? []).includes(view);
+  const alerts = profile ? await alertsFor(view, profile.id) : [];
   const current = active.startsWith('/admin') ? '/admin' : active.startsWith('/schilder') ? '/schilder' : '/account';
   return (
     <div className="dash">
@@ -62,7 +64,20 @@ export async function DashShell({
           </nav>
           <Tour view={view} autoOpen={firstVisit} />
         </aside>
-        <div className="dash-main">{children}</div>
+        <div className="dash-main">
+          {alerts.length > 0 && (
+            <div className="dash-alerts" role="status">
+              {alerts.map((a) => (
+                <div key={a.href} className={`dash-alert dash-alert-${a.tone}`}>
+                  <span className="tape dash-alert-tape">{a.title}</span>
+                  <p>{a.text}</p>
+                  <Link href={a.href} className={a.tone === 'orange' ? 'btn' : 'btn btn-light'}>{a.action}</Link>
+                </div>
+              ))}
+            </div>
+          )}
+          {children}
+        </div>
       </div>
     </div>
   );

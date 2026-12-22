@@ -32,6 +32,10 @@ export default async function Page({ params, searchParams }: { params: Promise<{
     .order('created_at', { ascending: true });
 
   if ((responses ?? []).some((r: any) => r.status === 'chosen')) await logDataView(profile, `contactgegevens schilder bij klus ${id}`);
+  // The customer has now seen these reactions: the new-reaction banner and badge go away.
+  if (job.customer_id === profile.id && (responses ?? []).some((r: any) => !r.customer_seen_at)) {
+    await client.from('responses').update({ customer_seen_at: new Date().toISOString() }).eq('job_id', id).is('customer_seen_at', null);
+  }
   const chosenCount = (responses ?? []).filter((r: any) => r.status === 'chosen' || r.status === 'awaiting_payment').length;
   const canChoose = job.status === 'open' && chosenCount < MAX_CHOSEN_PER_JOB;
 

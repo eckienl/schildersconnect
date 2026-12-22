@@ -754,3 +754,14 @@ input[type='text'], input[type='email'], input[type='password'], input[type='tel
 /* Grid children never grow past their column (the scrolling chips row would otherwise widen the hero) */
 @media (max-width: 999px) { .c-hero { grid-template-columns: minmax(0, 1fr); } }
 .c-hero > *, .c-hero-copy > *, .c-split > *, .c-painter > * { min-width: 0; }
+
+/* Attention banners at the top of every dashboard screen */
+.dash-alerts { display: grid; gap: var(--space-3); margin-bottom: var(--space-6); }
+.dash-alert { position: relative; display: grid; gap: var(--space-3); padding: var(--space-8) var(--space-6) var(--space-6); border-radius: var(--radius); }
+.dash-alert p { margin: 0; font-size: 1.05rem; line-height: 1.5; max-width: 44rem; }
+.dash-alert .btn { justify-self: start; }
+.dash-alert-orange { background: var(--tape-soft); color: var(--ink); box-shadow: inset 0 0 0 2px var(--orange); }
+.dash-alert-navy { background: var(--navy); color: var(--white); }
+.dash-alert-tape { position: absolute !important; top: -10px; left: var(--space-6); font-size: 1rem; }
+.dash-alert-navy .dash-alert-tape { background: var(--orange); }
+@media (min-width: 720px) { .dash-alert { grid-template-columns: minmax(0, 1fr) auto; align-items: center; } .dash-alert .btn { justify-self: end; } }
