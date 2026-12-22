@@ -1,5 +1,5 @@
-/* Hallmark · shape: kept · genre: editorial · theme: brand · redesign: restyle
- * paper: oklch(98% 0.004 260) · accent: oklch(64% 0.19 45) · display: Barlow · body: Source Sans 3 · hero: kept · nav: kept · footer: kept · signature: the job-type picker in the hero
+/* Hallmark · shape: Afplaktape (stijl C) · genre: editorial · theme: brand · redesign: full
+ * paper: oklch(98% 0.004 260) · accent: oklch(64% 0.19 45) · display: Instrument Sans · body: Instrument Sans · hero: white panel, search inside, photo right · nav: pill links · footer: kept · signature: strips of orange masking tape as labels
  * axes: light/grotesk-sans/warm · posture: kept · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S3 R5 V4 · weakest: S, the page shows no real work yet; kept the picker as the one move and left photo slots to the owner */
 /* Hallmark · answered F7 · cards, stats and inputs share one recipe on purpose: it is the SchildersConnect look the owner asked to keep */
@@ -751,3 +751,6 @@ input[type='text'], input[type='email'], input[type='password'], input[type='tel
   .options .option > span { flex-direction: row; justify-content: flex-start; text-align: left; min-height: 60px; gap: var(--space-3); }
   .options.types { grid-template-columns: 1fr 1fr; }
 }
+/* Grid children never grow past their column (the scrolling chips row would otherwise widen the hero) */
+@media (max-width: 999px) { .c-hero { grid-template-columns: minmax(0, 1fr); } }
+.c-hero > *, .c-hero-copy > *, .c-split > *, .c-painter > * { min-width: 0; }
