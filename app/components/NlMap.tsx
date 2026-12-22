@@ -17,7 +17,7 @@ const CITIES: { name: string; slug: string; x: number; y: number; major: boolean
   { name: "Meppel", slug: 'meppel', x: 354.3, y: 184.0, major: false, side: 'l' },
   { name: "Zwolle", slug: 'zwolle', x: 342.0, y: 222.0, major: true, side: 'r' },
   { name: "Kampen", slug: 'kampen', x: 319.9, y: 212.0, major: false, side: 'l' },
-  { name: "Deventer", slug: 'deventer', x: 350.6, y: 274.0, major: true, side: 'b' },
+  { name: "Deventer", slug: 'deventer', x: 350.6, y: 274.0, major: true, side: 'r' },
   { name: "Almelo", slug: 'almelo', x: 411.9, y: 252.0, major: false, side: 'r' },
   { name: "Hengelo", slug: 'hengelo', x: 427.8, y: 270.0, major: false, side: 'r' },
   { name: "Enschede", slug: 'enschede', x: 440.1, y: 280.0, major: true, side: 'b' },
