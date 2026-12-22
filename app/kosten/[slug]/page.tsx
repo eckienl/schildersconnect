@@ -6,6 +6,7 @@ import { euro } from '@/lib/budget';
 import { JOB_SLUGS, slugify } from '@/lib/places';
 import { SITE_BASE } from '@/lib/site';
 import { Icon } from '@/app/components/Icon';
+import { Photo } from '@/app/components/Photo';
 import { JsonLd, breadcrumbs, faqPage } from '@/app/components/JsonLd';
 import { HowItWorks } from '@/app/schilders/PlaceContent';
 
@@ -40,7 +41,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         },
       ]} />
       <section className="h-hero">
-        <div className="container h-hero-grid h-hero-single">
+        <div className="container h-hero-grid h-hero-with-photo">
+          <div className="h-hero-text">
           <nav className="h-crumbs" aria-label="Kruimelpad"><Link href="/">Home</Link><span>/</span><Link href="/kosten">Kosten</Link><span>/</span><span>{g.type.replace(' / ', ' & ')}</span></nav>
           <h1 className="h-title">{g.title}</h1>
           <p className="h-lead">{g.intro}</p>
@@ -50,6 +52,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             <span>inclusief materiaal en btw</span>
           </div>
           <Link href={cta} className="btn btn-lg h-cta">Vraag prijzen aan voor jouw klus</Link>
+          </div>
+          <Photo name={g.slug} alt={g.type.replace(' / ', ' en ')} className="h-hero-pic" priority />
         </div>
       </section>
 

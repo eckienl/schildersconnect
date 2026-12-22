@@ -23,6 +23,7 @@ export default async function Page({ params }: { params: Promise<{ plaats: strin
     <>
       <JsonLd data={breadcrumbs(SITE_BASE, [['Home', '/'], ['Schilders', '/schilders'], [p.name, `/schilders/${p.slug}`]])} />
       <PlaceHero
+        photo={{ name: 'hero', alt: `Schilder aan het werk in ${p.name}` }}
         title={<>Schilder in {p.name}</>}
         intro={`Een betrouwbare schilder vinden in ${where}? Plaats gratis je opdracht met maten en foto's. Gescreende schilders uit de buurt reageren, en jij kiest zelf met wie je in contact komt.`}
         cta={`/klus-plaatsen${p.isProvince ? '' : `?plaats=${encodeURIComponent(p.name)}`}`}

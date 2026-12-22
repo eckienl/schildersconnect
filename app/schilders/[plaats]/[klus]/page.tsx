@@ -39,6 +39,7 @@ export default async function Page({ params }: { params: Promise<{ plaats: strin
       <PlaceHero
         title={<>{type} in {p.name}</>}
         crumb={{ href: `/schilders/${p.slug}`, label: p.name }}
+        photo={{ name: klus, alt: `${type} laten schilderen in ${p.name}` }}
         intro={`${type} laten doen in ${p.isProvince ? 'de provincie ' + p.name : p.name}? Beschrijf je opdracht in een paar stappen en ontvang reacties van gescreende schilders uit de buurt. Gratis en vrijblijvend.`}
         cta={`/klus-plaatsen?soort=${encodeURIComponent(type)}${p.isProvince ? '' : `&plaats=${encodeURIComponent(p.name)}`}`}
       />

@@ -591,14 +591,14 @@ h1, h2 { font-weight: 700; letter-spacing: -0.02em; }
 .mobile-menu summary { color: var(--navy); background: var(--white); border-radius: var(--radius-pill); }
 
 /* Tape: a strip of masking tape, the one recurring mark */
-.tape { display: inline-block; background: var(--tape); color: var(--white); font-weight: 600; font-size: 0.92rem; line-height: 1.2; padding: var(--space-2) var(--space-5); transform: rotate(-2deg); }
+.tape { position: relative; z-index: 2; display: inline-block; background: var(--tape); color: var(--white); font-weight: 600; font-size: 0.92rem; line-height: 1.2; padding: var(--space-2) var(--space-5); transform: rotate(-2deg); }
 .tape-soft { background: var(--tape-soft); color: var(--orange-text); font-size: 0.85rem; padding: var(--space-1) var(--space-3); transform: rotate(-1.5deg); }
 .tape-right { transform: rotate(1.5deg); }
 
 /* Photo slots */
 .photo { position: relative; overflow: hidden; border-radius: var(--radius); background: var(--photo-wall); }
 .photo img, .photo svg { display: block; width: 100%; height: 100%; object-fit: cover; }
-.photo-hint { position: absolute; left: var(--space-3); bottom: var(--space-3); background: var(--white); color: var(--muted); font-size: 0.8rem; padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill); }
+.photo-hint { position: absolute; left: var(--space-3); top: var(--space-3); background: var(--white); color: var(--muted); font-size: 0.8rem; padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill); }
 
 .chip-pill { display: inline-flex; align-items: center; min-height: 40px; padding: var(--space-2) var(--space-4); border-radius: var(--radius-pill); background: var(--white); border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 500; font-size: 0.95rem; }
 .chip-pill:hover { border-color: var(--orange); }
@@ -606,7 +606,7 @@ h1, h2 { font-weight: 700; letter-spacing: -0.02em; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Page frame */
-.c-wrap { max-width: var(--container-w); margin: 0 auto; padding: 0 var(--space-4); }
+.c-wrap { max-width: var(--container-w); margin: 0 auto; padding-inline: var(--space-4); }
 .c-section { padding-top: var(--space-16); }
 .c-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-3); margin-bottom: var(--space-6); }
 .c-h2 { font-size: clamp(1.9rem, 3.4vw, 2.8rem); line-height: 1; color: var(--navy); margin: 0; }
@@ -614,7 +614,7 @@ h1, h2 { font-weight: 700; letter-spacing: -0.02em; }
 
 /* Hero */
 .c-hero { position: relative; background: var(--white); border-radius: var(--radius-lg); padding: var(--space-12) var(--space-6) var(--space-6); display: grid; gap: var(--space-8); margin-top: var(--space-4); }
-.c-hero-tape { position: absolute; top: -12px; left: var(--space-6); }
+.c-hero-tape { position: absolute !important; top: -12px; left: var(--space-6); }
 .c-hero-copy { display: flex; flex-direction: column; gap: var(--space-5); }
 .c-title { font-size: clamp(2.6rem, 6.2vw, 4.9rem); line-height: 0.98; color: var(--navy); margin: 0; }
 .c-lead { font-size: 1.2rem; line-height: 1.45; color: var(--muted); margin: 0; max-width: 30em; }
@@ -665,7 +665,7 @@ h1, h2 { font-weight: 700; letter-spacing: -0.02em; }
 
 /* Painter band */
 .c-painter { position: relative; background: var(--navy); color: var(--white); border-radius: var(--radius-lg); padding: var(--space-2); display: grid; gap: var(--space-6); }
-.c-painter-tape { position: absolute; top: -12px; right: var(--space-6); transform: rotate(2deg); }
+.c-painter-tape { position: absolute !important; top: -12px; right: var(--space-6); transform: rotate(2deg); }
 .c-painter-copy { padding: var(--space-10) var(--space-6) var(--space-4); display: grid; gap: var(--space-4); align-content: center; }
 .c-painter .c-h2 { color: var(--white); }
 .c-painter p { margin: 0; color: var(--line-mid); font-size: 1.05rem; }
@@ -682,9 +682,9 @@ h1, h2 { font-weight: 700; letter-spacing: -0.02em; }
 @media (prefers-reduced-motion: reduce) { .c-hero-copy > *, .c-hero-visual { animation: none; } .c-job:hover .c-job-photo { transform: none; } }
 
 @media (min-width: 720px) {
-  .c-wrap { padding: 0 var(--space-6); }
+  .c-wrap { padding-inline: var(--space-6); }
   .c-hero { padding: var(--space-16) var(--space-12) var(--space-12); }
-  .search { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto; border-radius: var(--radius-pill); padding: var(--space-2); }
+  .search { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) auto; border-radius: var(--radius-pill); padding: var(--space-2); }
   .search-field { border-radius: var(--radius-pill); padding: var(--space-2) var(--space-6); }
   .c-trust { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .c-jobs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
@@ -729,3 +729,25 @@ input[type='text'], input[type='email'], input[type='password'], input[type='tel
 .footer { margin-top: var(--space-16); }
 .h-hero { padding: 0 var(--space-4); }
 @media (min-width: 720px) { .h-hero { padding: 0 var(--space-6); } }
+
+@media (max-width: 719px) {
+  .c-popular { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--space-6)); padding-inline: var(--space-6); scrollbar-width: none; }
+  .c-popular .chip-pill { flex: none; }
+}
+/* Heroes with a photo slot beside the text */
+.h-hero-with-photo { display: grid; gap: var(--space-8); }
+.h-hero-text { display: flex; flex-direction: column; align-items: flex-start; }
+.h-hero-text .h-lead { max-width: 36rem; }
+.h-hero-pic { aspect-ratio: 16 / 10; width: 100%; }
+@media (min-width: 1000px) {
+  .h-hero-with-photo { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: center; gap: var(--space-12); }
+  .h-hero-pic { aspect-ratio: 4 / 5; max-height: 520px; }
+}
+.h-answer { margin-right: var(--space-4); }
+.h-hero-text .h-cta { margin-top: var(--space-2); }
+/* Wizard choices: compact rows on phones, icon beside the label */
+@media (max-width: 719px) {
+  .options { grid-template-columns: 1fr; }
+  .options .option > span { flex-direction: row; justify-content: flex-start; text-align: left; min-height: 60px; gap: var(--space-3); }
+  .options.types { grid-template-columns: 1fr 1fr; }
+}
