@@ -81,7 +81,7 @@
   --radius-lg: 28px;   /* panels and dialogs */
   --radius: 20px;      /* cards, lists, the picker */
   --radius-sm: 14px;   /* controls inside a card: tiles, inputs */
-  --radius-pill: 999px;
+  --radius-pill: 999px; --radius-ctl: 10px;
   --shadow: none;      /* cards are drawn by their hairline, not by a shadow */
   --shadow-raised: 0 12px 32px var(--navy-a12); /* only what floats: the picker, the example, the tour, menus */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --dur-micro: 120ms; --dur-short: 220ms;
@@ -873,7 +873,7 @@ input, select, textarea { min-width: 0; max-width: 100%; }
 .c-map-places a:hover { color: var(--orange-text); text-decoration: underline; }
 @media (min-width: 900px) { .nl-map { max-width: 520px; justify-self: end; } }
 /* Hero: calmer sizes */
-.c-title { font-size: clamp(2.3rem, 4.4vw, 3.6rem); line-height: 1.02; }
+.c-title { font-size: clamp(2rem, 4.4vw, 3.6rem); line-height: 1.04; }
 .c-hero-copy { gap: var(--space-4); }
 @media (min-width: 720px) {
   .c-hero { padding: var(--space-10) var(--space-10) var(--space-10); }
@@ -890,3 +890,23 @@ input, select, textarea { min-width: 0; max-width: 100%; }
 .c-popular-link { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; line-height: 1.6; }
 .c-popular-link:hover { color: var(--orange-text); text-decoration-color: currentColor; }
 @media (max-width: 719px) { .c-popular-list { display: contents; } }
+
+/* Controls: squared-off corners instead of pills, site-wide */
+.btn, .btn-lg, .btn-sm, .mobile-cta .btn { border-radius: var(--radius-ctl); }
+.nav, .nav a, .view-switch nav, .view-switch a, .chip, .chip-pill, .mobile-menu summary, .mobile-menu-button { border-radius: var(--radius-ctl); }
+.btn-sm { min-height: 38px; padding: var(--space-2) var(--space-4); font-size: 0.9rem; }
+/* Hero search: one slim bar, fields split by a hairline */
+.search { gap: 0; padding: 0; background: var(--white); border: 1px solid var(--line-mid, var(--line)); border-radius: var(--radius-ctl); overflow: hidden; }
+.search-field { background: transparent; border-radius: 0; padding: var(--space-2) var(--space-4); gap: 0; }
+.search-field + .search-field { border-top: 1px solid var(--line); }
+.search-field > span { font-size: 0.75rem; }
+.search-field select, .search-field input { font-size: 0.95rem; min-height: 26px; padding: 0; }
+.search-field:focus-within { outline: none; background: var(--bg); }
+.search-go { min-height: 46px; border-radius: 0; font-size: 0.95rem; }
+@media (min-width: 720px) {
+  .search { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; border-radius: var(--radius-ctl); padding: 0; align-items: stretch; }
+  .search-field { border-radius: 0; padding: var(--space-2) var(--space-4); }
+  .search-field + .search-field { border-top: 0; border-left: 1px solid var(--line); }
+  .search-go { min-height: 0; height: auto; margin: var(--space-1); border-radius: calc(var(--radius-ctl) - 3px); padding-inline: var(--space-5); }
+}
+.search-field select { margin-left: -4px; }
