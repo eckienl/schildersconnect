@@ -1,4 +1,4 @@
-import { PHOTOS, PHOTO_HINTS } from '@/lib/sitePhotos';
+import { PHOTOS } from '@/lib/sitePhotos';
 
 /**
  * A photo slot. With a file set in lib/sitePhotos.ts it shows the photo; without one it shows a drawn
@@ -26,7 +26,7 @@ export function Photo({ name, alt, className = '', priority = false }: { name: s
           <rect x="12" y="68" width="16" height="40" rx="6" fill="var(--navy)" />
         </g>
       </svg>
-      <span className="photo-hint">Foto: {PHOTO_HINTS[name] ?? name}</span>
+      {/* Lege fotoplek: welke foto hier hoort staat in lib/sitePhotos.ts (PHOTO_HINTS). */}
     </div>
   );
 }

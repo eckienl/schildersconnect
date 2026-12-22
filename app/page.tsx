@@ -42,9 +42,11 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
             <HeroSearch />
             <div className="c-popular">
               <span>Populair</span>
-              {POPULAR.map((t) => (
-                <Link key={t} href={`/klus-plaatsen?soort=${encodeURIComponent(t)}`} className="chip-pill">{nice(t)}</Link>
-              ))}
+              <div className="c-popular-list">
+                {POPULAR.map((t) => (
+                  <Link key={t} href={`/klus-plaatsen?soort=${encodeURIComponent(t)}`} className="chip-pill">{nice(t)}</Link>
+                ))}
+              </div>
             </div>
           </div>
           <div className="c-hero-visual">
