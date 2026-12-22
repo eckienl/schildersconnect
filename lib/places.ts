@@ -50,3 +50,7 @@ export const JOB_SLUGS: Record<string, string> = {
   'huis-schilderen': 'Compleet huis',
   'bedrijfspand-schilderen': 'Zakelijk / bedrijfspand',
 };
+
+/** City + job pages are only offered to search engines for the largest cities; elsewhere they are
+ *  near-identical templates, which Google treats as doorway pages. They stay reachable for visitors. */
+export const INDEXED_COMBO_CITIES = new Set(['amsterdam', 'rotterdam', 'den-haag', 'utrecht', 'eindhoven', 'groningen', 'tilburg', 'almere', 'breda', 'nijmegen', 'arnhem', 'zwolle']);

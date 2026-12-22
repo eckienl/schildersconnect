@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { JOB_SLUGS, findPlace } from '@/lib/places';
+import { JOB_SLUGS, findPlace, INDEXED_COMBO_CITIES } from '@/lib/places';
 import { RATE_PER_M2, euro } from '@/lib/budget';
 import { HowItWorks, JobLinks, NearbyLinks, PlaceHero, priceRange } from '../../PlaceContent';
 import { Icon } from '@/app/components/Icon';
@@ -21,6 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ plaats: s
   if (!p || !type) return {};
   return {
     alternates: { canonical: `/schilders/${p.slug}/${klus}` },
+    robots: INDEXED_COMBO_CITIES.has(p.slug) ? undefined : { index: false, follow: true },
     title: `${type} in ${p.name} – vergelijk schilders | SchildersConnect`,
     description: `${type} laten doen in ${p.name}? Indicatie ${priceRange(type)} per m². Plaats gratis je opdracht en ontvang reacties van gescreende schilders.`,
   };
