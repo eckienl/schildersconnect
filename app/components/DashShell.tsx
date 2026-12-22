@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Icon } from './Icon';
+import { SideNav } from './SideNav';
 import { getSession } from '@/lib/session';
 import { Tour, type TourView } from './Tour';
 import { alertsFor } from '@/lib/alerts';
@@ -53,6 +54,11 @@ export async function DashShell({
             <span className="side-icon"><Icon name={icon} size={20} /></span>
             <span>{title}</span>
           </div>
+          <SideNav
+            current={menu.find((m) => m.href === active)?.label ?? title}
+            currentIcon={menu.find((m) => m.href === active)?.icon ?? icon}
+            alerts={menu.filter((m) => m.href !== active && typeof m.badge === 'number').reduce((n, m) => n + Number(m.badge || 0), 0)}
+          >
           <nav className="side-menu">
             {menu.map((m) => (
               <Link key={m.href} href={m.href} className={active === m.href ? 'active' : ''}>
@@ -62,6 +68,7 @@ export async function DashShell({
               </Link>
             ))}
           </nav>
+          </SideNav>
           <Tour view={view} autoOpen={firstVisit} />
         </aside>
         <div className="dash-main">

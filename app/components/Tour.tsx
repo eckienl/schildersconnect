@@ -46,6 +46,7 @@ export function Tour({ view, autoOpen }: { view: TourView; autoOpen: boolean }) 
     const el = href ? document.querySelector(`.side-menu a[href="${href}"]`) : null;
     document.body.classList.toggle('tour-focus', !!el);
     if (!el) return;
+    el.closest('details')?.setAttribute('open', '');
     el.classList.add('tour-hl');
     el.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
     return () => document.body.classList.remove('tour-focus');

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { NlMap } from './components/NlMap';
 import { JOB_TYPES, leadPriceText } from '@/lib/config';
-import { JOB_SLUGS } from '@/lib/places';
+import { JOB_SLUGS, PROVINCES } from '@/lib/places';
 import { costGuideForType } from '@/lib/costGuides';
 import { priceRange } from './schilders/PlaceContent';
 import { Icon } from './components/Icon';
@@ -44,7 +44,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
               <span>Populair</span>
               <div className="c-popular-list">
                 {POPULAR.map((t) => (
-                  <Link key={t} href={`/klus-plaatsen?soort=${encodeURIComponent(t)}`} className="chip-pill">{nice(t)}</Link>
+                  <Link key={t} href={`/klus-plaatsen?soort=${encodeURIComponent(t)}`} className="c-popular-link">{nice(t)}</Link>
                 ))}
               </div>
             </div>
@@ -128,7 +128,10 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
         <div className="c-map">
           <div className="c-map-copy">
             <h2 className="c-h2">Schilder in de buurt</h2>
-            <p>Van Groningen tot Maastricht: plaats je klus en schilders uit jouw regio reageren. Kies je stad op de kaart.</p>
+            <p>Van Groningen tot Maastricht: plaats je klus en schilders uit jouw regio reageren. Kies je stad op de kaart of je provincie hieronder.</p>
+            <ul className="c-map-places">
+              {PROVINCES.map((p) => <li key={p.slug}><Link href={`/schilders/${p.slug}`}>{p.name}</Link></li>)}
+            </ul>
             <Link href="/schilders" className="link-arrow">Alle plaatsen</Link>
           </div>
           <NlMap />
