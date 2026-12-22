@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useActionState } from 'react';
+import { PasswordField, PasswordInput } from './PasswordField';
 import { requestReset, setNewPassword, signIn, signUp, type AuthState } from '@/app/auth/actions';
 
 export function LoginForm({ next }: { next: string }) {
@@ -19,7 +20,7 @@ export function LoginForm({ next }: { next: string }) {
           <label htmlFor="password">Wachtwoord</label>
           <Link href="/wachtwoord-vergeten" className="small">Wachtwoord vergeten?</Link>
         </div>
-        <input id="password" name="password" type="password" autoComplete="current-password" />
+        <PasswordInput />
       </div>
       <button className="btn btn-lg" disabled={pending}>{pending ? 'Bezig…' : 'Inloggen'}</button>
       <p className="small muted center">
@@ -52,11 +53,7 @@ export function SignupForm({ role, next }: { role: 'particulier' | 'schilder'; n
           <input id="phone" name="phone" type="tel" autoComplete="tel" required />
         </div>
       </div>
-      <div className="field">
-        <label htmlFor="password">Wachtwoord</label>
-        <input id="password" name="password" type="password" autoComplete="new-password" minLength={8} required />
-        <span className="hint">Minimaal 8 tekens.</span>
-      </div>
+      <PasswordField label="Wachtwoord" isNew />
       <label className="checkbox">
         <input type="checkbox" name="terms" />
         <span>
@@ -97,15 +94,8 @@ export function NewPasswordForm() {
   return (
     <form action={action} className="form">
       {state.error && <div className="alert alert-error">{state.error}</div>}
-      <div className="field">
-        <label htmlFor="password">Nieuw wachtwoord</label>
-        <input id="password" name="password" type="password" autoComplete="new-password" minLength={8} required />
-        <span className="hint">Minimaal 8 tekens.</span>
-      </div>
-      <div className="field">
-        <label htmlFor="repeat">Herhaal je nieuwe wachtwoord</label>
-        <input id="repeat" name="repeat" type="password" autoComplete="new-password" minLength={8} required />
-      </div>
+      <PasswordField label="Nieuw wachtwoord" isNew />
+      <PasswordField id="repeat" name="repeat" label="Herhaal je nieuwe wachtwoord" />
       <button className="btn btn-lg" disabled={pending}>{pending ? 'Bezig…' : 'Wachtwoord opslaan en inloggen'}</button>
     </form>
   );

@@ -1,5 +1,6 @@
 'use server';
 
+import { passwordProblem } from '@/lib/password';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { createAuthClient } from '@/lib/supabase/server';
@@ -69,7 +70,7 @@ export async function signUp(_prev: AuthState, formData: FormData): Promise<Auth
   const next = safeNext(clean(formData.get('next'), 300)) || (role === 'schilder' ? '/schilder/aanmelden' : '/account');
 
   if (!full_name || !email || !phone) return { error: 'Vul je naam, e-mailadres en telefoonnummer in.' };
-  if (password.length < 8) return { error: 'Kies een wachtwoord van minimaal 8 tekens.' };
+  { const pwErr = passwordProblem(password); if (pwErr) return { error: pwErr }; }
   if (!terms) return { error: 'Ga akkoord met de voorwaarden om verder te gaan.' };
 
   const supabase = await createAuthClient();
@@ -116,7 +117,7 @@ export async function requestReset(_prev: AuthState, formData: FormData): Promis
 export async function setNewPassword(_prev: AuthState, formData: FormData): Promise<AuthState> {
   const password = String(formData.get('password') ?? '');
   const repeat = String(formData.get('repeat') ?? '');
-  if (password.length < 8) return { error: 'Kies een wachtwoord van minimaal 8 tekens.' };
+  { const pwErr = passwordProblem(password); if (pwErr) return { error: pwErr }; }
   if (password !== repeat) return { error: 'De twee wachtwoorden zijn niet hetzelfde.' };
   const supabase = await createAuthClient();
   const { data } = await supabase.auth.getUser();

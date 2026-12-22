@@ -1,5 +1,6 @@
 'use client';
 
+import { PasswordField } from '@/app/components/PasswordField';
 import Link from 'next/link';
 import { useRef, useState, useTransition } from 'react';
 import { createJob, updateJob } from './actions';
@@ -320,11 +321,7 @@ export function JobWizard({ loggedIn, defaults = {}, budgetLocked = false }: { l
                   <input id="phone" name="phone" type="tel" autoComplete="tel" />
                 </div>
               </div>
-              <div className="field">
-                <label htmlFor="password">Kies een wachtwoord</label>
-                <input id="password" name="password" type="password" autoComplete="new-password" minLength={8} />
-                <span className="hint">Minimaal 8 tekens.</span>
-              </div>
+              <PasswordField label="Kies een wachtwoord" isNew required={false} />
               <label className="checkbox">
                 <input type="checkbox" name="terms" />
                 <span>Ik ga akkoord met de <a href="/voorwaarden" target="_blank">voorwaarden</a> en de <a href="/privacy" target="_blank">privacyverklaring</a>. Ik begrijp dat SchildersConnect bemiddelt en niet kan garanderen dat er schilders reageren of dat de opdracht wordt uitgevoerd.</span>

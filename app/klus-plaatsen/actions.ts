@@ -1,5 +1,6 @@
 'use server';
 
+import { passwordProblem } from '@/lib/password';
 import { headers } from 'next/headers';
 import { deletePhotos } from '@/lib/photos';
 import { redirect } from 'next/navigation';
@@ -86,7 +87,7 @@ export async function createJob(fd: FormData): Promise<Result> {
     const phone = clean(fd.get('phone'), 30);
     const password = String(fd.get('password') ?? '');
     if (!full_name || !email || !phone) return { error: 'Vul je naam, e-mailadres en telefoonnummer in.' };
-    if (password.length < 8) return { error: 'Kies een wachtwoord van minimaal 8 tekens.' };
+    { const pwErr = passwordProblem(password); if (pwErr) return { error: pwErr }; }
     if (fd.get('terms') !== 'on') return { error: 'Ga akkoord met de voorwaarden om je opdracht te plaatsen.' };
     const supabase = await createAuthClient();
     const { data, error } = await supabase.auth.signUp({

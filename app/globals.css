@@ -932,3 +932,30 @@ input, select, textarea { min-width: 0; max-width: 100%; }
 .nl-city:hover text, .nl-city:focus-visible text { opacity: 1; font-size: 14px; fill: var(--orange-text); }
 .nl-city:hover .nl-dot, .nl-city:focus-visible .nl-dot { opacity: 1; fill: var(--orange); }
 @media (prefers-reduced-motion: reduce) { .nl-city text, .nl-city .nl-dot { transition: none; } }
+/* Password: show/hide and live strength */
+.pw-wrap { position: relative; }
+.pw-wrap input { width: 100%; padding-right: 84px; }
+.pw-toggle { position: absolute; top: 50%; right: var(--space-2); transform: translateY(-50%); min-height: 36px; padding: 0 var(--space-3); border: 0; border-radius: var(--radius-ctl); background: var(--bg); color: var(--ink); font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+.pw-toggle:hover { background: var(--line); }
+.pw-toggle:focus-visible { outline: 2px solid var(--orange-btn); outline-offset: 2px; }
+.pw-meter { margin-top: var(--space-2); display: grid; gap: var(--space-2); }
+.pw-bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.pw-bar span { height: 6px; border-radius: 3px; background: var(--line); transition: background-color 160ms ease; }
+.pw-meter[data-score="1"] .pw-bar span:nth-child(-n+1) { background: var(--red); }
+.pw-meter[data-score="2"] .pw-bar span:nth-child(-n+2) { background: var(--yellow-text); }
+.pw-meter[data-score="3"] .pw-bar span:nth-child(-n+3) { background: var(--green); }
+.pw-meter[data-score="4"] .pw-bar span { background: var(--green-dark); }
+.pw-level { font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+.pw-rules { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px var(--space-4); font-size: 0.85rem; color: var(--muted); }
+.pw-rules li.ok { color: var(--green-text); }
+.pw-rules li span[aria-hidden] { display: inline-block; width: 1em; }
+@media (max-width: 420px) { .pw-rules { grid-template-columns: minmax(0, 1fr); } }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Checkboxes: a real, visible box */
+.checkbox { display: flex; align-items: flex-start; gap: var(--space-3); cursor: pointer; }
+.checkbox input[type="checkbox"] { appearance: none; -webkit-appearance: none; flex: 0 0 22px; width: 22px; height: 22px; min-height: 0; margin: 1px 0 0; padding: 0; border: 2px solid var(--muted); border-radius: 6px; background: var(--white); cursor: pointer; display: grid; place-items: center; }
+.checkbox input[type="checkbox"]::after { content: ""; width: 6px; height: 11px; border: solid var(--white); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) translate(-1px, -1px); opacity: 0; }
+.checkbox input[type="checkbox"]:checked { background: var(--navy); border-color: var(--navy); }
+.checkbox input[type="checkbox"]:checked::after { opacity: 1; }
+.checkbox input[type="checkbox"]:focus-visible { outline: 2px solid var(--orange-btn); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .pw-bar span { transition: none; } }
