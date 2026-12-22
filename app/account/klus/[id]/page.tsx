@@ -36,8 +36,11 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   if (job.customer_id === profile.id && (responses ?? []).some((r: any) => !r.customer_seen_at)) {
     await client.from('responses').update({ customer_seen_at: new Date().toISOString() }).eq('job_id', id).is('customer_seen_at', null);
   }
-  const chosenCount = (responses ?? []).filter((r: any) => r.status === 'chosen' || r.status === 'awaiting_payment').length;
-  const canChoose = job.status === 'open' && chosenCount < MAX_CHOSEN_PER_JOB;
+  const paid = (responses ?? []).filter((r: any) => r.status === 'chosen');
+  const waiting = (responses ?? []).some((r: any) => r.status === 'awaiting_payment');
+  const canChoose = job.status === 'open' && !waiting && paid.length < MAX_CHOSEN_PER_JOB;
+  // After a first painter has paid, the customer may pick one other painter if it doesn't work out.
+  const secondChoice = canChoose && paid.length === 1;
 
   return (
     <DashShell title="Mijn account" icon="user" menu={await customerMenu(profile)} active="/account">
@@ -67,9 +70,17 @@ export default async function Page({ params, searchParams }: { params: Promise<{
             Reacties van schilders <span className="muted">({responses?.length ?? 0})</span>
           </h2>
           <p className="small muted">
-            Vergelijk de reacties en kies de schilder die je het meeste vertrouwen geeft. Hij bevestigt binnen {PAY_WINDOW_HOURS} uur en krijgt
-            dan je contactgegevens. Bevestigt hij niet op tijd, dan kun je een andere schilder kiezen. Kiezen is gratis en verplicht je tot niets.
+            Vergelijk de reacties en kies de schilder die je het meeste vertrouwen geeft. Alleen hij krijgt je contactgegevens, zodra hij
+            binnen {PAY_WINDOW_HOURS} uur bevestigt. Klikt het daarna niet, dan kun je nog één andere schilder kiezen. Kiezen is gratis en
+            verplicht je tot niets.
           </p>
+
+          {secondChoice && (
+            <div className="alert alert-info">
+              <strong>Klikt het niet met {paid[0]?.painters?.company_name}?</strong> Je kunt nog één andere schilder kiezen. Die krijgt dan ook
+              je contactgegevens. Kom je er wel uit, dan hoef je niets te doen.
+            </div>
+          )}
 
           {!responses || responses.length === 0 ? (
             <div className="empty">
@@ -125,7 +136,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
                       {r.status === 'expired' && <p className="small muted" style={{ marginTop: 0 }}>Deze schilder heeft eerder niet op tijd bevestigd. Je kunt hem opnieuw kiezen.</p>}
                       <input type="hidden" name="response_id" value={r.id} />
                       <input type="hidden" name="job_id" value={job.id} />
-                      <button className="btn">Kies deze schilder</button>
+                      <button className={secondChoice ? 'btn btn-ghost' : 'btn'}>{secondChoice ? 'Kies deze schilder als tweede' : 'Kies deze schilder'}</button>
                     </form>
                   ) : null}
                 </div>

@@ -1,0 +1,2 @@
+-- Applied via Supabase MCP (migration 013_tweede_keuze): select_response allows one painter at a time
+-- and at most 2 paid leads per job (a second choice only after the first painter has paid).

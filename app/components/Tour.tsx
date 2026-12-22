@@ -20,7 +20,7 @@ const STEPS: Record<TourView, Step[]> = {
     { icon: 'roller', title: 'Welkom, schilder', text: 'Hier vind je opdrachten uit jouw regio. Reageren is gratis. Je betaalt alleen als een klant jou kiest. In een paar stappen laten we zien hoe het werkt.' },
     { icon: 'building', title: 'Vul je bedrijfsprofiel in', text: 'Zet je KvK-nummer, verzekering en werkgebied in je bedrijfsprofiel. Wij controleren dat binnen 2 werkdagen. Daarna zie je de opdrachten.', href: '/schilder/aanmelden' },
     { icon: 'list', title: 'Reageer op opdrachten', text: 'Onder “Beschikbare opdrachten” zie je de klussen met omschrijving, m² en foto’s. Stuur een duidelijk bericht met een prijsindicatie; dat is wat de klant vergelijkt.', href: '/schilder/opdrachten' },
-    { icon: 'coins', title: 'De klant kiest jou', text: 'De klant kiest één schilder per klus, dus de lead is alleen voor jou. Je krijgt een mail. Bevestig binnen 48 uur onder “Betalingen” met iDEAL (€ 25 excl. btw). Direct daarna zie je naam, telefoon, e-mail en adres, en staat je factuur klaar.', href: '/schilder/betalingen' },
+    { icon: 'coins', title: 'De klant kiest jou', text: 'De klant kiest één schilder tegelijk, dus je deelt de lead met niemand tegelijk. Je krijgt een mail. Bevestig binnen 48 uur onder “Betalingen” met iDEAL (€ 25 excl. btw). Direct daarna zie je naam, telefoon, e-mail en adres, en staat je factuur klaar.', href: '/schilder/betalingen' },
     { icon: 'shield', title: 'Klopt er iets niet?', text: 'Vermoed je een nepaanvraag of misbruik? Meld het bij de opdracht. Wij kijken ernaar en weren klanten die er misbruik van maken.', cta: ['/schilder/opdrachten', 'Bekijk de opdrachten'] },
   ],
   admin: [

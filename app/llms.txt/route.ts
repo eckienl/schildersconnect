@@ -7,7 +7,7 @@ import { SITE_BASE } from '@/lib/site';
 export function GET() {
   const body = `# SchildersConnect
 
-> Nederlands platform voor schilderwerk. Particulieren, bedrijven en VvE's plaatsen gratis een schilderklus. Gescreende schilders (gecontroleerd op KvK en verzekering) uit de buurt reageren met een bericht en een prijsindicatie. De opdrachtgever kiest één schilder; alleen die krijgt de contactgegevens. Schilders betalen ${eur(exVat(LEAD_PRICE_CENTS))} excl. btw per lead, alleen als een klant hen kiest. Actief in heel Nederland.
+> Nederlands platform voor schilderwerk. Particulieren, bedrijven en VvE's plaatsen gratis een schilderklus. Gescreende schilders (gecontroleerd op KvK en verzekering) uit de buurt reageren met een bericht en een prijsindicatie. De opdrachtgever kiest één schilder tegelijk; alleen die krijgt de contactgegevens. Klikt het niet, dan kan de klant nog één andere schilder kiezen. Schilders betalen ${eur(exVat(LEAD_PRICE_CENTS))} excl. btw per lead, alleen als een klant hen kiest. Actief in heel Nederland.
 
 ## Voor opdrachtgevers
 - [Klus plaatsen](${SITE_BASE}/klus-plaatsen): gratis en vrijblijvend, in een paar stappen.

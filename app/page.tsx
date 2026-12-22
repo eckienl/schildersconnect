@@ -143,7 +143,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
           <span className="tape c-painter-tape">Voor schilders</span>
           <div className="c-painter-copy">
             <h2 className="c-h2">Gratis reageren, betalen per gekozen lead.</h2>
-            <p>Kiest een klant jou, dan betaal je {leadPriceText()}. De lead deel je met niemand.</p>
+            <p>Kiest een klant jou, dan betaal je {leadPriceText()}. Je deelt de klant met niemand tegelijk.</p>
             <div className="c-actions">
               <Link href="/registreren?rol=schilder" className="btn btn-light btn-lg">Aanmelden als schilder</Link>
               <Link href="/voor-schilders" className="link-light">Zo werkt het</Link>
