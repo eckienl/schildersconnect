@@ -1,7 +1,7 @@
-import { PHOTOS, PHOTO_HINTS } from '@/lib/photos';
+import { PHOTOS, PHOTO_HINTS } from '@/lib/sitePhotos';
 
 /**
- * A photo slot. With a file set in lib/photos.ts it shows the photo; without one it shows a drawn
+ * A photo slot. With a file set in lib/sitePhotos.ts it shows the photo; without one it shows a drawn
  * stand-in: a wall in the brand's light tint with a freshly rolled stroke, so the page never looks empty.
  */
 export function Photo({ name, alt, className = '', priority = false }: { name: string; alt: string; className?: string; priority?: boolean }) {
