@@ -80,10 +80,38 @@ export default function Page() {
       </p>
       <h2>11. Aansprakelijkheid</h2>
       <ol>
-        <li>SchildersConnect brengt opdrachtgevers en schilders met elkaar in contact. We zijn geen partij bij de afspraken over het schilderwerk en niet aansprakelijk voor de offerte, de uitvoering of de kwaliteit van het werk. Daarvoor is de schilder verantwoordelijk.</li>
-        <li>Tegenover schilders en zakelijke opdrachtgevers zijn we alleen aansprakelijk voor directe schade, tot ten hoogste het bedrag dat in de twaalf maanden vóór de schade aan SchildersConnect is betaald, met een maximum van € 500.</li>
-        <li>Tegenover consumenten beperken we onze aansprakelijkheid niet verder dan de wet toestaat.</li>
-        <li>Deze beperkingen gelden niet bij opzet of bewuste roekeloosheid van SchildersConnect.</li>
+        <li>
+          <strong>Het schilderwerk.</strong> SchildersConnect brengt opdrachtgevers en schilders met elkaar in contact en is
+          geen partij bij de afspraken over het werk. Voor de offerte, de prijs, de planning, de uitvoering, de kwaliteit en
+          eventuele schade aan woning of spullen is de schilder verantwoordelijk. Daarvoor zijn wij niet aansprakelijk.
+        </li>
+        <li>
+          <strong>Waar we wel voor instaan.</strong> We zijn aansprakelijk voor schade die ontstaat doordat wij zelf een fout
+          maken in onze dienst, bijvoorbeeld als een schilder een lead betaalt en door een fout bij ons de contactgegevens niet
+          krijgt, als gegevens door een fout bij ons bij de verkeerde persoon terechtkomen, of als een lead vervalt door een
+          storing aan onze kant.
+        </li>
+        <li>
+          <strong>Maximum voor schilders en zakelijke opdrachtgevers.</strong> Tegenover hen vergoeden we alleen directe schade:
+          in de eerste plaats door de fout te herstellen, bijvoorbeeld door de contactgegevens alsnog te leveren of de betaalde
+          leadprijs terug te betalen. Voor andere directe schade geldt een maximum van het bedrag dat in de twaalf maanden vóór
+          de schade aan SchildersConnect is betaald, en nooit meer dan € 500 in totaal.
+        </li>
+        <li>
+          <strong>Geen indirecte schade.</strong> Tegenover schilders en zakelijke opdrachtgevers vergoeden we geen indirecte
+          schade, zoals gemiste opdrachten, gederfde omzet of winst, of reputatieschade.
+        </li>
+        <li>
+          <strong>Consumenten.</strong> Tegenover particulieren beperken we onze aansprakelijkheid niet verder dan de wet toestaat.
+        </li>
+        <li>
+          <strong>Uitzondering.</strong> De beperkingen hierboven gelden niet als de schade komt door opzet of bewuste
+          roekeloosheid van SchildersConnect.
+        </li>
+        <li>
+          <strong>Melden.</strong> Meld schade zo snel mogelijk, en uiterlijk binnen twaalf maanden nadat je hem ontdekte, via{' '}
+          {COMPANY.email}, met een korte uitleg wat er gebeurde.
+        </li>
       </ol>
       <h2>12. Links naar andere websites</h2>
       <p>Via het platform kun je op websites van anderen komen, zoals de betaalpagina van Mollie of de website van een schilder. Voor die websites gelden hun eigen voorwaarden; wij zijn niet verantwoordelijk voor hun inhoud.</p>
