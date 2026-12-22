@@ -46,9 +46,9 @@ export default async function Page() {
       <section className="h-section">
         <div className="container">
           <h2 className="h-h2">Zo werkt het</h2>
-          <ol className="h-steps h-steps-4">
+          <ol className="c-steps c-steps-4">
             {steps.map(([title, text], i) => (
-              <li key={title}><span className="h-step-num">{i + 1}</span><div><h3>{title}</h3><p>{text}</p></div></li>
+              <li key={title}><span className={`tape tape-soft${i % 2 ? ' tape-right' : ''}`}>Stap {i + 1}</span><h3>{title}</h3><p>{text}</p></li>
             ))}
           </ol>
         </div>

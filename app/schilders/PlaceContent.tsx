@@ -37,14 +37,19 @@ export function PlaceHero({ title, intro, cta, crumb, photo }: { title: React.Re
 }
 
 export function HowItWorks() {
+  const steps: [string, string][] = [
+    ['Beschrijf je klus', 'Vertel in een paar stappen wat er geschilderd moet worden, met maten en foto’s.'],
+    ['Vergelijk de reacties', 'Schilders uit de buurt reageren met een bericht en prijsindicatie. Je gegevens blijven afgeschermd.'],
+    ['Kies je schilder', 'Alleen de schilder die jij kiest krijgt je contactgegevens.'],
+  ];
   return (
-    <ol className="h-steps">
-      {[
-        ['Beschrijf je klus', 'Vertel in een paar stappen wat er geschilderd moet worden, met maten en foto’s.'],
-        ['Ontvang reacties', 'Schilders uit de buurt reageren met een bericht en prijsindicatie. Je gegevens blijven afgeschermd.'],
-        ['Kies zelf', 'Vergelijk de reacties en kies de schilder die bij je past. Pas dan krijgt hij je contactgegevens.'],
-      ].map(([t, d], i) => (
-        <li key={t}><span className="h-step-num">{i + 1}</span><div><h3>{t}</h3><p>{d}</p></div></li>
+    <ol className="c-steps">
+      {steps.map(([t, d], i) => (
+        <li key={t}>
+          <span className={`tape tape-soft${i === 1 ? ' tape-right' : ''}`}>Stap {i + 1}</span>
+          <h3>{t}</h3>
+          <p>{d}</p>
+        </li>
       ))}
     </ol>
   );

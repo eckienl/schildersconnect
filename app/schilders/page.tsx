@@ -22,7 +22,7 @@ export default function Page() {
             <div key={p.slug} className="h-province">
               <h2><Link href={`/schilders/${p.slug}`}>{p.name}</Link></h2>
               <ul className="h-cities h-cities-tight">
-                {p.cities.map((c) => <li key={c}><Link href={`/schilders/${slugify(c)}`}>Schilder {c}</Link></li>)}
+                {p.cities.map((c) => <li key={c}><Link href={`/schilders/${slugify(c)}`}>{c}</Link></li>)}
               </ul>
             </div>
           ))}

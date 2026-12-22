@@ -777,3 +777,31 @@ input[type='text'], input[type='email'], input[type='password'], input[type='tel
 .mobile-menu-panel a:hover, .mobile-menu-panel a:focus-visible { background: var(--bg); }
 @media (max-width: 900px) { .mobile-menu { display: block; } }
 @media (prefers-reduced-motion: no-preference) { .mobile-menu-panel { animation: c-rise 180ms var(--ease-out); } }
+
+/* ---- Phone pass: one gutter, nothing wider than its box ---- */
+@media (max-width: 719px) {
+  .container { padding-inline: var(--space-4); }
+  .h-hero { padding-inline: var(--space-4); }
+}
+.form, .field { min-width: 0; }
+.form { grid-template-columns: minmax(0, 1fr); }
+input, select, textarea { min-width: 0; max-width: 100%; }
+.field input, .field select, .field textarea { width: 100%; }
+/* Header fits a 320px screen: smaller mark and word, tighter buttons */
+@media (max-width: 480px) {
+  .header-inner { gap: var(--space-2); height: 68px; }
+  .header .logo svg { width: 36px; height: 36px; }
+  .header .logo-word { font-size: 1.2rem; }
+  .header-actions { gap: var(--space-2); }
+  .header-actions .btn-sm { padding: var(--space-2) var(--space-3); }
+  .mobile-menu-panel { top: 64px; }
+}
+@media (max-width: 360px) { .header .logo-word { font-size: 1.05rem; } }
+/* Job cards: price on one line, the photo label never wraps */
+.c-job-text span { white-space: nowrap; }
+.photo-hint { max-width: calc(100% - var(--space-6)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 480px) { .c-job-text strong { font-size: 0.98rem; } .c-job-text span { font-size: 0.82rem; } .c-job .photo-hint { font-size: 0.72rem; } }
+/* Steps on SEO pages use the home page's cards */
+.h-section .c-steps { margin-top: 0; }
+@media (min-width: 720px) { .c-steps-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .c-steps-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
