@@ -1,30 +1,33 @@
-import 'server-only';
-import { db } from './supabase/admin';
-
-const BUCKET = 'job-photos';
-const MARKER = `/${BUCKET}/`;
-
-/** Jobs store the file path; older jobs stored a full public URL. Both give the path inside the bucket. */
-export function photoPath(stored: string) {
-  const i = stored.indexOf(MARKER);
-  return stored.startsWith('http') && i >= 0 ? decodeURIComponent(stored.slice(i + MARKER.length).split('?')[0]) : stored;
-}
-
 /**
- * Temporary links (valid for 1 hour) for a job's photos. The bucket is private, so a link that is passed on
- * or found later no longer works. `key` is the stored value, used to remove a photo when editing.
+ * Foto's van de site. Zet een foto in public/img/site/ en vul hier de bestandsnaam in;
+ * zolang een plek leeg is (null) toont de site een nette, getekende plaatshouder.
+ * Gebruik liggende foto's van minstens 1600 px breed (hero: staand, 1200 x 1500).
  */
-export async function signedPhotos(stored: string[] | null | undefined): Promise<{ key: string; url: string }[]> {
-  const list = (stored ?? []).filter(Boolean);
-  if (list.length === 0) return [];
-  const { data } = await db().storage.from(BUCKET).createSignedUrls(list.map(photoPath), 60 * 60);
-  return list
-    .map((key, i) => ({ key, url: data?.[i]?.signedUrl ?? '' }))
-    .filter((p) => p.url);
-}
+export const PHOTOS: Record<string, string | null> = {
+  hero: null,              // een schilder aan het werk, of een strak geschilderde gevel
+  zakelijk: null,          // bedrijfspand, kantoor of trappenhuis
+  schilder: null,          // schilder met roller of kwast, voor het blok voor schilders
+  'muren-en-plafonds': null,
+  'latex-spuiten': null,
+  'kozijnen-schilderen': null,
+  buitenschilderwerk: null,
+  'trap-schilderen': null,
+  'behang-en-glasvlies': null,
+  'huis-schilderen': null,
+  'bedrijfspand-schilderen': null,
+};
 
-/** Deletes photo files that were removed from a job. Failures are ignored: the job itself is already updated. */
-export async function deletePhotos(stored: string[]) {
-  if (stored.length === 0) return;
-  await db().storage.from(BUCKET).remove(stored.map(photoPath)).catch(() => null);
-}
+/** Wat er op een lege plek hoort, zodat je weet welke foto erin moet. */
+export const PHOTO_HINTS: Record<string, string> = {
+  hero: 'Schilder aan het werk',
+  zakelijk: 'Bedrijfspand',
+  schilder: 'Schilder met roller',
+  'muren-en-plafonds': 'Geschilderde woonkamer',
+  'latex-spuiten': 'Latex spuiten',
+  'kozijnen-schilderen': 'Kozijnen',
+  buitenschilderwerk: 'Gevel en houtwerk',
+  'trap-schilderen': 'Trap en trapgat',
+  'behang-en-glasvlies': 'Glasvlies',
+  'huis-schilderen': 'Heel huis',
+  'bedrijfspand-schilderen': 'Bedrijfspand',
+};

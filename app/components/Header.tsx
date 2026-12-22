@@ -5,9 +5,9 @@ import { Logo } from './Logo';
 import { Icon } from './Icon';
 
 const NAV = [
-  ['/#hoe-werkt-het', 'Hoe werkt het?'],
+  ['/#hoe-werkt-het', 'Hoe het werkt'],
   ['/kosten', 'Prijzen'],
-  ['/#zakelijk', 'Voor bedrijven'],
+  ['/#zakelijk', 'Zakelijk'],
   ['/voor-schilders', 'Voor schilders'],
 ] as const;
 
@@ -16,24 +16,23 @@ export async function Header() {
   return (
     <header className="header">
       <div className="container header-inner">
-        <Logo />
+        <Logo tagline={false} ink="#0e2140" />
         <nav className="nav" aria-label="Hoofdmenu">
           {NAV.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}
         </nav>
         <div className="header-actions">
           {profile ? (
             <>
-              <Link href={homeFor(profile.role)} className="btn btn-outline-light btn-sm">
+              <Link href={homeFor(profile.role)} className="btn btn-ghost btn-sm">
                 <Icon name="user" size={16} /> <span className="hide-xs">{profile.full_name.split(' ')[0] || 'Mijn account'}</span>
               </Link>
               <form action={signOut}>
-                <button className="btn btn-sm btn-outline-light" type="submit" title="Uitloggen"><Icon name="logout" size={16} /><span className="hide-xs">Uitloggen</span></button>
+                <button className="btn btn-ghost btn-sm" type="submit" title="Uitloggen"><Icon name="logout" size={16} /><span className="hide-xs">Uitloggen</span></button>
               </form>
             </>
           ) : (
             <>
-              <Link href="/inloggen" className="btn btn-outline-light btn-sm">Inloggen</Link>
-              <Link href="/registreren" className="btn btn-sm hide-xs">Account aanmaken</Link>
+              <Link href="/inloggen" className="btn btn-navy btn-sm">Inloggen</Link>
             </>
           )}
           <details className="mobile-menu">

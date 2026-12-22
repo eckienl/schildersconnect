@@ -1,11 +1,13 @@
 import Link from 'next/link';
 import { JOB_TYPES, leadPriceText } from '@/lib/config';
-import { TYPE_ICON } from '@/lib/jobIcons';
+import { JOB_SLUGS, slugify } from '@/lib/places';
 import { costGuideForType } from '@/lib/costGuides';
-import { slugify } from '@/lib/places';
 import { priceRange } from './schilders/PlaceContent';
 import { Icon } from './components/Icon';
 import { Flash } from './components/Flash';
+import { Photo } from './components/Photo';
+import { Parallax } from './components/Parallax';
+import { HeroSearch } from './components/HeroSearch';
 
 export const dynamic = 'force-dynamic';
 
@@ -15,16 +17,14 @@ export const metadata = {
   alternates: { canonical: '/' },
 };
 
-const PICK = JOB_TYPES.filter((t) => t !== 'Overig');
-const CITIES = ['Amsterdam', 'Rotterdam', 'Den Haag', 'Utrecht', 'Eindhoven', 'Groningen', 'Tilburg', 'Almere', 'Breda', 'Nijmegen', 'Apeldoorn', 'Haarlem', 'Arnhem', 'Amersfoort', 'Zwolle', 'Maastricht'];
-const STEPS: [string, string][] = [
-  ['Beschrijf je klus', 'Kies wat er geschilderd moet worden, vul de maten in en voeg eventueel foto’s toe. Dat duurt een paar minuten.'],
-  ['Ontvang reacties', 'Gescreende schilders uit de buurt reageren met een bericht en een prijsindicatie. Je naam en nummer blijven afgeschermd.'],
-  ['Kies zelf', 'Vergelijk de reacties en kies de schilder die bij je past. Alleen hij krijgt je contactgegevens.'],
-];
+const POPULAR = ['Muren en plafonds', 'Kozijnen en deuren', 'Buitengevel / houtwerk', 'Compleet huis'];
+const CITIES = ['Amsterdam', 'Rotterdam', 'Den Haag', 'Utrecht', 'Eindhoven', 'Groningen', 'Tilburg', 'Almere', 'Breda', 'Nijmegen', 'Arnhem', 'Zwolle'];
+const slugFor = (t: string) => Object.entries(JOB_SLUGS).find(([, v]) => v === t)?.[0] ?? '';
+const nice = (t: string) => t.replace(' / ', ' en ');
 
 export default async function Home({ searchParams }: { searchParams: Promise<{ demo?: string }> }) {
   const sp = await searchParams;
+  const types = JOB_TYPES.filter((t) => t !== 'Overig');
   return (
     <>
       {sp.demo && (
@@ -33,120 +33,117 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
         </div>
       )}
 
-      <section className="h-hero">
-        <div className="container h-hero-grid">
-          <div>
-            <h1 className="h-title">Een goede schilder vinden, zonder gedoe</h1>
-            <p className="h-lead">Gescreende schilders uit de buurt reageren, en jij kiest wie je spreekt.</p>
-
-            <div className="h-picker">
-              <p className="h-picker-label">Wat moet er geschilderd worden?</p>
-              <div className="h-tiles">
-                {PICK.map((t) => (
-                  <Link key={t} href={`/klus-plaatsen?soort=${encodeURIComponent(t)}`} className="h-tile">
-                    <Icon name={TYPE_ICON[t] ?? 'roller'} size={24} />
-                    <span>{t.replace(' / ', ' & ')}</span>
-                  </Link>
-                ))}
-              </div>
-              <Link href="/klus-plaatsen" className="h-other">Iets anders? Beschrijf je klus</Link>
+      <section className="c-wrap">
+        <div className="c-hero">
+          <span className="tape c-hero-tape">Kosteloos voor opdrachtgevers</span>
+          <div className="c-hero-copy">
+            <h1 className="c-title">Strak geschilderd, zonder zoekwerk.</h1>
+            <p className="c-lead">Gescreende schilders uit de buurt reageren, en jij kiest wie je spreekt.</p>
+            <HeroSearch />
+            <div className="c-popular">
+              <span>Populair</span>
+              {POPULAR.map((t) => (
+                <Link key={t} href={`/klus-plaatsen?soort=${encodeURIComponent(t)}`} className="chip-pill">{nice(t)}</Link>
+              ))}
             </div>
-
-            <ul className="h-trust">
-              <li><Icon name="shield" size={18} />Schilders gecontroleerd op KvK en verzekering</li>
-              <li><Icon name="user" size={18} />Alleen de schilder die jij kiest krijgt je gegevens</li>
-              <li><Icon name="check" size={18} />Kosteloos voor opdrachtgevers</li>
-            </ul>
           </div>
-
-          <aside className="h-example" aria-label="Voorbeeld van een reactie">
-            <div className="h-example-tag">Voorbeeld</div>
-            <div className="h-example-card">
-              <div className="h-example-head">
-                <span className="h-avatar">VD</span>
-                <div><strong>Van Dijk Schilderwerken</strong><span>Utrecht, gescreend</span></div>
-              </div>
-              <p>Goedemiddag, wij kunnen over twee weken starten en zijn in drie dagen klaar, inclusief afplakken en opruimen. Graag kom ik eerst even kijken.</p>
-              <div className="h-example-foot"><span>Prijsindicatie</span><strong>€ 1.650 incl. btw</strong></div>
-              <span className="btn btn-block" aria-hidden="true">Kies deze schilder</span>
+          <div className="c-hero-visual">
+            <Parallax strength={8}>
+              <Photo name="hero" alt="Schilder aan het werk aan een gevel" className="c-hero-photo" priority />
+            </Parallax>
+            <div className="c-note" aria-label="Voorbeeld van een reactie">
+              <span className="c-note-tag">Voorbeeld van een reactie</span>
+              <strong>Van Dijk Schilderwerken</strong>
+              <span>Over twee weken beschikbaar, drie dagen werk. Prijsindicatie € 1.650 incl. btw.</span>
             </div>
-          </aside>
+          </div>
         </div>
+        <ul className="c-trust">
+          <li><Icon name="shield" size={20} />Gecontroleerd op KvK en verzekering</li>
+          <li><Icon name="user" size={20} />Alleen jouw gekozen schilder krijgt je gegevens</li>
+          <li><Icon name="chat" size={20} />Vergelijk berichten en prijsindicaties</li>
+          <li><Icon name="pin" size={20} />Schilders in heel Nederland</li>
+        </ul>
       </section>
 
-      <section className="h-section" id="hoe-werkt-het">
-        <div className="container">
-          <h2 className="h-h2">Zo werkt het</h2>
-          <ol className="h-steps">
-            {STEPS.map(([title, text], i) => (
-              <li key={title}>
-                <span className="h-step-num">{i + 1}</span>
-                <div><h3>{title}</h3><p>{text}</p></div>
-              </li>
-            ))}
-          </ol>
-          <Link href="/klus-plaatsen" className="btn btn-lg h-hide-mobile">Plaats je klus</Link>
+      <section className="c-wrap c-section" id="klussen">
+        <div className="c-head">
+          <h2 className="c-h2">Populaire klussen</h2>
+          <Link href="/kosten" className="link-arrow">Alle prijzen</Link>
         </div>
-      </section>
-
-      <section className="h-section h-soft">
-        <div className="container h-two">
-          <div>
-            <h2 className="h-h2">Wat kost een schilder?</h2>
-            <p className="h-muted">Indicatie per m², inclusief materiaal en btw. De echte prijs hangt af van de ondergrond, de staat van het werk en de bereikbaarheid. Klik op een soort werk voor rekenvoorbeelden en tips.</p>
-            <Link href="/kosten" className="link-arrow">Alle prijzen</Link>
-          </div>
-          <ul className="h-prices">
-            {PICK.map((t) => (
+        <ul className="c-jobs">
+          {types.map((t) => {
+            const guide = costGuideForType(t);
+            return (
               <li key={t}>
-                <Link href={costGuideForType(t) ? `/kosten/${costGuideForType(t)!.slug}` : `/klus-plaatsen?soort=${encodeURIComponent(t)}`}>
-                  <span><Icon name={TYPE_ICON[t] ?? 'roller'} size={20} />{t.replace(' / ', ' & ')}</span>
-                  <strong>{priceRange(t)} <small>per m²</small></strong>
+                <Link href={guide ? `/kosten/${guide.slug}` : `/klus-plaatsen?soort=${encodeURIComponent(t)}`} className="c-job">
+                  <Photo name={slugFor(t)} alt={nice(t)} className="c-job-photo" />
+                  <span className="c-job-text">
+                    <strong>{nice(t)}</strong>
+                    <span>{priceRange(t)} per m²</span>
+                  </span>
                 </Link>
               </li>
-            ))}
-          </ul>
-        </div>
+            );
+          })}
+        </ul>
+        <p className="c-small">Indicaties per m², inclusief materiaal en btw. De echte prijs hoor je van de schilder.</p>
       </section>
 
-      <section className="h-section" id="zakelijk">
-        <div className="container">
-          <div className="h-business">
-            <div>
-              <h2 className="h-h2" style={{ color: 'var(--white)' }}>Bedrijfspand, VvE of complex laten schilderen?</h2>
-              <p style={{ margin: 0, opacity: 0.85 }}>Plaats een zakelijke opdracht en ontvang reacties van schildersbedrijven die gewend zijn aan grotere projecten en meerjarig onderhoud.</p>
-            </div>
-            <Link href={`/klus-plaatsen?soort=${encodeURIComponent('Zakelijk / bedrijfspand')}`} className="btn btn-lg">Zakelijke opdracht plaatsen</Link>
+      <section className="c-wrap c-section" id="hoe-werkt-het">
+        <h2 className="c-h2">Zo werkt het</h2>
+        <ol className="c-steps">
+          <li>
+            <span className="tape tape-soft">Stap 1</span>
+            <h3>Beschrijf je klus</h3>
+            <p>Soort werk, maten en eventueel foto’s. Je naam en nummer blijven afgeschermd.</p>
+          </li>
+          <li>
+            <span className="tape tape-soft tape-right">Stap 2</span>
+            <h3>Vergelijk de reacties</h3>
+            <p>Schilders uit de buurt sturen een bericht en een prijsindicatie, rustig naast elkaar.</p>
+          </li>
+          <li>
+            <span className="tape tape-soft">Stap 3</span>
+            <h3>Kies je schilder</h3>
+            <p>Alleen hij krijgt je gegevens. Hij bevestigt binnen 48 uur en neemt contact op.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section className="c-wrap c-section" id="zakelijk">
+        <div className="c-split">
+          <Photo name="zakelijk" alt="Bedrijfspand dat geschilderd wordt" className="c-split-photo" />
+          <div className="c-split-copy">
+            <h2 className="c-h2">Bedrijfspand, VvE of complex?</h2>
+            <p>Plaats een zakelijke opdracht en ontvang reacties van schildersbedrijven die gewend zijn aan grotere projecten en meerjarig onderhoud.</p>
+            <Link href={`/klus-plaatsen?soort=${encodeURIComponent('Zakelijk / bedrijfspand')}`} className="btn btn-lg">Zakelijke klus plaatsen</Link>
           </div>
         </div>
       </section>
 
-      <section className="h-section h-soft">
-        <div className="container">
-          <div className="h-head">
-            <h2 className="h-h2">Schilder in de buurt</h2>
-            <Link href="/schilders" className="link-arrow">Alle plaatsen</Link>
-          </div>
-          <ul className="h-cities">
-            {CITIES.map((c) => (
-              <li key={c}><Link href={`/schilders/${slugify(c)}`}>Schilder {c}</Link></li>
-            ))}
-          </ul>
+      <section className="c-wrap c-section">
+        <div className="c-head">
+          <h2 className="c-h2">Schilder in de buurt</h2>
+          <Link href="/schilders" className="link-arrow">Alle plaatsen</Link>
+        </div>
+        <div className="c-cities">
+          {CITIES.map((c) => <Link key={c} href={`/schilders/${slugify(c)}`} className="chip-pill">{c}</Link>)}
         </div>
       </section>
 
-      <section className="h-section" id="voor-schilders">
-        <div className="container">
-          <div className="h-painters">
-            <div>
-              <h2 className="h-h2">Ben je schilder?</h2>
-              <p className="h-muted" style={{ margin: 0 }}>Reageer op opdrachten uit jouw regio. Kiest een klant jou, dan betaal je {leadPriceText()} per lead.</p>
-            </div>
-            <div className="h-painters-actions">
-              <Link href="/registreren?rol=schilder" className="btn btn-navy">Aanmelden als schilder</Link>
-              <Link href="/voor-schilders" className="link-arrow">Zo werkt het</Link>
+      <section className="c-wrap c-section" id="voor-schilders">
+        <div className="c-painter">
+          <span className="tape c-painter-tape">Voor schilders</span>
+          <div className="c-painter-copy">
+            <h2 className="c-h2">Gratis reageren, betalen per gekozen lead.</h2>
+            <p>Kiest een klant jou, dan betaal je {leadPriceText()}. De lead deel je met niemand.</p>
+            <div className="c-actions">
+              <Link href="/registreren?rol=schilder" className="btn btn-light btn-lg">Aanmelden als schilder</Link>
+              <Link href="/voor-schilders" className="link-light">Zo werkt het</Link>
             </div>
           </div>
+          <Photo name="schilder" alt="Schilder met een verfroller" className="c-painter-photo" />
         </div>
       </section>
 

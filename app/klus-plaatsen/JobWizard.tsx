@@ -45,7 +45,7 @@ async function resize(file: File, max = 1600): Promise<File> {
 export function JobWizard({ loggedIn, defaults = {}, budgetLocked = false }: { loggedIn: boolean; defaults?: JobDefaults; budgetLocked?: boolean }) {
   const edit = Boolean(defaults.id);
   const formRef = useRef<HTMLFormElement>(null);
-  const [step, setStep] = useState(0);
+  const [step, setStep] = useState(!edit && defaults.job_type ? 1 : 0);
   const [error, setError] = useState('');
   const [pending, start] = useTransition();
   const [v, setV] = useState({
