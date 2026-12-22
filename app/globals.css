@@ -814,3 +814,13 @@ input, select, textarea { min-width: 0; max-width: 100%; }
   .c-popular-list { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: calc(-1 * var(--space-6)); padding-right: var(--space-6); }
   .c-popular-list::-webkit-scrollbar { display: none; }
 }
+/* Painter job list: two plain dropdowns instead of a wall of buttons */
+.job-filters { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-3); margin: var(--space-4) 0 var(--space-2); }
+.job-filter { display: grid; gap: var(--space-1); min-width: 0; flex: 1 1 220px; max-width: 320px; }
+.job-filter > span { font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+.job-filter select { width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--white); padding: 0 var(--space-3); font: inherit; color: var(--ink); }
+.job-filter-reset { align-self: center; font-size: 0.9rem; color: var(--muted); padding-bottom: var(--space-2); }
+.job-count { margin: var(--space-2) 0 var(--space-3); font-weight: 600; }
+.pager { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--space-3); margin-top: var(--space-5); }
+.pager > :last-child { justify-self: end; }
+@media (max-width: 560px) { .job-filter { max-width: none; flex-basis: 100%; } }

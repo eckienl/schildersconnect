@@ -1,0 +1,2 @@
+-- Applied via Supabase MCP: painter_available_jobs / painter_available_count (service role only) + indexes.
+-- See migration 012_beschikbare_opdrachten in the project for the full body.

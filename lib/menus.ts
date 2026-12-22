@@ -1,4 +1,5 @@
 import 'server-only';
+import { availableCount } from '@/lib/available';
 import { db } from './supabase/admin';
 import type { MenuItem } from '@/app/components/DashShell';
 import type { Painter, Profile } from './session';
@@ -20,12 +21,7 @@ export async function painterMenu(painter: Painter | null): Promise<MenuItem[]> 
   const approved = painter?.status === 'approved';
   let available = 0;
   if (approved) {
-    const client = db();
-    const [{ count: openJobs }, { count: mine }] = await Promise.all([
-      client.from('jobs').select('id', { count: 'exact', head: true }).eq('status', 'open'),
-      client.from('responses').select('id', { count: 'exact', head: true }).eq('painter_id', painter!.id),
-    ]);
-    available = Math.max(0, (openJobs ?? 0) - (mine ?? 0));
+    available = await availableCount(painter!.id);
   }
   const items: MenuItem[] = [{ href: '/schilder', label: 'Dashboard', icon: 'grid' }];
   if (approved) {

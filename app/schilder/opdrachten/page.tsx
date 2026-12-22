@@ -1,34 +1,35 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { requireProfile } from '@/lib/session';
-import { db } from '@/lib/supabase/admin';
-import { takenJobIds } from '@/lib/leads';
 import { painterMenu } from '@/lib/menus';
 import { JOB_TYPES } from '@/lib/config';
+import { availableJobs, JOBS_PER_PAGE } from '@/lib/available';
 import { DashShell } from '@/app/components/DashShell';
 import { JobRow } from '../JobRow';
+import { AutoSubmit } from './AutoSubmit';
 
 export const dynamic = 'force-dynamic';
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ regio?: string; soort?: string }> }) {
+const nl = (n: number) => n.toLocaleString('nl-NL');
+
+export default async function Page({ searchParams }: { searchParams: Promise<{ regio?: string; soort?: string; pagina?: string }> }) {
   const sp = await searchParams;
   const { painter } = await requireProfile('/schilder/opdrachten', 'schilder');
   if (!painter || painter.status !== 'approved') redirect('/schilder');
-  const client = db();
-  const [{ data: mine }, { data }] = await Promise.all([
-    client.from('responses').select('job_id').eq('painter_id', painter.id),
-    client.from('jobs').select('id, title, job_type, city, postcode, location_type, surface_m2, estimate_low, estimate_high, match_cost, timing, photos, created_at, responses(count)').eq('status', 'open').order('created_at', { ascending: false }).limit(100),
-  ]);
-  const responded = new Set((mine ?? []).map((r: any) => r.job_id));
-  const taken = await takenJobIds();
-  let jobs = (data ?? []).filter((j: any) => !responded.has(j.id) && !taken.has(j.id));
-  if (sp.regio === '1') jobs = jobs.filter((j: any) => j.postcode.startsWith(painter.postcode.slice(0, 2)));
-  if (sp.soort) jobs = jobs.filter((j: any) => j.job_type === sp.soort);
-  const q = (o: Record<string, string | undefined>) => {
-    const p = new URLSearchParams();
-    const merged = { regio: sp.regio, soort: sp.soort, ...o };
-    Object.entries(merged).forEach(([k, val]) => val && p.set(k, val));
-    const s = p.toString();
+  const region = painter.postcode.slice(0, 2);
+  const soort = sp.soort && (JOB_TYPES as readonly string[]).includes(sp.soort) ? sp.soort : undefined;
+  const filter = { region: sp.regio === '1' ? region : null, type: soort ?? null };
+  const page = Math.max(1, parseInt(sp.pagina ?? '1', 10) || 1);
+  const { jobs, total } = await availableJobs(painter.id, filter, page);
+  const pages = Math.max(1, Math.ceil(total / JOBS_PER_PAGE));
+  const from = total ? (page - 1) * JOBS_PER_PAGE + 1 : 0;
+  const to = Math.min(total, page * JOBS_PER_PAGE);
+  const href = (p: number) => {
+    const q = new URLSearchParams();
+    if (sp.regio === '1') q.set('regio', '1');
+    if (soort) q.set('soort', soort);
+    if (p > 1) q.set('pagina', String(p));
+    const s = q.toString();
     return s ? `/schilder/opdrachten?${s}` : '/schilder/opdrachten';
   };
 
@@ -36,19 +37,39 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ r
     <DashShell title="Schildersaccount" icon="roller" menu={await painterMenu(painter)} active="/schilder/opdrachten">
       <div className="dash-head"><h1>Beschikbare opdrachten</h1></div>
       <p className="muted">Reageren is gratis. Je betaalt alleen als de klant jou kiest: één vaste prijs per lead.</p>
-      <div className="chips" style={{ marginBottom: 18 }}>
-        <Link href={q({ regio: sp.regio === '1' ? undefined : '1' })} className="chip" style={sp.regio === '1' ? { borderColor: 'var(--orange)', color: 'var(--orange-dark)' } : undefined}>
-          Alleen mijn regio ({painter.postcode.slice(0, 2)}..)
-        </Link>
-        <Link href={q({ soort: undefined })} className="chip" style={!sp.soort ? { borderColor: 'var(--orange)', color: 'var(--orange-dark)' } : undefined}>Alle soorten</Link>
-        {JOB_TYPES.map((t) => (
-          <Link key={t} href={q({ soort: t })} className="chip" style={sp.soort === t ? { borderColor: 'var(--orange)', color: 'var(--orange-dark)' } : undefined}>{t}</Link>
-        ))}
-      </div>
+      <AutoSubmit>
+        <label className="job-filter">
+          <span>Regio</span>
+          <select name="regio" defaultValue={sp.regio === '1' ? '1' : ''}>
+            <option value="">Heel Nederland</option>
+            <option value="1">Mijn regio (postcode {region}..)</option>
+          </select>
+        </label>
+        <label className="job-filter">
+          <span>Soort werk</span>
+          <select name="soort" defaultValue={soort ?? ''}>
+            <option value="">Alle soorten</option>
+            {JOB_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
+          </select>
+        </label>
+        <noscript><button className="btn btn-sm" type="submit">Toon</button></noscript>
+        {(sp.regio === '1' || soort) && <Link href="/schilder/opdrachten" className="job-filter-reset">Filters wissen</Link>}
+      </AutoSubmit>
+      <p className="job-count">
+        {total === 0 ? 'Geen opdrachten' : total === 1 ? '1 opdracht' : `${nl(total)} opdrachten`}
+        {total > JOBS_PER_PAGE && <span className="muted"> · {nl(from)}–{nl(to)} getoond</span>}
+      </p>
       {jobs.length === 0 ? (
-        <div className="empty">Geen opdrachten met deze filters.</div>
+        <div className="empty">{sp.regio === '1' || soort ? 'Geen opdrachten met deze filters.' : 'Er staan nu geen nieuwe opdrachten voor je klaar.'}</div>
       ) : (
         <div className="list">{jobs.map((j: any) => <JobRow key={j.id} job={j} />)}</div>
+      )}
+      {pages > 1 && (
+        <nav className="pager" aria-label="Pagina's">
+          {page > 1 ? <Link className="btn btn-ghost btn-sm" href={href(page - 1)}>Vorige</Link> : <span />}
+          <span className="muted small">Pagina {nl(page)} van {nl(pages)}</span>
+          {page < pages ? <Link className="btn btn-ghost btn-sm" href={href(page + 1)}>Volgende</Link> : <span />}
+        </nav>
       )}
     </DashShell>
   );

@@ -1,8 +1,8 @@
+import { availableJobs } from '@/lib/available';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { requireProfile } from '@/lib/session';
 import { db } from '@/lib/supabase/admin';
-import { takenJobIds } from '@/lib/leads';
 import { painterMenu } from '@/lib/menus';
 import { Flash } from '@/app/components/Flash';
 import { DashShell } from '@/app/components/DashShell';
@@ -67,13 +67,10 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
   }
 
   const client = db();
-  const [{ data: mine }, { data: jobs }] = await Promise.all([
+  const [{ data: mine }, { jobs: fresh, total: freshTotal }] = await Promise.all([
     client.from('responses').select('job_id, status').eq('painter_id', painter.id),
-    client.from('jobs').select('id, title, job_type, city, postcode, location_type, surface_m2, estimate_low, estimate_high, match_cost, timing, photos, created_at, responses(count)').eq('status', 'open').order('created_at', { ascending: false }).limit(30),
+    availableJobs(painter.id, {}, 1, 5),
   ]);
-  const responded = new Set((mine ?? []).map((r: any) => r.job_id));
-  const taken = await takenJobIds();
-  const fresh = (jobs ?? []).filter((j: any) => !responded.has(j.id) && !taken.has(j.id));
   const matches = (mine ?? []).filter((r: any) => r.status === 'chosen').length;
   const waiting = (mine ?? []).filter((r: any) => r.status === 'awaiting_payment').length;
 
@@ -101,12 +98,12 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
         </div>
         <div className="row between" style={{ marginTop: 18 }}>
           <h2 style={{ fontSize: '1.2rem', margin: 0 }}>Nieuwste opdrachten</h2>
-          <Link href="/schilder/opdrachten" className="link-arrow">Alle {fresh.length} opdrachten</Link>
+          <Link href="/schilder/opdrachten" className="link-arrow">Alle {freshTotal.toLocaleString('nl-NL')} opdrachten</Link>
         </div>
         {fresh.length === 0 ? (
           <div className="empty">Er staan op dit moment geen nieuwe opdrachten voor je klaar. Je betaalt niets zolang er niets gebeurt.</div>
         ) : (
-          <div className="list">{fresh.slice(0, 5).map((j: any) => <JobRow key={j.id} job={j} />)}</div>
+          <div className="list">{fresh.map((j: any) => <JobRow key={j.id} job={j} />)}</div>
         )}
       </div>
     </DashShell>
