@@ -2,7 +2,9 @@ import 'server-only';
 import { db } from './supabase/admin';
 import { PAY_WINDOW_HOURS, leadPriceText } from './config';
 
-export type Alert = { tone: 'orange' | 'navy'; title: string; text: string; href: string; action: string };
+export type AlertItem = { label: string; detail: string; href: string; action: string };
+/** One banner per area. With several items it lists them, one row each, so ten choices never become ten banners. */
+export type Alert = { tone: 'orange' | 'navy'; title: string; text: string; items: AlertItem[] };
 
 function timeLeft(selectedAt: string | null) {
   const end = new Date(selectedAt ?? Date.now()).getTime() + PAY_WINDOW_HOURS * 3600_000;
@@ -19,15 +21,21 @@ export async function alertsFor(view: 'klant' | 'schilder' | 'admin', userId: st
       .select('id, job_id, selected_at, jobs(title, city)')
       .eq('painter_id', userId)
       .eq('status', 'awaiting_payment')
-      .order('selected_at', { ascending: true })
-      .limit(3);
-    return (data ?? []).map((r: any) => ({
-      tone: 'orange',
-      title: 'De klant kiest jou!',
-      text: `Voor “${r.jobs?.title ?? 'een klus'}” in ${r.jobs?.city ?? 'jouw regio'}. Bevestig binnen ${timeLeft(r.selected_at)} met iDEAL (${leadPriceText()}) en je krijgt direct de contactgegevens.`,
+      .order('selected_at', { ascending: true });
+    const rows = data ?? [];
+    if (!rows.length) return [];
+    const items = rows.map((r: any) => ({
+      label: `${r.jobs?.title ?? 'Klus'}, ${r.jobs?.city ?? ''}`.replace(/, $/, ''),
+      detail: `Bevestig binnen ${timeLeft(r.selected_at)}`,
       href: `/schilder/klus/${r.job_id}`,
       action: 'Bevestigen en betalen',
     }));
+    return [{
+      tone: 'orange',
+      title: rows.length === 1 ? 'De klant kiest jou!' : `${rows.length} klanten kiezen jou!`,
+      text: `Bevestig met iDEAL (${leadPriceText()} per lead) en je krijgt direct de contactgegevens. Doe je dat niet op tijd, dan vervalt de keuze zonder kosten.`,
+      items,
+    }];
   }
   if (view === 'klant') {
     const { data: jobs } = await client.from('jobs').select('id, title').eq('customer_id', userId).neq('status', 'removed');
@@ -36,13 +44,20 @@ export async function alertsFor(view: 'klant' | 'schilder' | 'admin', userId: st
     const { data } = await client.from('responses').select('job_id').in('job_id', ids).eq('status', 'sent').is('customer_seen_at', null);
     const perJob = new Map<string, number>();
     (data ?? []).forEach((r: any) => perJob.set(r.job_id, (perJob.get(r.job_id) ?? 0) + 1));
-    return [...perJob].slice(0, 3).map(([jobId, n]) => ({
-      tone: 'navy',
-      title: n === 1 ? 'Nieuwe reactie op je klus' : `${n} nieuwe reacties op je klus`,
-      text: `Voor “${(jobs ?? []).find((j: any) => j.id === jobId)?.title ?? 'je klus'}”. Bekijk het bericht en de prijsindicatie, en kies of je met deze schilder verder wilt.`,
+    if (!perJob.size) return [];
+    const total = [...perJob.values()].reduce((a, b) => a + b, 0);
+    const items = [...perJob].map(([jobId, n]) => ({
+      label: (jobs ?? []).find((j: any) => j.id === jobId)?.title ?? 'Je klus',
+      detail: n === 1 ? '1 nieuwe reactie' : `${n} nieuwe reacties`,
       href: `/account/klus/${jobId}`,
-      action: n === 1 ? 'Bekijk de reactie' : 'Bekijk de reacties',
+      action: 'Bekijken',
     }));
+    return [{
+      tone: 'navy',
+      title: total === 1 ? 'Nieuwe reactie op je klus' : `${total} nieuwe reacties`,
+      text: 'Bekijk het bericht en de prijsindicatie, en kies of je met een schilder verder wilt.',
+      items,
+    }];
   }
   return [];
 }

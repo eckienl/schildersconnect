@@ -3,6 +3,7 @@ import { getSession, homeFor } from '@/lib/session';
 import { signOut } from '@/app/auth/actions';
 import { Logo } from './Logo';
 import { Icon } from './Icon';
+import { MobileMenu } from './MobileMenu';
 
 const NAV = [
   ['/#hoe-werkt-het', 'Hoe het werkt'],
@@ -35,13 +36,7 @@ export async function Header() {
               <Link href="/inloggen" className="btn btn-navy btn-sm">Inloggen</Link>
             </>
           )}
-          <details className="mobile-menu">
-            <summary aria-label="Menu"><Icon name="menu" /></summary>
-            <div className="mobile-menu-panel">
-              {NAV.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}
-              {!profile && <Link href="/registreren">Account aanmaken</Link>}
-            </div>
-          </details>
+          <MobileMenu links={[...NAV.map(([h, l]) => [h, l] as [string, string]), ...(profile ? [] : [['/registreren', 'Account aanmaken'] as [string, string]]), ...(profile ? [[homeFor(profile.role), 'Mijn omgeving'] as [string, string]] : [])]} />
         </div>
       </div>
     </header>

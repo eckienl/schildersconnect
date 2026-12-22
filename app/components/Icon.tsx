@@ -1,4 +1,5 @@
 const PATHS: Record<string, string> = {
+  close: 'M6 6l12 12M18 6L6 18',
   help: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01',
   house: 'M3 11 12 3l9 8M5 9.5V21h14V9.5M10 21v-6h4v6',
   roller: 'M4 3h13a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM18 5.5h2.5V11H11v3M9.5 14h3v7h-3z',

@@ -65,17 +65,20 @@ export async function DashShell({
           <Tour view={view} autoOpen={firstVisit} />
         </aside>
         <div className="dash-main">
-          {alerts.length > 0 && (
-            <div className="dash-alerts" role="status">
-              {alerts.map((a) => (
-                <div key={a.href} className={`dash-alert dash-alert-${a.tone}`}>
-                  <span className="tape dash-alert-tape">{a.title}</span>
-                  <p>{a.text}</p>
-                  <Link href={a.href} className={a.tone === 'orange' ? 'btn' : 'btn btn-light'}>{a.action}</Link>
-                </div>
-              ))}
-            </div>
-          )}
+          {alerts.map((a) => (
+            <section key={a.title} className={`dash-alert dash-alert-${a.tone}`} role="status" aria-label={a.title}>
+              <span className="tape dash-alert-tape">{a.title}</span>
+              <p>{a.text}</p>
+              <ul className="dash-alert-list">
+                {a.items.map((it) => (
+                  <li key={it.href}>
+                    <span className="dash-alert-what"><strong>{it.label}</strong><span>{it.detail}</span></span>
+                    <Link href={it.href} className={a.tone === 'orange' ? 'btn btn-sm' : 'btn btn-light btn-sm'}>{it.action}</Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
           {children}
         </div>
       </div>
