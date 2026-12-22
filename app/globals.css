@@ -861,7 +861,8 @@ input, select, textarea { min-width: 0; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) { .side-summary-chev { transition: none; } }
 
 .nl-city:not(.major) text { opacity: 0; transition: opacity 120ms ease; pointer-events: none; }
-.nl-city:not(.major) .nl-dot { fill: var(--navy); }
+.nl-city:not(.major) .nl-dot { fill: var(--navy); opacity: 0.45; }
+.nl-city:not(.major):hover .nl-dot, .nl-city:not(.major):focus-visible .nl-dot { opacity: 1; fill: var(--orange); }
 .nl-city:hover text, .nl-city:focus-visible text { opacity: 1; }
 .nl-city:hover, .nl-city:focus-visible { z-index: 1; }
 @media (max-width: 560px) { .nl-city text { font-size: 14px; } }
