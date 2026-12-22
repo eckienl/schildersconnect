@@ -59,6 +59,8 @@ export async function signIn(_prev: AuthState, formData: FormData): Promise<Auth
   redirect(next || homeFor((profile?.role as any) ?? 'particulier'));
 }
 
+const EXISTS = 'Er bestaat al een account met dit e-mailadres. Log in met dat account. Eén e-mailadres hoort bij één account: wil je zowel klussen plaatsen als als schilder werken, gebruik dan voor je schildersbedrijf een ander e-mailadres.';
+
 export async function signUp(_prev: AuthState, formData: FormData): Promise<AuthState> {
   if (!isConfigured) return { error: 'De database is nog niet gekoppeld.' };
   const role = formData.get('role') === 'schilder' ? 'schilder' : 'particulier';
@@ -83,9 +85,11 @@ export async function signUp(_prev: AuthState, formData: FormData): Promise<Auth
     },
   });
   if (error) {
-    if (error.message.toLowerCase().includes('registered')) return { error: 'Er bestaat al een account met dit e-mailadres. Log in.' };
+    if (error.message.toLowerCase().includes('registered')) return { error: EXISTS };
     return { error: 'Registreren lukte niet: ' + error.message };
   }
+  // Supabase answers an existing address with a user without identities instead of an error.
+  if (!data.user || (data.user.identities && data.user.identities.length === 0)) return { error: EXISTS };
   if (data.session) redirect(next);
   return { info: `We hebben een bevestigingslink gestuurd naar ${email}. Klik op de link om verder te gaan.` };
 }

@@ -32,6 +32,10 @@ export async function savePainter(_prev: { error?: string }, formData: FormData)
   if (!/^\d{4}\s?[A-Z]{2}$/.test(postcode)) return { error: 'Vul een geldige postcode in.' };
   if (formData.get('truth') !== 'on') return { error: 'Bevestig dat je gegevens kloppen.' };
 
+  // One painter account per company: the same KvK number may not be used twice.
+  const { data: sameKvk } = await db().from('painters').select('id').eq('kvk', kvk).neq('id', profile.id).limit(1);
+  if (sameKvk && sameKvk.length) return { error: 'Er is al een schildersaccount met dit KvK-nummer. Log in met dat account, of neem contact met ons op als dit niet klopt.' };
+
   const row = {
     id: profile.id,
     company_name,
