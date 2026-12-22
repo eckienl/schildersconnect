@@ -923,3 +923,12 @@ input, select, textarea { min-width: 0; max-width: 100%; }
   .mobile-cta.show { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .mobile-cta { transition: none; } }
+/* Hovering one city fades the rest so it stands alone */
+.nl-city text, .nl-city .nl-dot { transition: opacity 160ms ease; }
+.nl-map:has(.nl-city:hover) .nl-city:not(:hover) text,
+.nl-map:has(.nl-city:focus-visible) .nl-city:not(:focus-visible) text { opacity: 0; }
+.nl-map:has(.nl-city:hover) .nl-city:not(:hover) .nl-dot,
+.nl-map:has(.nl-city:focus-visible) .nl-city:not(:focus-visible) .nl-dot { opacity: 0.2; }
+.nl-city:hover text, .nl-city:focus-visible text { opacity: 1; font-size: 14px; fill: var(--orange-text); }
+.nl-city:hover .nl-dot, .nl-city:focus-visible .nl-dot { opacity: 1; fill: var(--orange); }
+@media (prefers-reduced-motion: reduce) { .nl-city text, .nl-city .nl-dot { transition: none; } }
