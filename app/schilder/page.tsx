@@ -88,7 +88,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
         {waiting > 0 && (
           <div className="alert alert-warn">
             <strong>{waiting === 1 ? 'Een klant heeft' : `${waiting} klanten hebben`} jou gekozen.</strong> Bevestig binnen 48 uur om de contactgegevens te krijgen.{' '}
-            <Link href="/schilder/betalingen">Bekijk en bevestig</Link>
+            <Link href="/schilder/betalingen">Bevestig en betaal</Link>
           </div>
         )}
         <div className="grid grid-3">

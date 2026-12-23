@@ -1220,3 +1220,14 @@ main:has(.m-painter) + .footer, main:has(.m-painter) ~ .footer { margin-top: 0; 
 .confirm-box { margin-top: var(--space-2); padding: var(--space-4); border-radius: var(--radius); background: var(--bg); max-width: 380px; }
 .confirm-box p { margin: 0 0 var(--space-3); color: var(--muted); }
 .resp-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-3) var(--space-5); }
+/* Reaction cards: everything needed to decide, and the decision, on one card */
+.resp-card { display: grid; gap: var(--space-4); }
+.resp-top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-4); align-items: center; }
+.resp-avatar { display: grid; place-items: center; width: 52px; height: 52px; border-radius: var(--radius-ctl); background: var(--navy); color: var(--paper); font-family: var(--face-display); font-size: 1.3rem; }
+.resp-who h3 { margin: 0 0 var(--space-1); }
+.resp-price { text-align: right; display: grid; }
+.resp-price span { font-size: 0.8rem; color: var(--muted); }
+.resp-price strong { font-family: var(--face-display); font-weight: 400; font-size: 1.6rem; line-height: 1.05; color: var(--navy); }
+.resp-msg { margin: 0; white-space: pre-wrap; color: var(--ink); line-height: 1.55; max-width: 70ch; }
+.resp-card .badge { justify-content: flex-start; text-align: left; margin: 0; }
+@media (max-width: 600px) { .resp-top { grid-template-columns: auto minmax(0, 1fr); } .resp-price { grid-column: 1 / -1; text-align: left; } }

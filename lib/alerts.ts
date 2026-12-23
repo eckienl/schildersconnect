@@ -27,7 +27,7 @@ export async function alertsFor(view: 'klant' | 'schilder' | 'admin', userId: st
     const items = rows.map((r: any) => ({
       label: `${r.jobs?.title ?? 'Klus'}, ${r.jobs?.city ?? ''}`.replace(/, $/, ''),
       detail: `Bevestig binnen ${timeLeft(r.selected_at)}`,
-      href: `/schilder/klus/${r.job_id}`,
+      href: `/schilder/betaal/${r.id}`,
       action: 'Bevestigen en betalen',
     }));
     return [{

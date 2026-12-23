@@ -66,9 +66,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ j
                   </div>
                 </div>
                 <div className="row">
-                  {j.status === 'closed' && <span className="badge">Gesloten</span>}
-                  {chosen > 0 && <span className="badge badge-green">{chosen} gekozen</span>}
-                  <span className={`badge ${total > 0 ? 'badge-orange' : ''}`}>{total} {total === 1 ? 'reactie' : 'reacties'}</span>
+                  {nextStep(j, total, chosen)}
                 </div>
               </Link>
             );
@@ -77,4 +75,15 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ j
       )}
     </DashShell>
   );
+}
+
+/** What this job needs from the customer now, in plain words. */
+function nextStep(j: any, total: number, chosen: number) {
+  const rs = j.responses ?? [];
+  if (j.status === 'closed') return <span className="badge">Gesloten</span>;
+  if (rs.some((r: any) => r.status === 'awaiting_payment')) return <span className="badge badge-yellow">Je gekozen schilder bevestigt</span>;
+  if (chosen > 0) return <span className="badge badge-green">In contact met je schilder</span>;
+  const open = rs.filter((r: any) => r.status === 'sent' || r.status === 'expired').length;
+  if (open > 0) return <span className="badge badge-orange">{open === 1 ? '1 reactie: kies je schilder' : `${open} reacties: kies je schilder`}</span>;
+  return <span className="badge">{total > 0 ? 'Wacht op nieuwe reacties' : 'Wacht op reacties'}</span>;
 }

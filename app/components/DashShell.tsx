@@ -81,7 +81,12 @@ export async function DashShell({
                 {a.items.map((it) => (
                   <li key={it.href}>
                     <span className="dash-alert-what"><strong>{it.label}</strong><span>{it.detail}</span></span>
-                    <Link href={it.href} className={a.tone === 'orange' ? 'btn btn-sm' : 'btn btn-light btn-sm'}>{it.action}</Link>
+                    {it.href.startsWith('/schilder/betaal/') ? (
+                      // A plain link: the browser must not prefetch the step that starts a payment.
+                      <a href={it.href} className="btn btn-sm">{it.action}</a>
+                    ) : (
+                      <Link href={it.href} className={a.tone === 'orange' ? 'btn btn-sm' : 'btn btn-light btn-sm'}>{it.action}</Link>
+                    )}
                   </li>
                 ))}
               </ul>

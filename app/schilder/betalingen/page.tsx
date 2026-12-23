@@ -56,10 +56,10 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
             <h3 style={{ marginTop: 0 }}>Klanten die jou kozen en wachten op je bevestiging</h3>
             <div className="list">
               {(waiting ?? []).map((r: any) => (
-                <Link key={r.id} href={`/schilder/klus/${r.job_id}`} className="item">
-                  <div><h3>{r.jobs?.title}</h3><div className="meta"><span>{placeName(r.jobs?.city)}</span><span>Gekozen {new Date(r.selected_at).toLocaleString('nl-NL', { timeZone: 'Europe/Amsterdam' })}</span></div></div>
-                  <span className="btn btn-sm">Bevestigen en betalen</span>
-                </Link>
+                <div key={r.id} className="item">
+                  <div><h3>{r.jobs?.title}</h3><div className="meta"><span>{placeName(r.jobs?.city)}</span><span>Gekozen {new Date(r.selected_at).toLocaleString('nl-NL', { timeZone: 'Europe/Amsterdam' })}</span><Link href={`/schilder/klus/${r.job_id}`}>Bekijk de klus</Link></div></div>
+                  <a href={`/schilder/betaal/${r.id}`} className="btn">Bevestigen en betalen</a>
+                </div>
               ))}
             </div>
           </div>

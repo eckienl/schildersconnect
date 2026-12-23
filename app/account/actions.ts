@@ -25,9 +25,10 @@ export async function chooseResponse(formData: FormData) {
     await sendMail(x?.painters?.profiles?.email, `Je bent gekozen voor "${x?.jobs?.title}"`, 'De klant kiest jou!',
       `<p>De klant van "${x?.jobs?.title}" in ${x?.jobs?.city} wil met <strong>${x?.painters?.company_name}</strong> in contact komen.</p>
        <p>Bevestig binnen ${PAY_WINDOW_HOURS} uur door de lead te betalen: ${leadPriceText()}, via iDEAL. Direct daarna zie je naam, telefoonnummer, e-mail en adres van de klant. Betaal je niet op tijd, dan vervalt de keuze en kan de klant iemand anders kiezen.</p>${second}`,
-      { label: 'Bevestigen en betalen', url: `${await siteUrl()}/schilder/klus/${jobId}` });
+      { label: 'Bevestigen en betalen', url: `${await siteUrl()}/schilder/betaal/${responseId}` });
   }
-  redirect(`/account/klus/${jobId}?m=${code === 'ok' ? 'gekozen' : code}`);
+  const back = clean(formData.get('back'), 40) === 'reacties' ? '/account/reacties' : `/account/klus/${jobId}`;
+  redirect(`${back}?m=${code === 'ok' ? 'gekozen' : code}`);
 }
 
 export async function closeJob(formData: FormData) {
@@ -53,7 +54,8 @@ export async function declineResponse(formData: FormData) {
       `<p>De klant van "${x?.jobs?.title}" heeft laten weten niet verder te gaan met jouw reactie. Je hebt hiervoor niets betaald.</p><p>Bedankt voor je reactie. Er staan vast weer nieuwe opdrachten voor je klaar.</p>`,
       { label: 'Bekijk opdrachten', url: `${await siteUrl()}/schilder/opdrachten` }).catch(() => null);
   }
-  redirect(`/account/klus/${jobId}?m=${code === 'ok' ? 'afgewezen' : code}`);
+  const back = clean(formData.get('back'), 40) === 'reacties' ? '/account/reacties' : `/account/klus/${jobId}`;
+  redirect(`${back}?m=${code === 'ok' ? 'afgewezen' : code}`);
 }
 
 /** The customer removes a job from their overview. It closes for painters; paid leads and invoices stay intact. */
