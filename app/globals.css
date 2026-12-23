@@ -1263,3 +1263,13 @@ main:has(.m-painter) + .footer, main:has(.m-painter) ~ .footer { margin-top: 0; 
 .pick-remove:hover { background: var(--red); }
 .pick-remove:focus-visible { outline: 2px solid var(--orange-light); outline-offset: 2px; }
 .pick-add { align-self: flex-start; }
+
+/* Logo as one drawing: mark and wordmark together, sized by height */
+.logo { gap: 0; }
+.logo .logo-art { display: block; height: 40px; width: auto; }
+.logo .logo-art-full { height: 56px; }
+.header .logo { color: var(--navy); }
+.header .logo svg.logo-art { width: auto; height: 40px; }
+@media (max-width: 480px) { .header .logo svg.logo-art { width: auto; height: 32px; } }
+@media (max-width: 360px) { .header .logo svg.logo-art { height: 28px; } }
+.footer .logo .logo-art-full { height: 52px; max-width: 100%; }
