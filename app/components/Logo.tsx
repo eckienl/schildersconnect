@@ -34,9 +34,13 @@ export function LogoArt({ tagline = true }: { tagline?: boolean }) {
 }
 
 export function Logo({ tagline = true, ink }: { tagline?: boolean; ink?: string }) {
+  // The uploaded logo, sharpened. Navy version on light backgrounds, white version on dark ones.
+  const light = !!ink && ink.toLowerCase() !== '#fff' && ink.toLowerCase() !== '#ffffff';
+  void tagline;
   return (
-    <Link href="/" className="logo" aria-label="SchildersConnect, naar de homepage" style={ink ? { color: ink } : undefined}>
-      <LogoArt tagline={tagline} />
+    <Link href="/" className="logo" aria-label="SchildersConnect, naar de homepage">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="logo-img" src={light ? '/img/sc-logo.png' : '/img/sc-logo-wit.png'} width={900} height={181} alt="SchildersConnect" />
     </Link>
   );
 }

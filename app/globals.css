@@ -1273,3 +1273,8 @@ main:has(.m-painter) + .footer, main:has(.m-painter) ~ .footer { margin-top: 0; 
 @media (max-width: 480px) { .header .logo svg.logo-art { width: auto; height: 32px; } }
 @media (max-width: 360px) { .header .logo svg.logo-art { height: 28px; } }
 .footer .logo .logo-art-full { height: 52px; max-width: 100%; }
+/* Uploaded logo image */
+.logo .logo-img { display: block; height: 46px; width: auto; max-width: 100%; }
+.footer .logo .logo-img { height: 54px; }
+@media (max-width: 480px) { .header .logo .logo-img { height: 36px; } }
+@media (max-width: 360px) { .header .logo .logo-img { height: 31px; } }
