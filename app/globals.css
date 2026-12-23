@@ -1068,3 +1068,10 @@ input, select, textarea { min-width: 0; max-width: 100%; }
 .m-painter-side p { color: var(--white-a85); font-size: 1.05rem; margin: 0; max-width: 42ch; }
 @media (min-width: 1000px) { .m-painter-grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
 main:has(.m-painter) + .footer, main:has(.m-painter) ~ .footer { margin-top: 0; border-top: 1px solid var(--navy-line); }
+@media (max-width: 719px) {
+  .m-jobs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-3); }
+  .m-job-name { font-size: 1.15rem; margin-top: var(--space-2); }
+  .m-job-price { font-size: 0.74rem; padding: 6px 8px 8px 10px; --radius-lg: 18px; }
+  .m-job-price small { display: none; }
+  .m-hero-photo { aspect-ratio: 16 / 10; }
+}
