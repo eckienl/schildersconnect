@@ -48,7 +48,7 @@ const CITIES: { name: string; slug: string; x: number; y: number; major: boolean
   { name: "Alphen aan den Rijn", slug: 'alphen-aan-den-rijn', x: 166.7, y: 298.0, major: false, side: 't' },
   { name: "Rotterdam", slug: 'rotterdam', x: 144.6, y: 340.0, major: true, side: 'l' },
   { name: "Dordrecht", slug: 'dordrecht', x: 167.9, y: 362.0, major: false, side: 't' },
-  { name: "Middelburg", slug: 'middelburg', x: 38.0, y: 424.0, major: true, side: 'b' },
+  { name: "Middelburg", slug: 'middelburg', x: 38.0, y: 424.0, major: true, side: 't' },
   { name: "Vlissingen", slug: 'vlissingen', x: 33.1, y: 436.0, major: false, side: 't' },
   { name: "Terneuzen", slug: 'terneuzen', x: 65.0, y: 458.0, major: false, side: 't' },
   { name: "Breda", slug: 'breda', x: 181.4, y: 406.0, major: false, side: 't' },
@@ -68,8 +68,7 @@ const CITIES: { name: string; slug: string; x: number; y: number; major: boolean
 
 export function NlMap({ hrefFor = (slug: string) => `/schilders/${slug}` }: { hrefFor?: (slug: string) => string }) {
   return (
-    <svg className="nl-map" viewBox="-10 -10 500 600" role="img" aria-labelledby="nl-map-title">
-      <title id="nl-map-title">Kaart van Nederland met plaatsen waar je een schilder vindt</title>
+    <svg className="nl-map" viewBox="-10 -10 500 600" role="img" aria-label="Kaart van Nederland met plaatsen waar je een schilder vindt">
       <path className="nl-land" d={LAND} />
       <path className="nl-water" d={WATER} />
       {CITIES.map((c) => {

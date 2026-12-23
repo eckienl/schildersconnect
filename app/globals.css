@@ -1283,3 +1283,12 @@ main:has(.m-painter) + .footer, main:has(.m-painter) ~ .footer { margin-top: 0; 
 /* Business photo: bucket with logo and the painter's back both in frame */
 .m-split-photo { aspect-ratio: 4 / 3; }
 .m-split-photo img { object-position: 24% 55%; }
+
+/* Map in brand colours: navy country, orange places, white names */
+.nl-land { fill: var(--navy); }
+.nl-water { fill: var(--bg); }
+.nl-dot { stroke: var(--navy); stroke-width: 2; }
+.nl-city text, .nl-city:not(.major) text { fill: var(--white); stroke: var(--navy); stroke-width: 4px; }
+.nl-city:not(.major) .nl-dot { opacity: 0.7; }
+.nl-city:hover text, .nl-city:focus-visible text { fill: var(--orange-light); }
+.nl-city:focus-visible .nl-hit { stroke: var(--orange-light); }
