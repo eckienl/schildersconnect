@@ -1292,3 +1292,5 @@ main:has(.m-painter) + .footer, main:has(.m-painter) ~ .footer { margin-top: 0; 
 .nl-city:not(.major) .nl-dot { opacity: 0.7; }
 .nl-city:hover text, .nl-city:focus-visible text { fill: var(--orange-light); }
 .nl-city:focus-visible .nl-hit { stroke: var(--orange-light); }
+.nl-map:has(.nl-city:hover) .nl-city:not(:hover) .nl-dot,
+.nl-map:has(.nl-city:focus-visible) .nl-city:not(:focus-visible) .nl-dot { opacity: 0.35; }
