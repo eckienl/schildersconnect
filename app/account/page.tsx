@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { placeName } from '@/lib/sanitize';
 import { requireProfile } from '@/lib/session';
 import { db } from '@/lib/supabase/admin';
 import { budgetLabel } from '@/lib/budget';
@@ -42,7 +43,7 @@ export default async function Page() {
                 <div>
                   <h3>{j.title}</h3>
                   <div className="meta">
-                    <span><Icon name="pin" size={14} />{j.city}</span>
+                    <span><Icon name="pin" size={14} />{placeName(j.city)}</span>
                     <span>{j.job_type}</span>
                     <span>{budgetLabel(j)}</span>
                     <span>Geplaatst {new Date(j.created_at).toLocaleDateString('nl-NL')}</span>

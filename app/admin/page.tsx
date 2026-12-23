@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { placeName } from '@/lib/sanitize';
 import { redirect } from 'next/navigation';
 import { getSession } from '@/lib/session';
 import { db } from '@/lib/supabase/admin';
@@ -79,7 +80,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
             <dl className="kv" style={{ marginTop: 12 }}>
               <dt>KvK</dt>
               <dd><a href={`https://www.kvk.nl/zoeken/?source=all&q=${p.kvk}`} target="_blank" rel="noreferrer">{p.kvk}</a> (controleer in het KvK-register)</dd>
-              <dt>Vestiging</dt><dd>{p.postcode} {p.city} · werkgebied {p.radius_km} km</dd>
+              <dt>Vestiging</dt><dd>{p.postcode} {placeName(p.city)} · werkgebied {p.radius_km} km</dd>
               <dt>Verzekerd</dt><dd>{p.insured ? 'Ja (opgegeven)' : 'Nee / niet opgegeven'}</dd>
               <dt>Website</dt><dd>{p.website ? <a href={p.website} target="_blank" rel="noreferrer">{p.website}</a> : '–'}</dd>
               <dt>Specialisaties</dt><dd>{p.specialties?.join(', ') || '–'}</dd>
@@ -119,7 +120,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
         <tbody>
           {data.map((j: any) => (
             <tr key={j.id}>
-              <td><strong>{j.title}</strong><div className="small muted">{j.postcode} {j.city} · {j.job_type} · {j.surface_m2} m²</div></td>
+              <td><strong>{j.title}</strong><div className="small muted">{j.postcode} {placeName(j.city)} · {j.job_type} · {j.surface_m2} m²</div></td>
               <td>{j.profiles?.full_name}<div className="small muted">{reveal(j.id, j.profiles?.email, 'email')} {showLink(j.id)}</div></td>
               <td>
                 <div className="small">{budgetLabel(j)}</div>
@@ -241,7 +242,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
             {rows.map((r: any) => (
               <tr key={r.id}>
                 <td>{r.selected_at || r.chosen_at ? new Date(r.selected_at ?? r.chosen_at).toLocaleDateString('nl-NL') : '–'}</td>
-                <td>{r.jobs?.title}<div className="small muted">{r.jobs?.city} · {r.jobs?.profiles?.full_name} {reveal(r.id, r.jobs?.profiles?.phone, 'phone')} {showLink(r.id)}</div></td>
+                <td>{r.jobs?.title}<div className="small muted">{placeName(r.jobs?.city)} · {r.jobs?.profiles?.full_name} {reveal(r.id, r.jobs?.profiles?.phone, 'phone')} {showLink(r.id)}</div></td>
                 <td>{r.painters?.company_name}</td>
                 <td>{r.status === 'awaiting_payment' ? <span className="badge badge-orange">Wacht op betaling</span> : r.status === 'chosen' ? <span className="badge badge-green">Betaald</span> : <span className="badge">Terugbetaald</span>}</td>
                 <td>

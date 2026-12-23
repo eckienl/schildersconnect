@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { placeName } from '@/lib/sanitize';
 import { notFound } from 'next/navigation';
 import { requireProfile } from '@/lib/session';
 import { db } from '@/lib/supabase/admin';
@@ -48,7 +49,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
         <div className="dash-head">
           <div>
             <h1>{job.title}</h1>
-            <div className="meta"><span>{job.city}</span><span>{budgetLabel(job)}</span></div>
+            <div className="meta"><span>{placeName(job.city)}</span><span>{budgetLabel(job)}</span></div>
           </div>
           {job.status === 'open' ? (
             <div className="row">
@@ -84,7 +85,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
 
           {!responses || responses.length === 0 ? (
             <div className="empty">
-              Nog geen reacties. Gescreende schilders in de buurt van {job.city} zien je opdracht nu. We mailen je zodra er een reactie binnenkomt.
+              Nog geen reacties. Gescreende schilders in de buurt van {placeName(job.city)} zien je opdracht nu. We mailen je zodra er een reactie binnenkomt.
             </div>
           ) : (
             responses.map((r: any) => {
@@ -96,7 +97,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
                     <div>
                       <h3 style={{ margin: 0 }}>{p?.company_name}</h3>
                       <div className="meta">
-                        <span>{p?.city}</span>
+                        <span>{placeName(p?.city)}</span>
                         <span className="badge badge-green">Gescreend</span>
                         {p?.insured && <span className="badge">Verzekerd</span>}
                       </div>

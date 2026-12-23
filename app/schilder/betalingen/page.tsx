@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { placeName } from '@/lib/sanitize';
 import { redirect } from 'next/navigation';
 import { requireProfile } from '@/lib/session';
 import { db } from '@/lib/supabase/admin';
@@ -48,7 +49,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
             <div className="list">
               {(waiting ?? []).map((r: any) => (
                 <Link key={r.id} href={`/schilder/klus/${r.job_id}`} className="item">
-                  <div><h3>{r.jobs?.title}</h3><div className="meta"><span>{r.jobs?.city}</span><span>Gekozen {new Date(r.selected_at).toLocaleString('nl-NL', { timeZone: 'Europe/Amsterdam' })}</span></div></div>
+                  <div><h3>{r.jobs?.title}</h3><div className="meta"><span>{placeName(r.jobs?.city)}</span><span>Gekozen {new Date(r.selected_at).toLocaleString('nl-NL', { timeZone: 'Europe/Amsterdam' })}</span></div></div>
                   <span className="btn btn-sm">Bevestigen en betalen</span>
                 </Link>
               ))}

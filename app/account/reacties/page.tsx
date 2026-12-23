@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { placeName } from '@/lib/sanitize';
 import { requireProfile } from '@/lib/session';
 import { db } from '@/lib/supabase/admin';
 import { customerMenu } from '@/lib/menus';
@@ -28,7 +29,7 @@ export default async function Page() {
               <div>
                 <h3>{r.painters?.company_name}</h3>
                 <div className="meta">
-                  <span>{r.painters?.city}</span>
+                  <span>{placeName(r.painters?.city)}</span>
                   <span>Op: {titles.get(r.job_id)}</span>
                   {r.price_indication && <span>Indicatie: {r.price_indication}</span>}
                 </div>

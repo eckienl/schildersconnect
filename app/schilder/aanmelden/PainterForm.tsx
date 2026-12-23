@@ -1,5 +1,6 @@
 'use client';
 
+import { placeName } from '@/lib/sanitize';
 import { useActionState } from 'react';
 import { savePainter } from '../actions';
 import { SPECIALTIES } from '@/lib/config';
@@ -27,7 +28,7 @@ export function PainterForm({ painter }: { painter: any }) {
         </div>
         <div className="field">
           <label htmlFor="city">Plaats</label>
-          <input id="city" name="city" type="text" defaultValue={p.city} required />
+          <input id="city" name="city" type="text" defaultValue={placeName(p.city)} required />
         </div>
         <div className="field">
           <label htmlFor="radius_km">Werkgebied (km)</label>

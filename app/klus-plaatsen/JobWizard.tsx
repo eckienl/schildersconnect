@@ -1,5 +1,6 @@
 'use client';
 
+import { placeName } from '@/lib/sanitize';
 import { PasswordField } from '@/app/components/PasswordField';
 import Link from 'next/link';
 import { useRef, useState, useTransition } from 'react';
@@ -299,7 +300,7 @@ export function JobWizard({ loggedIn, defaults = {}, budgetLocked = false }: { l
             <dt>Oppervlakte</dt><dd>{v.surface_m2 ? `ca. ${v.surface_m2} m²` : '–'}</dd>
             <dt>Planning</dt><dd>{v.timing || '–'}</dd>
             <dt>Budget</dt><dd>{budgetText}</dd>
-            <dt>Locatie</dt><dd>{v.postcode} {v.city}</dd>
+            <dt>Locatie</dt><dd>{v.postcode} {placeName(v.city)}</dd>
           </dl>
           {!edit && !loggedIn && (
             <div className="form">

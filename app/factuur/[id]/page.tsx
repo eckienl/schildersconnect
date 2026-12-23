@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import { placeName } from '@/lib/sanitize';
 import { requireProfile } from '@/lib/session';
 import { db } from '@/lib/supabase/admin';
 import { VAT, eur } from '@/lib/config';
@@ -24,7 +25,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   const isCredit = p.kind === 'credit';
   const title = isCredit ? 'Creditnota' : 'Factuur';
   const line =
-    p.kind === 'lead' ? `Lead SchildersConnect: contact met opdrachtgever voor "${job?.title ?? 'opdracht'}"${job?.city ? ` in ${job.city}` : ''}`
+    p.kind === 'lead' ? `Lead SchildersConnect: contact met opdrachtgever voor "${job?.title ?? 'opdracht'}"${job?.city ? ` in ${placeName(job.city)}` : ''}`
     : isCredit ? `Terugbetaling lead "${job?.title ?? 'opdracht'}", creditering van factuur ${(p as any).original?.invoice_number ?? ''}`
     : `Creditbundel ${p.bundle}: ${p.credits} credits voor SchildersConnect`;
 
@@ -50,7 +51,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           </div>
           <div style={{ margin: '28px 0' }} className="small">
             <strong>Aan</strong><br />
-            {pr?.company_name}<br />t.a.v. {pr?.profiles?.full_name}<br />{pr?.postcode} {pr?.city}<br />KvK: {pr?.kvk}<br />{pr?.profiles?.email}
+            {pr?.company_name}<br />t.a.v. {pr?.profiles?.full_name}<br />{pr?.postcode} {placeName(pr?.city)}<br />KvK: {pr?.kvk}<br />{pr?.profiles?.email}
           </div>
           <table className="table" style={{ border: 0 }}>
             <thead><tr><th>Omschrijving</th><th style={{ textAlign: 'right' }}>Bedrag</th></tr></thead>

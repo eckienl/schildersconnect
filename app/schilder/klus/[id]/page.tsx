@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { placeName } from '@/lib/sanitize';
 import { notFound, redirect } from 'next/navigation';
 import { requireProfile } from '@/lib/session';
 import { db } from '@/lib/supabase/admin';
@@ -48,7 +49,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
       <div className="dash-head">
         <div>
           <h1>{job.title}</h1>
-          <div className="meta"><span>{job.city}</span><span>Geplaatst {new Date(job.created_at).toLocaleDateString('nl-NL')}</span></div>
+          <div className="meta"><span>{placeName(job.city)}</span><span>Geplaatst {new Date(job.created_at).toLocaleDateString('nl-NL')}</span></div>
         </div>
         <div style={{ textAlign: 'right' }}>
           <div className="small muted">{budgetLabel(job).startsWith('Richtprijs') ? 'Richtprijs klant' : 'Budget klant'}</div>
@@ -78,7 +79,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
         {mine?.status === 'chosen' && (
           <div className="alert alert-success">
             <strong>Contact met de klant.</strong> {job.profiles?.full_name}: <a href={`tel:${job.profiles?.phone}`}>{job.profiles?.phone}</a> ·{' '}
-            <a href={`mailto:${job.profiles?.email}`}>{job.profiles?.email}</a> · {job.postcode} {job.city}. Neem snel contact op.
+            <a href={`mailto:${job.profiles?.email}`}>{job.profiles?.email}</a> · {job.postcode} {placeName(job.city)}. Neem snel contact op.
             {invoice && <> <Link href={`/factuur/${invoice.id}`}>Factuur {invoice.invoice_number}</Link></>}
           </div>
         )}

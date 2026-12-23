@@ -1,5 +1,5 @@
 import { maskContact } from '@/lib/contactGuard';
-import { shortPostcode } from '@/lib/sanitize';
+import { shortPostcode, placeName } from '@/lib/sanitize';
 import { budgetLabel } from '@/lib/budget';
 import { signedPhotos } from '@/lib/photos';
 
@@ -16,7 +16,7 @@ export async function JobDetails({ job, showFullPostcode = false }: { job: any; 
         {job.location_type !== 'binnen' && (<><dt>Steiger nodig</dt><dd>{job.scaffold_needed}</dd></>)}
         <dt>Planning</dt><dd>{job.timing || '–'}</dd>
         <dt>Budget</dt><dd>{budgetLabel(job).replace(/^Budget: /, '')}</dd>
-        <dt>Locatie</dt><dd>{showFullPostcode ? job.postcode : `${shortPostcode(job.postcode)}..`} {job.city}</dd>
+        <dt>Locatie</dt><dd>{showFullPostcode ? job.postcode : `${shortPostcode(job.postcode)}..`} {placeName(job.city)}</dd>
       </dl>
       {job.description && <p style={{ whiteSpace: 'pre-wrap', margin: 0 }}>{maskContact(job.description)}</p>}
       {photos.length > 0 && (
