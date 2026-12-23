@@ -140,7 +140,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
             </ul>
             <Link href="/schilders" className="link-arrow">Alle plaatsen</Link>
           </div>
-          <div className="m-map-panel"><NlMap /></div>
+          <div className="notch m-map-wrap"><div className="m-map-panel"><NlMap /></div><span className="notch-corner m-split-tag"><span className="tape tape-soft">In heel Nederland</span></span></div>
         </div>
       </section>
 

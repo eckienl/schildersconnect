@@ -1308,3 +1308,5 @@ main:has(.m-painter) + .footer, main:has(.m-painter) ~ .footer { margin-top: 0; 
 .m-map-panel .nl-city text, .m-map-panel .nl-city:not(.major) text { fill: var(--white); stroke: none; paint-order: normal; font-family: var(--face-display); font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em; font-size: 17px; }
 .m-map-panel .nl-city:not(.major) text { font-size: 15px; }
 .m-map-panel .nl-city:hover text, .m-map-panel .nl-city:focus-visible text { fill: var(--orange); font-size: 19px; }
+.m-map-wrap { min-width: 0; }
+.m-map-panel { padding-top: var(--space-8); }
