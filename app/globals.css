@@ -1316,3 +1316,39 @@ main:has(.m-painter) + .footer, main:has(.m-painter) ~ .footer { margin-top: 0; 
   .m-map-panel .nl-city:not(.major) text { font-size: 21px; }
   .m-map-panel .nl-city:hover text, .m-map-panel .nl-city:focus-visible text { font-size: 25px; }
 }
+
+/* Map, raised: a lit top face over a few darker layers, a soft shadow, glowing major cities with a slow pulse.
+   Names are white in the display face; hovering a place hides every other name and dot, so nothing ever overlaps. */
+.m-map-panel .nl-map { overflow: visible; }
+.nl-shadow { fill: #050d1d; opacity: 0.45; filter: blur(14px); }
+.nl-depth path { fill: #0a1830; }
+.nl-depth path:first-child { fill: #060f22; }
+.m-map-panel .nl-land { fill: url(#nl-top); stroke: none; }
+.m-map-panel .nl-water { fill: var(--navy); }
+.nl-rim { fill: none; stroke: rgba(255,255,255,0.14); stroke-width: 1.2; pointer-events: none; }
+.m-map-panel .nl-dot { fill: var(--orange); stroke: #0b1a33; stroke-width: 2; opacity: 1; transition: transform 200ms ease, opacity 160ms ease; }
+.m-map-panel .nl-city:not(.major) .nl-dot { opacity: 0.85; }
+.nl-halo { pointer-events: none; }
+.nl-pulse { fill: none; stroke: var(--orange); stroke-width: 2; transform-box: fill-box; transform-origin: center; opacity: 0; animation: nl-pulse 3.2s ease-out infinite; animation-delay: calc(var(--i) * -0.7s); pointer-events: none; }
+@keyframes nl-pulse { 0% { transform: scale(1); opacity: 0.8; } 70% { transform: scale(3.2); opacity: 0; } 100% { transform: scale(3.2); opacity: 0; } }
+.m-map-panel .nl-city text, .m-map-panel .nl-city:not(.major) text,
+.m-map-panel .nl-city:hover text, .m-map-panel .nl-city:focus-visible text { fill: var(--white); stroke: none; }
+.m-map-panel .nl-city text { transition: opacity 160ms ease; }
+.m-map-panel .nl-city:hover .nl-dot, .m-map-panel .nl-city:focus-visible .nl-dot { transform: scale(1.5); opacity: 1; }
+.m-map-panel .nl-map:has(.nl-city:hover) .nl-city:not(:hover) :is(text, .nl-dot, .nl-halo, .nl-pulse),
+.m-map-panel .nl-map:has(.nl-city:focus-visible) .nl-city:not(:focus-visible) :is(text, .nl-dot, .nl-halo, .nl-pulse) { opacity: 0; animation: none; }
+.m-map-panel .nl-city:hover text, .m-map-panel .nl-city:focus-visible text { opacity: 1; font-size: 19px; }
+@media (max-width: 560px) { .m-map-panel .nl-city:hover text, .m-map-panel .nl-city:focus-visible text { font-size: 24px; } }
+@media (prefers-reduced-motion: reduce) { .nl-pulse { animation: none; opacity: 0; } .m-map-panel .nl-dot, .m-map-panel .nl-city text { transition: none; } }
+/* Name sizes match the spots worked out for them (21 for cities, 19 for a hovered place) */
+.m-map-panel .nl-city text { font-size: 21px; }
+.m-map-panel .nl-city:not(.major) text { font-size: 19px; }
+.m-map-panel .nl-city:hover text, .m-map-panel .nl-city:focus-visible text { font-size: inherit; }
+.m-map-panel .nl-city.major:hover text, .m-map-panel .nl-city.major:focus-visible text { font-size: 21px; }
+.m-map-panel .nl-city:not(.major):hover text, .m-map-panel .nl-city:not(.major):focus-visible text { font-size: 19px; }
+@media (max-width: 560px) {
+  .m-map-panel .nl-city text { font-size: 21px; }
+  .m-map-panel .nl-city:not(.major) text { font-size: 19px; }
+  .m-map-panel .nl-city.major:hover text, .m-map-panel .nl-city.major:focus-visible text { font-size: 21px; }
+  .m-map-panel .nl-city:not(.major):hover text, .m-map-panel .nl-city:not(.major):focus-visible text { font-size: 19px; }
+}
