@@ -50,6 +50,7 @@ export async function adminMenu(): Promise<MenuItem[]> {
     { href: '/admin?tab=klussen', label: 'Klussen', icon: 'list' },
     { href: '/admin?tab=aankopen', label: 'Betalingen', icon: 'coins', badge: purchases ?? 0, badgeTone: 'orange' },
     { href: '/admin?tab=matches', label: 'Leads', icon: 'handshake' },
+    { href: '/admin?tab=beoordelingen', label: 'Beoordelingen', icon: 'chat' },
     { href: '/admin?tab=beveiliging', label: 'Beveiliging', icon: 'shield', badge: alarms ?? 0, badgeTone: 'orange' },
   ];
 }

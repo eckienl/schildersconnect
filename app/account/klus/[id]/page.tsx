@@ -7,6 +7,9 @@ import { db } from '@/lib/supabase/admin';
 import { logDataView } from '@/lib/security';
 import { budgetLabel } from '@/lib/budget';
 import { maskContact } from '@/lib/contactGuard';
+import { anonName, hideIdentity } from '@/lib/identity';
+import { ratingsFor } from '@/lib/reviews';
+import { Stars } from '@/app/components/Stars';
 import { customerMenu } from '@/lib/menus';
 import { DashShell } from '@/app/components/DashShell';
 import { Icon } from '@/app/components/Icon';
@@ -39,6 +42,8 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   if (job.customer_id === profile.id && (responses ?? []).some((r: any) => !r.customer_seen_at)) {
     await client.from('responses').update({ customer_seen_at: new Date().toISOString() }).eq('job_id', id).is('customer_seen_at', null);
   }
+  const order = [...(responses ?? [])].sort((a: any, b: any) => +new Date(a.created_at) - +new Date(b.created_at)).map((r: any) => r.id);
+  const ratings = await ratingsFor((responses ?? []).map((r: any) => r.painters?.id));
   const paid = (responses ?? []).filter((r: any) => r.status === 'chosen');
   const waiting = (responses ?? []).some((r: any) => r.status === 'awaiting_payment');
   const canChoose = job.status === 'open' && !waiting && paid.length < MAX_CHOSEN_PER_JOB;
@@ -94,13 +99,18 @@ export default async function Page({ params, searchParams }: { params: Promise<{
             responses.map((r: any) => {
               const p = r.painters;
               const chosen = r.status === 'chosen';
+              // Until the painter has paid, he is "Schilder A uit Zeist": nothing to google.
+              const who = { company_name: p?.company_name, full_name: p?.profiles?.full_name, website: p?.website };
+              const name = chosen ? p?.company_name : anonName(order.indexOf(r.id), p?.city);
+              const rating = ratings.get(p?.id);
+              const shown = (t: string) => (chosen ? t : hideIdentity(maskContact(t), who));
               return (
                 <div key={r.id} className="card" style={chosen ? { borderColor: 'var(--mint-text)' } : undefined}>
                   <div className="row between">
                     <div>
-                      <h3 style={{ margin: 0 }}>{p?.company_name}</h3>
+                      <h3 style={{ margin: 0 }}>{name}</h3>
                       <div className="meta">
-                        <span>{placeName(p?.city)}</span>
+                        {rating && <Stars value={rating.avg} count={rating.count} />}
                         <span className="badge badge-green">Gescreend</span>
                         {p?.insured && <span className="badge">Verzekerd</span>}
                       </div>
@@ -112,8 +122,8 @@ export default async function Page({ params, searchParams }: { params: Promise<{
                       </div>
                     )}
                   </div>
-                  <p style={{ marginTop: 12, whiteSpace: 'pre-wrap' }}>{r.message}</p>
-                  {p?.description && <p className="small muted" style={{ whiteSpace: 'pre-wrap' }}>{chosen ? p.description : maskContact(p.description)}</p>}
+                  <p style={{ marginTop: 12, whiteSpace: 'pre-wrap' }}>{shown(r.message ?? '')}</p>
+                  {p?.description && <p className="small muted" style={{ whiteSpace: 'pre-wrap' }}>{shown(p.description)}</p>}
                   {p?.specialties?.length > 0 && (
                     <div className="row" style={{ gap: 6, marginBottom: 12 }}>
                       {p.specialties.map((s: string) => <span key={s} className="badge">{s}</span>)}
@@ -125,10 +135,11 @@ export default async function Page({ params, searchParams }: { params: Promise<{
                       <br />Telefoon: <a href={`tel:${p?.profiles?.phone}`}>{p?.profiles?.phone}</a>
                       <br />E-mail: <a href={`mailto:${p?.profiles?.email}`}>{p?.profiles?.email}</a>
                       {p?.website && <><br />Website: <a href={p.website} target="_blank" rel="noreferrer">{p.website.replace(/^https?:\/\//, '')}</a></>}
+                      <br /><Link href={`/account/beoordelen/${r.id}`}>Beoordeel deze schilder</Link>
                     </div>
                   ) : r.status === 'awaiting_payment' ? (
                     <div className="alert alert-info">
-                      <strong>Gekozen.</strong> We hebben {p?.company_name} laten weten dat je met hem in contact wilt. Zodra hij bevestigt
+                      <strong>Gekozen.</strong> We hebben {name} laten weten dat je met hem in contact wilt. Zodra hij bevestigt
                       (uiterlijk {deadline(r.selected_at)}), zien jullie hier elkaars contactgegevens en krijg je een mail.
                     </div>
                   ) : r.status === 'declined' ? (

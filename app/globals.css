@@ -1236,3 +1236,22 @@ main:has(.m-painter) + .footer, main:has(.m-painter) ~ .footer { margin-top: 0; 
 .tw-qr { display: grid; justify-items: center; gap: var(--space-3); padding: var(--space-4); background: var(--white); border-radius: var(--radius); border: 1px solid var(--line); }
 .tw-qr code { word-break: break-all; font-size: 0.85rem; }
 .tw-code { font-size: 1.6rem !important; letter-spacing: 0.3em; text-align: center; font-variant-numeric: tabular-nums; }
+/* Stars */
+.stars { display: inline-flex; align-items: center; gap: var(--space-2); font-weight: 700; color: var(--ink); font-size: 0.9rem; }
+.stars-row { display: inline-flex; gap: 1px; }
+.stars svg path { fill: var(--line); }
+.stars svg.on path { fill: var(--orange); }
+.stars svg.half path { fill: var(--orange); opacity: 0.5; }
+.stars-count { color: var(--muted); font-weight: 500; }
+.star-pick { border: 0; padding: 0; margin: 0; }
+.star-pick legend { font-weight: 600; margin-bottom: var(--space-2); }
+.star-pick-row { display: flex; align-items: center; gap: var(--space-1); }
+.star-pick label { cursor: pointer; line-height: 0; }
+.star-pick input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.star-pick svg path { fill: var(--line); transition: fill 120ms ease; }
+.star-pick label.on svg path { fill: var(--orange); }
+.star-pick input:focus-visible + svg { outline: 2px solid var(--orange-btn); outline-offset: 2px; border-radius: 6px; }
+.star-pick-word { margin-left: var(--space-3); font-weight: 700; color: var(--navy); min-width: 6em; }
+.review-list { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; gap: var(--space-3); }
+.review-list li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+@media (prefers-reduced-motion: reduce) { .star-pick svg path { transition: none; } }

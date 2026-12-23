@@ -7,6 +7,8 @@ import { clean } from '@/lib/sanitize';
 import { sendMail } from '@/lib/mail';
 import { siteUrl } from '@/lib/site';
 import { deletePhotos } from '@/lib/photos';
+import { findContact, contactRefusal } from '@/lib/contactGuard';
+import { logContactAttempt } from '@/lib/security';
 import { LEAD_PRICE_CENTS, PAY_WINDOW_HOURS, leadPriceText } from '@/lib/config';
 
 export async function chooseResponse(formData: FormData) {
@@ -72,4 +74,32 @@ export async function deleteJob(formData: FormData) {
   // Nobody has paid for this job: its photos are no longer needed.
   if (!statuses.includes('chosen') && (job as any).photos?.length) await deletePhotos((job as any).photos).catch(() => null);
   redirect('/account?m=verwijderd');
+}
+
+/** A star rating and a few words after the lead. One per paid lead, only by the customer who chose this painter. */
+export async function submitReview(formData: FormData) {
+  const { profile } = await getSession();
+  if (!profile) redirect('/inloggen');
+  const responseId = clean(formData.get('response_id'), 64);
+  const rating = Math.round(Number(formData.get('rating')));
+  const body = clean(formData.get('body'), 1000);
+  const back = `/account/beoordelen/${responseId}`;
+  if (!(rating >= 1 && rating <= 5)) redirect(`${back}?m=${encodeURIComponent('Kies 1 tot 5 sterren.')}`);
+  const hits = findContact(body);
+  if (hits.length) {
+    await logContactAttempt({ id: profile.id, email: profile.email, role: profile.role }, 'beoordeling', hits.map((h) => h.kind), body);
+    redirect(`${back}?m=${encodeURIComponent(contactRefusal(hits, 'klant').replace(/Zodra je.*$/, 'Laat contactgegevens weg uit je beoordeling.'))}`);
+  }
+  const client = db();
+  const { data: r } = await client.from('responses').select('id, status, job_id, painter_id, jobs(customer_id, title), painters(company_name, profiles(email))').eq('id', responseId).maybeSingle();
+  const x: any = r;
+  if (!x || x.status !== 'chosen' || x.jobs?.customer_id !== profile.id) redirect('/account?m=fout');
+  const { error } = await client.from('reviews').insert({ response_id: responseId, job_id: x.job_id, painter_id: x.painter_id, customer_id: profile.id, rating, body });
+  if (error && error.code !== '23505') redirect(`${back}?m=fout`);
+  if (!error) {
+    await sendMail(x.painters?.profiles?.email, 'Je hebt een nieuwe beoordeling', `${rating} van de 5 sterren`,
+      `<p>De klant van "${x.jobs?.title}" heeft <strong>${x.painters?.company_name}</strong> beoordeeld met ${rating} van de 5 sterren.</p>${body ? `<p>&ldquo;${body.replace(/</g, '&lt;')}&rdquo;</p>` : ''}`,
+      { label: 'Bekijk je beoordelingen', url: `${await siteUrl()}/schilder` }).catch(() => null);
+  }
+  redirect(`${back}?m=beoordeeld`);
 }

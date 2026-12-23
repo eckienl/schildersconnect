@@ -1,0 +1,2 @@
+-- Applied via Supabase MCP (migration 015_reviews): reviews table (one per paid lead, 1-5 stars, text, published/hidden)
+-- and responses.review_requested_at for the review e-mail a few days after the lead.

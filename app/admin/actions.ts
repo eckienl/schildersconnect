@@ -118,3 +118,12 @@ export async function rejectReport(formData: FormData) {
   }
   redirect('/admin?tab=matches&m=opgeslagen');
 }
+
+/** Hide a review that breaks the rules (or show it again). */
+export async function toggleReview(formData: FormData) {
+  await requireAdmin();
+  const id = clean(formData.get('review_id'), 64);
+  const { data } = await db().from('reviews').select('status').eq('id', id).maybeSingle();
+  if (data) await db().from('reviews').update({ status: data.status === 'published' ? 'hidden' : 'published' }).eq('id', id);
+  redirect('/admin?tab=beoordelingen');
+}

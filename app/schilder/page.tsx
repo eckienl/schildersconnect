@@ -1,4 +1,6 @@
 import { availableJobs } from '@/lib/available';
+import { ratingsFor } from '@/lib/reviews';
+import { Stars } from '@/app/components/Stars';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { requireProfile } from '@/lib/session';
@@ -74,6 +76,12 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
   const matches = (mine ?? []).filter((r: any) => r.status === 'chosen').length;
   const waiting = (mine ?? []).filter((r: any) => r.status === 'awaiting_payment').length;
 
+  const [{ data: reviewRows }, ratingMap] = await Promise.all([
+    db().from('reviews').select('id, rating, body, created_at').eq('painter_id', painter.id).eq('status', 'published').order('created_at', { ascending: false }).limit(3),
+    ratingsFor([painter.id]),
+  ]);
+  const reviews = reviewRows ?? [];
+  const rating = ratingMap.get(painter.id);
   return (
     <DashShell title="Schildersaccount" icon="roller" menu={menu} active="/schilder">
       <div className="dash-head">
@@ -96,6 +104,16 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
           <div className="stat"><div className="num">{mine?.length ?? 0}</div><div className="lbl">Reacties verstuurd</div></div>
           <div className="stat"><div className="num">{matches}</div><div className="lbl">Leads: klanten met wie je contact hebt</div></div>
         </div>
+        {reviews.length > 0 && (
+          <div className="card">
+            <div className="row between"><h3 style={{ margin: 0 }}>Je beoordelingen</h3>{rating && <Stars value={rating.avg} count={rating.count} />}</div>
+            <ul className="review-list">
+              {reviews.map((r: any) => (
+                <li key={r.id}><Stars value={r.rating} size={14} /> {r.body ? <span>&ldquo;{r.body}&rdquo;</span> : <span className="muted">Geen toelichting</span>} <span className="small muted">{new Date(r.created_at).toLocaleDateString('nl-NL')}</span></li>
+              ))}
+            </ul>
+          </div>
+        )}
         <div className="row between" style={{ marginTop: 18 }}>
           <h2 style={{ fontSize: '1.2rem', margin: 0 }}>Nieuwste opdrachten</h2>
           <Link href="/schilder/opdrachten" className="link-arrow">Alle {freshTotal.toLocaleString('nl-NL')} opdrachten</Link>

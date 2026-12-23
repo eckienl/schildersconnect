@@ -5,6 +5,8 @@ import { db } from '@/lib/supabase/admin';
 import { getSession } from '@/lib/session';
 import { clean } from '@/lib/sanitize';
 import { findContact, contactRefusal } from '@/lib/contactGuard';
+import { namesPainter } from '@/lib/identity';
+import { placeName as placeNameServer } from '@/lib/sanitize';
 import { logContactAttempt } from '@/lib/security';
 import { MAX_RESPONSES_PER_JOB, SPECIALTIES } from '@/lib/config';
 import { startLeadPayment } from '@/lib/leads';
@@ -86,6 +88,9 @@ export async function respond(formData: FormData) {
 
   const message = clean(formData.get('message'), 1500);
   const price_indication = clean(formData.get('price_indication'), 60);
+  if (namesPainter(`${message} ${price_indication}`, { company_name: painter.company_name, full_name: profile.full_name, website: painter.website })) {
+    redirect(`/schilder/klus/${jobId}?m=${encodeURIComponent('Laat je bedrijfsnaam, je eigen naam en je website weg uit je bericht. De klant ziet die zodra hij jou kiest en jij bevestigt; tot die tijd ben je anoniem, net als je concurrenten.')}`);
+  }
   const hits = [...findContact(message), ...findContact(price_indication)];
   if (hits.length) {
     await logContactAttempt({ id: profile.id, email: profile.email, role: profile.role }, `reactie op klus ${jobId}`, hits.map((h) => h.kind), `${message} / ${price_indication}`);
@@ -98,7 +103,7 @@ export async function respond(formData: FormData) {
   const { data: owner } = await client.from('jobs').select('title, profiles(email, full_name)').eq('id', jobId).maybeSingle();
   const o: any = owner;
   await sendMail(o?.profiles?.email, `Nieuwe reactie op "${o?.title}"`, 'Er is een schilder die je wil helpen',
-    `<p>Hallo ${o?.profiles?.full_name?.split(' ')[0] ?? ''},</p><p><strong>${painter.company_name}</strong> heeft gereageerd op je opdracht "${o?.title}". Bekijk de reactie en kies of je met deze schilder in contact wilt komen.</p>`,
+    `<p>Hallo ${o?.profiles?.full_name?.split(' ')[0] ?? ''},</p><p>Een gescreende schilder uit ${placeNameServer(painter.city)} heeft gereageerd op je opdracht "${o?.title}", met een bericht${price_indication ? ' en een prijsindicatie' : ''}. Bekijk de reactie en kies of je met deze schilder in contact wilt komen.</p>`,
     { label: 'Bekijk de reactie', url: `${await siteUrl()}/account/klus/${jobId}` });
   redirect(`/schilder/klus/${jobId}?m=gereageerd`);
 }

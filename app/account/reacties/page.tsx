@@ -5,6 +5,9 @@ import { db } from '@/lib/supabase/admin';
 import { customerMenu } from '@/lib/menus';
 import { MAX_CHOSEN_PER_JOB } from '@/lib/config';
 import { maskContact } from '@/lib/contactGuard';
+import { anonName, hideIdentity } from '@/lib/identity';
+import { ratingsFor } from '@/lib/reviews';
+import { Stars } from '../../components/Stars';
 import { DashShell } from '../../components/DashShell';
 import { Flash } from '../../components/Flash';
 import { chooseResponse, declineResponse } from '../actions';
@@ -20,9 +23,15 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
   const ids = (jobs ?? []).map((j: any) => j.id);
   const jobById = new Map((jobs ?? []).map((j: any) => [j.id, j]));
   const { data: responses } = ids.length
-    ? await client.from('responses').select('id, job_id, status, message, price_indication, created_at, customer_seen_at, painters(company_name, city, insured)').in('job_id', ids).order('created_at', { ascending: false })
+    ? await client.from('responses').select('id, job_id, status, message, price_indication, created_at, customer_seen_at, painter_id, painters(id, company_name, city, insured, website, profiles(full_name))').in('job_id', ids).order('created_at', { ascending: false })
     : { data: [] as any[] };
   const all = responses ?? [];
+  // Letter per job in order of reacting, so "Schilder B" is the same here and on the job page.
+  const letter = new Map<string, number>();
+  for (const id of ids) [...all].filter((r: any) => r.job_id === id).sort((a: any, b: any) => +new Date(a.created_at) - +new Date(b.created_at)).forEach((r: any, i) => letter.set(r.id, i));
+  const ratings = await ratingsFor(all.map((r: any) => r.painters?.id));
+  const nameOf = (r: any) => (r.status === 'chosen' ? r.painters?.company_name : anonName(letter.get(r.id) ?? 0, r.painters?.city));
+  const who = (r: any) => ({ company_name: r.painters?.company_name, full_name: r.painters?.profiles?.full_name, website: r.painters?.website });
 
   // Per job: can the customer choose now? Not while one painter is confirming, and at most two paid per job.
   const canChoose = new Map<string, boolean>();
@@ -59,18 +68,18 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
                   return (
                     <article key={r.id} className="card resp-card">
                       <div className="resp-top">
-                        <span className="resp-avatar" aria-hidden="true">{initials(r.painters?.company_name)}</span>
+                        <span className="resp-avatar" aria-hidden="true">{nameOf(r).replace(/^Schilder /, '').slice(0, 2).trim()}</span>
                         <div className="resp-who">
-                          <h3>{r.painters?.company_name}</h3>
+                          <h3>{nameOf(r)}</h3>
                           <div className="meta">
-                            <span>{placeName(r.painters?.city)}</span>
+                            {ratings.get(r.painters?.id) && <Stars value={ratings.get(r.painters?.id)!.avg} count={ratings.get(r.painters?.id)!.count} />}
                             {r.painters?.insured && <span>Verzekerd</span>}
                             <span>Op: <Link href={`/account/klus/${r.job_id}`}>{job?.title}</Link></span>
                           </div>
                         </div>
                         {r.price_indication && <div className="resp-price"><span>Prijsindicatie</span><strong>{r.price_indication}</strong></div>}
                       </div>
-                      <p className="resp-msg">{maskContact(r.message)}</p>
+                      <p className="resp-msg">{hideIdentity(maskContact(r.message ?? ''), who(r))}</p>
                       {r.status === 'awaiting_payment' ? (
                         <p className="badge badge-yellow">Gekozen, hij bevestigt binnen 48 uur. Daarna krijg je zijn gegevens.</p>
                       ) : can ? (
@@ -107,7 +116,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
                   {done.map((r: any) => (
                     <Link key={r.id} href={`/account/klus/${r.job_id}`} className="item">
                       <div>
-                        <h3>{r.painters?.company_name}</h3>
+                        <h3>{nameOf(r)}</h3>
                         <div className="meta"><span>{placeName(r.painters?.city)}</span><span>Op: {(jobById.get(r.job_id) as any)?.title}</span></div>
                       </div>
                       {r.status === 'chosen' ? <span className="badge badge-green">Contactgegevens gedeeld</span> : r.status === 'declined' ? <span className="badge">Afgewezen</span> : <span className="badge">Vervallen</span>}
@@ -121,8 +130,4 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
       </div>
     </DashShell>
   );
-}
-
-function initials(name?: string) {
-  return (name || '?').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join('');
 }

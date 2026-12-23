@@ -13,7 +13,7 @@ import { expireUnpaidLeads } from '@/lib/leads';
 import { DashShell } from '@/app/components/DashShell';
 import { QUICK_LOGIN_EMAIL, quickLoginOn } from '@/lib/quickLogin';
 import { Flash } from '@/app/components/Flash';
-import { approvePainter, cancelPurchase, confirmPurchase, refundMatch, rejectReport, removeJob, setPainterStatus } from './actions';
+import { approvePainter, cancelPurchase, confirmPurchase, refundMatch, rejectReport, removeJob, setPainterStatus, toggleReview } from './actions';
 
 export const dynamic = 'force-dynamic';
 
@@ -39,7 +39,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
   if (!profile) redirect('/inloggen?next=/admin');
   if (profile.role !== 'admin') redirect('/');
   await requireAdminSecondStep(sp.tab ? `/admin?tab=${sp.tab}` : '/admin');
-  const tab = ['schilders', 'klussen', 'aankopen', 'matches', 'beveiliging'].includes(sp.tab ?? '') ? sp.tab : 'schilders';
+  const tab = ['schilders', 'klussen', 'aankopen', 'matches', 'beveiliging', 'beoordelingen'].includes(sp.tab ?? '') ? sp.tab : 'schilders';
   const shown = typeof sp.toon === 'string' ? sp.toon.slice(0, 64) : '';
   if (shown) await logDataView(profile, `beheer: contactgegevens bekeken (${tab}, ${shown})`);
   const reveal = (id: string, text: string | undefined | null, kind: 'email' | 'phone') =>
@@ -185,6 +185,27 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
     );
   }
 
+  if (tab === 'beoordelingen') {
+    const { data } = await client.from('reviews').select('id, rating, body, status, created_at, painters(company_name), jobs(title)').order('created_at', { ascending: false }).limit(200);
+    content = !data || data.length === 0 ? <div className="empty">Nog geen beoordelingen.</div> : (
+      <div className="list">
+        {data.map((r: any) => (
+          <div key={r.id} className="item">
+            <div>
+              <h3>{r.painters?.company_name}: {r.rating} van 5</h3>
+              <div className="meta"><span>{r.jobs?.title}</span><span>{new Date(r.created_at).toLocaleDateString('nl-NL')}</span></div>
+              {r.body && <p style={{ margin: '8px 0 0', whiteSpace: 'pre-wrap' }}>{r.body}</p>}
+            </div>
+            <form action={toggleReview}>
+              <input type="hidden" name="review_id" value={r.id} />
+              <span className={`badge ${r.status === 'published' ? 'badge-green' : ''}`}>{r.status === 'published' ? 'Zichtbaar' : 'Verborgen'}</span>{' '}
+              <button className="btn btn-ghost btn-sm">{r.status === 'published' ? 'Verbergen' : 'Weer tonen'}</button>
+            </form>
+          </div>
+        ))}
+      </div>
+    );
+  }
   if (tab === 'beveiliging') {
     const onlyContact = sp.soort === 'contact';
     let q = client.from('security_log').select('*').order('at', { ascending: false }).limit(150);

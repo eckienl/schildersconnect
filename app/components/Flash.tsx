@@ -9,6 +9,7 @@ const MESSAGES: Record<string, { type: 'error' | 'success' | 'info'; text: strin
   niet_beschikbaar: { type: 'error', text: 'Deze schilder is niet meer beschikbaar voor deze klus.' },
   al_gekozen: { type: 'info', text: 'Deze schilder had je al gekozen.' },
   maximum_bereikt: { type: 'error', text: 'Je hebt voor deze klus al twee schilders gekozen. Meer kan niet; plaats gerust een nieuwe klus.' },
+  beoordeeld: { type: 'success', text: 'Bedankt voor je beoordeling!' },
   afgewezen: { type: 'success', text: 'Reactie afgewezen. De schilder krijgt een nette mail en er is weer plek voor een andere reactie.' },
   niet_afwijsbaar: { type: 'error', text: 'Deze reactie kun je nu niet afwijzen. Heb je deze schilder gekozen, wacht dan tot hij bevestigt of tot de 48 uur voorbij zijn.' },
   al_afgewezen: { type: 'info', text: 'Deze reactie had je al afgewezen.' },
