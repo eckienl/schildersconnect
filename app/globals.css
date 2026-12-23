@@ -1294,3 +1294,8 @@ main:has(.m-painter) + .footer, main:has(.m-painter) ~ .footer { margin-top: 0; 
 .nl-city:focus-visible .nl-hit { stroke: var(--orange-light); }
 .nl-map:has(.nl-city:hover) .nl-city:not(:hover) .nl-dot,
 .nl-map:has(.nl-city:focus-visible) .nl-city:not(:focus-visible) .nl-dot { opacity: 0.35; }
+/* Map names in the display face, like the headlines */
+.nl-city text, .nl-city:not(.major) text { font-family: var(--face-display); font-weight: 400; text-transform: uppercase; letter-spacing: 0.04em; font-size: 16px; stroke-width: 4px; }
+.nl-city:not(.major) text { font-size: 14px; }
+.nl-city:hover text, .nl-city:focus-visible text { font-size: 17px; }
+@media (max-width: 560px) { .nl-city text { font-size: 17px; } }
