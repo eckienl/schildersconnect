@@ -1,26 +1,33 @@
 import Link from 'next/link';
 import { budgetLabel } from '@/lib/budget';
 import { shortPostcode } from '@/lib/sanitize';
+import { MAX_RESPONSES_PER_JOB } from '@/lib/config';
 import { Icon } from '@/app/components/Icon';
 
+const titleCase = (s: string) => (s || '').toLowerCase().replace(/(^|[\s-])(\p{L})/gu, (_, a, b) => a + b.toUpperCase());
+
+/** One job in the painter's list: what and where on the left, the customer's budget and how busy it is on the right. */
 export function JobRow({ job: j }: { job: any }) {
+  const count = j.responses?.[0]?.count ?? 0;
+  const budget = budgetLabel(j).replace(/^Budget: /, '').replace(/^Richtprijs klant: /, '');
   return (
-    <Link href={`/schilder/klus/${j.id}`} className="item">
-      <div>
+    <Link href={`/schilder/klus/${j.id}`} className="job-row">
+      <div className="job-row-main">
+        <span className="job-row-type">{j.job_type}, {j.location_type}</span>
         <h3>{j.title}</h3>
-        <div className="meta">
-          <span><Icon name="pin" size={14} />{shortPostcode(j.postcode)}.. {j.city}</span>
-          <span>{j.job_type}</span>
-          <span>{j.location_type}</span>
+        <div className="job-row-meta">
+          <span><Icon name="pin" size={15} />{titleCase(j.city)} ({shortPostcode(j.postcode)})</span>
           <span>ca. {j.surface_m2} m²</span>
-          <span><Icon name="clock" size={14} />{j.timing}</span>
-          {j.photos?.length > 0 && <span><Icon name="camera" size={14} />{j.photos.length}</span>}
+          {j.timing && <span><Icon name="clock" size={15} />{j.timing}</span>}
+          {j.photos?.length > 0 && <span><Icon name="camera" size={15} />{j.photos.length} foto’s</span>}
         </div>
       </div>
-      <div className="row">
-        <span className="badge">{j.responses?.[0]?.count ?? 0} reacties</span>
-        <span className="badge">{budgetLabel(j).replace(/^Budget: /, '')}</span>
+      <div className="job-row-side">
+        <span className="job-row-budget">{budget}</span>
+        <span className="job-row-budget-lbl">richtprijs klant</span>
+        <span className="job-row-count">{count === 0 ? 'Nog geen reacties, wees de eerste' : `${count} van ${MAX_RESPONSES_PER_JOB} reacties`}</span>
       </div>
+      <span className="job-row-go" aria-hidden="true"><Icon name="arrow" size={20} /></span>
     </Link>
   );
 }

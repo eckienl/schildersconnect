@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import Link from 'next/link';
 import { Icon } from './Icon';
 import { SideNav } from './SideNav';
@@ -69,7 +70,7 @@ export async function DashShell({
             ))}
           </nav>
           </SideNav>
-          <Tour view={view} autoOpen={firstVisit} />
+          <Suspense fallback={null}><Tour view={view} autoOpen={firstVisit} /></Suspense>
         </aside>
         <div className="dash-main">
           {alerts.map((a) => (

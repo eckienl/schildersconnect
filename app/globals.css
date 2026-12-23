@@ -1144,3 +1144,44 @@ main:has(.m-painter) + .footer, main:has(.m-painter) ~ .footer { margin-top: 0; 
 .dash .alert { border-radius: var(--radius); }
 .dash .badge { border-radius: var(--radius-ctl); font-weight: 700; }
 @media (prefers-reduced-motion: reduce) { .dash .list > .card, .dash .list > a { transition: none; } }
+
+/* Tour: walks the real screens, dims everything but the part it is about */
+.tour-layer { position: fixed; inset: 0; z-index: 300; display: flex; align-items: flex-end; justify-content: center; padding: var(--space-4); pointer-events: none; }
+.tour-dim { position: fixed; inset: 0; background: var(--navy-a45); }
+.tour-hole { position: fixed; border-radius: var(--radius); box-shadow: 0 0 0 9999px var(--navy-a45), 0 0 0 3px var(--orange); transition: top 220ms ease, left 220ms ease, width 220ms ease, height 220ms ease; }
+.tour-catch { position: fixed; inset: 0; pointer-events: auto; }
+.tour-layer .tour { pointer-events: auto; z-index: 1; }
+@media (min-width: 901px) { .tour-layer { justify-content: flex-end; padding: var(--space-6); } }
+@media (prefers-reduced-motion: reduce) { .tour-hole { transition: none; } }
+/* Summary strip instead of separate number tiles */
+.dash .grid:has(> .stat) { gap: 0; background: var(--white); border-radius: var(--radius-lg); box-shadow: 0 1px 0 var(--line), 0 10px 28px var(--navy-a08); overflow: hidden; }
+.dash .grid > .stat, .dash .grid > .stat:first-child { background: transparent; box-shadow: none; border-radius: 0; padding: var(--space-5) var(--space-6); }
+.dash .grid > .stat + .stat { border-left: 1px solid var(--line); }
+.dash .grid > .stat .num, .dash .grid > .stat:first-child .num { color: var(--navy); font-size: clamp(2rem, 3vw, 2.6rem); }
+.dash .grid > .stat:first-child .lbl { color: var(--muted); }
+.dash .grid > .stat .lbl { font-weight: 500; font-size: 0.88rem; }
+@media (max-width: 719px) { .dash .grid > .stat + .stat { border-left: 0; border-top: 1px solid var(--line); } .dash .grid > .stat { display: flex; align-items: baseline; gap: var(--space-4); } .dash .grid > .stat .lbl { margin: 0; } }
+@media (min-width: 720px) {
+  .dash .grid-4:has(> .stat) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .dash .grid-3:has(> .stat) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* Painter job list rows */
+.job-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: var(--space-6); align-items: center; background: var(--white); border-radius: var(--radius-lg); padding: var(--space-5) var(--space-6); text-decoration: none; color: var(--ink); box-shadow: 0 1px 0 var(--line), 0 10px 28px var(--navy-a08); transition: transform 180ms ease, box-shadow 180ms ease; }
+.job-row:hover { transform: translateY(-2px); box-shadow: 0 1px 0 var(--line), 0 16px 36px var(--navy-a12); }
+.job-row:focus-visible { outline: 3px solid var(--orange-btn); outline-offset: 3px; }
+.job-row-type { display: block; font-size: 0.85rem; font-weight: 700; color: var(--orange-text); margin-bottom: var(--space-1); }
+.job-row h3 { margin: 0 0 var(--space-2); font-size: 1.25rem; }
+.job-row-meta { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); color: var(--muted); font-size: 0.92rem; }
+.job-row-meta span { display: inline-flex; align-items: center; gap: 6px; }
+.job-row-side { display: grid; justify-items: end; text-align: right; gap: 2px; }
+.job-row-budget { font-family: var(--face-display); font-size: 1.9rem; line-height: 1; color: var(--navy); white-space: nowrap; }
+.job-row-budget-lbl { font-size: 0.8rem; color: var(--muted); }
+.job-row-count { margin-top: var(--space-2); font-size: 0.85rem; font-weight: 600; color: var(--ink); }
+.job-row-go { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius-ctl); background: var(--bg); color: var(--navy); transition: background-color 180ms ease, color 180ms ease, transform 180ms ease; }
+.job-row:hover .job-row-go { background: var(--orange-btn); color: var(--white); transform: translateX(3px); }
+@media (max-width: 719px) {
+  .job-row { grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-4); padding: var(--space-5); }
+  .job-row-side { grid-column: 1; justify-items: start; text-align: left; }
+  .job-row-go { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+}
+@media (prefers-reduced-motion: reduce) { .job-row, .job-row-go { transition: none; } }
