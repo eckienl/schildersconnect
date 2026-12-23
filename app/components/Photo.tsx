@@ -1,4 +1,5 @@
 import { PHOTOS, PHOTOS_SMALL } from '@/lib/sitePhotos';
+import { PHOTO_SCENES } from '@/lib/photoScenes';
 
 /**
  * A photo slot. With a file set in lib/sitePhotos.ts it shows the photo; without one it shows a drawn
@@ -18,6 +19,7 @@ export function Photo({ name, alt, className = '', priority = false }: { name: s
     <div className={`photo photo-empty ${className}`} role="img" aria-label={alt}>
       <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <rect width="400" height="300" fill="var(--photo-wall)" />
+        {PHOTO_SCENES[name] && <g dangerouslySetInnerHTML={{ __html: PHOTO_SCENES[name] }} />}
         <path d="M-20 210 C 60 170, 120 250, 200 205 S 340 170, 420 200 L 420 320 L -20 320 Z" fill="var(--photo-paint)" />
         <path d="M-20 210 C 60 170, 120 250, 200 205 S 340 170, 420 200" fill="none" stroke="var(--photo-edge)" strokeWidth="3" />
         <g transform="translate(210 118) rotate(-18)">
