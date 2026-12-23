@@ -2,7 +2,7 @@ import { COMPANY } from '@/lib/site';
 import { LegalPage } from '../components/LegalPage';
 import { Icon } from '../components/Icon';
 
-export const metadata = { title: 'Contact – SchildersConnect' };
+export const metadata = { title: 'Contact – SchilderConnect' };
 
 export default function Page() {
   return (

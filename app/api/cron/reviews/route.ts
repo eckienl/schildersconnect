@@ -31,7 +31,7 @@ export async function GET(req: Request) {
     if (count) continue;
     const first = (r.jobs?.profiles?.full_name ?? '').split(' ')[0];
     await sendMail(r.jobs?.profiles?.email, `Hoe was ${r.painters?.company_name}?`, 'Laat even weten hoe het ging',
-      `<p>Hallo ${first},</p><p>Een paar dagen geleden kwam je via SchildersConnect in contact met <strong>${r.painters?.company_name}</strong> voor "${r.jobs?.title}". Hoe ging het? Met een beoordeling van een minuut help je andere klanten kiezen, en de schilder ook.</p>`,
+      `<p>Hallo ${first},</p><p>Een paar dagen geleden kwam je via SchilderConnect in contact met <strong>${r.painters?.company_name}</strong> voor "${r.jobs?.title}". Hoe ging het? Met een beoordeling van een minuut help je andere klanten kiezen, en de schilder ook.</p>`,
       { label: 'Geef een beoordeling', url: `${site}/account/beoordelen/${r.id}` }).catch(() => null);
     sent++;
   }

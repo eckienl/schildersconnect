@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ plaats: s
   return {
     alternates: { canonical: `/schilders/${p.slug}/${klus}` },
     robots: INDEXED_COMBO_CITIES.has(p.slug) ? undefined : { index: false, follow: true },
-    title: `${type} in ${p.name} – vergelijk schilders | SchildersConnect`,
+    title: `${type} in ${p.name} – vergelijk schilders | SchilderConnect`,
     description: `${type} laten doen in ${p.name}? Indicatie ${priceRange(type)} per m². Plaats gratis je opdracht en ontvang reacties van gescreende schilders.`,
   };
 }

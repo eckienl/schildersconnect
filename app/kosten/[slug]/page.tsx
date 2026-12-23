@@ -36,7 +36,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         faqPage(g.faq),
         {
           '@context': 'https://schema.org', '@type': 'Service', serviceType: g.type, areaServed: { '@type': 'Country', name: 'Nederland' },
-          provider: { '@type': 'Organization', name: 'SchildersConnect', url: SITE_BASE },
+          provider: { '@type': 'Organization', name: 'SchilderConnect', url: SITE_BASE },
           offers: { '@type': 'AggregateOffer', priceCurrency: 'EUR', lowPrice: lo, highPrice: hi, unitText: 'per m²' },
         },
       ]} />
@@ -100,7 +100,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
 
       <section className="h-section">
         <div className="container">
-          <h2 className="h-h2">Zo vind je een schilder via SchildersConnect</h2>
+          <h2 className="h-h2">Zo vind je een schilder via SchilderConnect</h2>
           <HowItWorks />
           <Link href={cta} className="btn btn-lg">Plaats je klus</Link>
           {placeSlug && (

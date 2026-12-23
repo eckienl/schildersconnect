@@ -2,7 +2,7 @@ import { COMPANY } from '@/lib/site';
 import { PAY_WINDOW_HOURS, leadPriceText } from '@/lib/config';
 import { LegalPage } from '../components/LegalPage';
 
-export const metadata = { title: 'Algemene voorwaarden – SchildersConnect' };
+export const metadata = { title: 'Algemene voorwaarden – SchilderConnect' };
 
 export default function Page() {
   return (
@@ -12,8 +12,8 @@ export default function Page() {
       </div>
       <h2>1. Wie we zijn en wat we doen</h2>
       <p>
-        SchildersConnect ({COMPANY.name}, KvK {COMPANY.kvk}) is een online platform dat opdrachtgevers (particulieren en
-        bedrijven) in contact brengt met schilders. SchildersConnect is bemiddelaar en voert zelf geen schilderwerk uit. De
+        SchilderConnect ({COMPANY.name}, KvK {COMPANY.kvk}) is een online platform dat opdrachtgevers (particulieren en
+        bedrijven) in contact brengt met schilders. SchilderConnect is bemiddelaar en voert zelf geen schilderwerk uit. De
         overeenkomst over het werk komt rechtstreeks tot stand tussen opdrachtgever en schilder.
       </p>
       <h2>2. Voor opdrachtgevers</h2>
@@ -21,17 +21,17 @@ export default function Page() {
         <li>Een opdracht plaatsen en reacties ontvangen is gratis en vrijblijvend.</li>
         <li>Je geeft de opdracht naar waarheid op, inclusief een realistisch budget of richtprijs.</li>
         <li>Je contactgegevens worden alleen gedeeld met de schilder die jij kiest: één tegelijk. Bevestigt die niet binnen 48 uur, dan kun je een andere schilder kiezen. Heeft hij bevestigd en komen jullie er niet uit, dan kun je nog één andere schilder kiezen; meer dan twee per opdracht kan niet.</li>
-        <li>SchildersConnect garandeert niet dat er schilders reageren, dat een schilder de opdracht aanneemt of uitvoert, of de kwaliteit van het werk.</li>
+        <li>SchilderConnect garandeert niet dat er schilders reageren, dat een schilder de opdracht aanneemt of uitvoert, of de kwaliteit van het werk.</li>
         <li>Je kunt je opdracht aanpassen zolang hij open staat. Nadat een schilder heeft bevestigd, ligt het budget vast.</li>
       </ol>
       <h2>3. Voor schilders</h2>
       <ol>
-        <li>Na aanmelding controleert SchildersConnect je gegevens (onder meer KvK, verzekering en portfolio). Wijzen we een aanmelding af, dan laten we je weten waarom.</li>
+        <li>Na aanmelding controleert SchilderConnect je gegevens (onder meer KvK, verzekering en portfolio). Wijzen we een aanmelding af, dan laten we je weten waarom.</li>
         <li>Reageren op opdrachten is gratis. Kiest een opdrachtgever jou, dan is dat een <strong>lead</strong>. Je bevestigt de lead door binnen {PAY_WINDOW_HOURS} uur {leadPriceText()} te betalen via iDEAL; daarna krijgen jullie elkaars contactgegevens. Bevestig je niet op tijd, dan vervalt de keuze zonder kosten.</li>
         <li>Een lead is contact met een opdrachtgever die jou koos en <strong>geen gegarandeerde opdracht</strong>. Een betaalde lead wordt <strong>niet terugbetaald</strong>, ook niet als de opdracht niet aan jou wordt gegund, als de opdrachtgever daarna een andere schilder kiest, of als je de opdrachtgever niet bereikt. Een opdrachtgever kiest één schilder tegelijk en per opdracht hooguit twee. Tot je de lead hebt betaald, ziet de opdrachtgever je niet bij naam; noem je naam, bedrijfsnaam of website daarom niet in je reactie.</li>
-        <li>Vermoed je een nepaanvraag of misbruik, meld het dan via je dashboard. We gebruiken meldingen om opdrachtgevers die misbruik maken te weren. Een melding geeft geen recht op terugbetaling; SchildersConnect kan alleen in uitzonderlijke gevallen, naar eigen inzicht, een bedrag crediteren.</li>
-        <li>Je mag vóórdat een opdrachtgever jou kiest geen contactgegevens uitwisselen of contact buiten het platform om zoeken. Bij misbruik kan SchildersConnect je account blokkeren en de leadprijs alsnog in rekening brengen.</li>
-        <li>Reacties op een opdracht ziet de opdrachtgever op volgorde van binnenkomst. SchildersConnect betaalt of rekent niets voor een hogere plek.</li>
+        <li>Vermoed je een nepaanvraag of misbruik, meld het dan via je dashboard. We gebruiken meldingen om opdrachtgevers die misbruik maken te weren. Een melding geeft geen recht op terugbetaling; SchilderConnect kan alleen in uitzonderlijke gevallen, naar eigen inzicht, een bedrag crediteren.</li>
+        <li>Je mag vóórdat een opdrachtgever jou kiest geen contactgegevens uitwisselen of contact buiten het platform om zoeken. Bij misbruik kan SchilderConnect je account blokkeren en de leadprijs alsnog in rekening brengen.</li>
+        <li>Reacties op een opdracht ziet de opdrachtgever op volgorde van binnenkomst. SchilderConnect betaalt of rekent niets voor een hogere plek.</li>
         <li>
           Schorsen we je account, dan hoor je uiterlijk op het moment van schorsen waarom. Beëindigen we je account,
           dan melden we dat minstens 30 dagen vooraf met de reden, behalve bij een wettelijke verplichting, fraude of herhaalde
@@ -44,10 +44,10 @@ export default function Page() {
       <ul>
         <li>Je betaalt per lead: {leadPriceText()}, voor elke opdracht hetzelfde. Er zijn geen andere kosten.</li>
         <li>Je betaalt per lead via iDEAL. Na betaling ontvang je direct een factuur. Alle genoemde prijzen zijn exclusief 21% btw, tenzij anders vermeld.</li>
-        <li>SchildersConnect mag de prijs per lead aanpassen. Dat melden we minstens 15 dagen vooraf per e-mail. Een nieuwe prijs geldt alleen voor leads die na de ingangsdatum ontstaan.</li>
+        <li>SchilderConnect mag de prijs per lead aanpassen. Dat melden we minstens 15 dagen vooraf per e-mail. Een nieuwe prijs geldt alleen voor leads die na de ingangsdatum ontstaan.</li>
       </ul>
       <h2>5. Reviews</h2>
-      <p>Reviews moeten eerlijk zijn en gaan over een werkelijk uitgevoerde opdracht. Een review kopen, ruilen of belonen mag niet. SchildersConnect mag reviews die in strijd zijn met deze regels verwijderen.</p>
+      <p>Reviews moeten eerlijk zijn en gaan over een werkelijk uitgevoerde opdracht. Een review kopen, ruilen of belonen mag niet. SchilderConnect mag reviews die in strijd zijn met deze regels verwijderen.</p>
       <h2>6. Je account</h2>
       <ul>
         <li>Je account is persoonlijk. Je houdt je inloggegevens geheim en bent verantwoordelijk voor wat er met je account gebeurt. Denk je dat iemand anders toegang heeft, meld het dan direct via {COMPANY.email}.</li>
@@ -56,9 +56,9 @@ export default function Page() {
       </ul>
       <h2>7. Wat je plaatst: foto’s en teksten</h2>
       <ul>
-        <li>Wat je uploadt (foto’s, omschrijvingen, reacties, portfolio) blijft van jou. Je geeft SchildersConnect toestemming om het op het platform te tonen voor zover dat nodig is om opdrachtgevers en schilders met elkaar in contact te brengen. Die toestemming stopt als je de inhoud of je account verwijdert.</li>
+        <li>Wat je uploadt (foto’s, omschrijvingen, reacties, portfolio) blijft van jou. Je geeft SchilderConnect toestemming om het op het platform te tonen voor zover dat nodig is om opdrachtgevers en schilders met elkaar in contact te brengen. Die toestemming stopt als je de inhoud of je account verwijdert.</li>
         <li>Je plaatst alleen foto’s en teksten waarop je zelf de rechten hebt, en geen foto’s waarop mensen herkenbaar staan zonder hun toestemming.</li>
-        <li>Het platform zelf, zoals de vormgeving, de teksten, het logo en de software, is van SchildersConnect.</li>
+        <li>Het platform zelf, zoals de vormgeving, de teksten, het logo en de software, is van SchilderConnect.</li>
       </ul>
       <h2>8. Eerlijk gebruik van het platform</h2>
       <p>
@@ -81,7 +81,7 @@ export default function Page() {
       <h2>11. Aansprakelijkheid</h2>
       <ol>
         <li>
-          <strong>Het schilderwerk.</strong> SchildersConnect brengt opdrachtgevers en schilders met elkaar in contact en is
+          <strong>Het schilderwerk.</strong> SchilderConnect brengt opdrachtgevers en schilders met elkaar in contact en is
           geen partij bij de afspraken over het werk. Voor de offerte, de prijs, de planning, de uitvoering, de kwaliteit en
           eventuele schade aan woning of spullen is de schilder verantwoordelijk. Daarvoor zijn wij niet aansprakelijk.
         </li>
@@ -95,7 +95,7 @@ export default function Page() {
           <strong>Maximum voor schilders en zakelijke opdrachtgevers.</strong> Tegenover hen vergoeden we alleen directe schade:
           in de eerste plaats door de fout te herstellen, bijvoorbeeld door de contactgegevens alsnog te leveren of de betaalde
           leadprijs terug te betalen. Voor andere directe schade geldt een maximum van het bedrag dat in de twaalf maanden vóór
-          de schade aan SchildersConnect is betaald, en nooit meer dan € 500 in totaal.
+          de schade aan SchilderConnect is betaald, en nooit meer dan € 500 in totaal.
         </li>
         <li>
           <strong>Geen indirecte schade.</strong> Tegenover schilders en zakelijke opdrachtgevers vergoeden we geen indirecte
@@ -106,7 +106,7 @@ export default function Page() {
         </li>
         <li>
           <strong>Uitzondering.</strong> De beperkingen hierboven gelden niet als de schade komt door opzet of bewuste
-          roekeloosheid van SchildersConnect.
+          roekeloosheid van SchilderConnect.
         </li>
         <li>
           <strong>Melden.</strong> Meld schade zo snel mogelijk, en uiterlijk binnen twaalf maanden nadat je hem ontdekte, via{' '}
@@ -127,7 +127,7 @@ export default function Page() {
       <p>
         Heb je een klacht, mail die dan naar {COMPANY.email}, in het Nederlands of Engels. We reageren binnen 14 dagen. Komen we
         er samen niet uit, dan is Nederlands recht van toepassing en beslist de bevoegde rechter in het arrondissement waar
-        SchildersConnect gevestigd is. Ben je consument, dan mag je binnen een maand nadat we je daarop hebben gewezen kiezen
+        SchilderConnect gevestigd is. Ben je consument, dan mag je binnen een maand nadat we je daarop hebben gewezen kiezen
         voor de rechter die volgens de wet bevoegd is. Is een deel van deze voorwaarden ongeldig, dan blijft de rest gewoon
         gelden.
       </p>

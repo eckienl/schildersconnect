@@ -1,4 +1,4 @@
--- SchildersConnect 004: opruimen vlak vóór de livegang. Draai dit ÉÉN keer, NA het uitzetten van DEMO_MODE
+-- SchilderConnect 004: opruimen vlak vóór de livegang. Draai dit ÉÉN keer, NA het uitzetten van DEMO_MODE
 -- in Vercel (anders maakt de site de demo-accounts meteen opnieuw aan) en VÓÓR de eerste echte verkoop.
 --
 -- 1. Verwijdert de vier demo-accounts met al hun voorbeeldopdrachten, reacties, credits en demo-aankopen.

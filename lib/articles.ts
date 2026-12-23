@@ -19,7 +19,7 @@ export const ARTICLES: Article[] = [
     sections: [
       {
         h: 'Controleer KvK en verzekering',
-        p: ['Een professionele schilder staat ingeschreven bij de KvK en heeft een bedrijfsaansprakelijkheidsverzekering. Gaat er iets mis in je huis, dan is de schade gedekt. Op SchildersConnect controleren we dit voordat een schilder mag reageren.'],
+        p: ['Een professionele schilder staat ingeschreven bij de KvK en heeft een bedrijfsaansprakelijkheidsverzekering. Gaat er iets mis in je huis, dan is de schade gedekt. Op SchilderConnect controleren we dit voordat een schilder mag reageren.'],
       },
       {
         h: 'Kijk naar eerder werk',
@@ -65,7 +65,7 @@ export const ARTICLES: Article[] = [
         p: ['Een schilder die meer voorwerk doet of betere verf gebruikt, is vaak iets duurder maar gaat langer mee. Buitenwerk dat zeven jaar meegaat in plaats van vier, is uiteindelijk goedkoper.'],
       },
       {
-        h: 'Zo werkt het op SchildersConnect',
+        h: 'Zo werkt het op SchilderConnect',
         p: ['Schilders reageren op je opdracht met een bericht en een prijsindicatie. Je vergelijkt ze rustig en kiest er één. Pas dan krijgt die schilder je contactgegevens, komt hij kijken en maakt hij een offerte.'],
       },
     ],

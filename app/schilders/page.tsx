@@ -4,7 +4,7 @@ import { PlaceHero } from './PlaceContent';
 
 export const metadata = {
   alternates: { canonical: '/schilders' },
-  title: 'Schilders in heel Nederland – SchildersConnect',
+  title: 'Schilders in heel Nederland – SchilderConnect',
   description: 'Vind een gescreende schilder in jouw plaats. Plaats gratis je schilderopdracht en ontvang reacties van schilders uit de buurt.',
 };
 

@@ -1,4 +1,4 @@
--- SchildersConnect 007: interne functies niet van buitenaf aanroepbaar (melding van de Supabase Security Advisor).
+-- SchilderConnect 007: interne functies niet van buitenaf aanroepbaar (melding van de Supabase Security Advisor).
 -- Triggers werken gewoon door; alleen de directe aanroep via de API verdwijnt.
 revoke execute on function public.handle_new_user() from public, anon, authenticated;
 do $$ begin

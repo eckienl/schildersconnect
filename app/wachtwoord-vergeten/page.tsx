@@ -1,6 +1,6 @@
 import { ResetRequestForm } from '../components/AuthForms';
 
-export const metadata = { title: 'Wachtwoord vergeten – SchildersConnect', robots: { index: false } };
+export const metadata = { title: 'Wachtwoord vergeten – SchilderConnect', robots: { index: false } };
 
 export default function Page() {
   return (

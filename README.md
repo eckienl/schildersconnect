@@ -1,4 +1,4 @@
-# SchildersConnect
+# SchilderConnect
 
 Het platform voor schilderwerk. Particulieren plaatsen gratis een klus en gescreende schilders reageren gratis. De schilder betaalt alleen als de klant hem kiest: € 25 excl. btw per lead, via iDEAL, waarna de contactgegevens worden gedeeld.
 
@@ -14,7 +14,7 @@ Het platform voor schilderwerk. Particulieren plaatsen gratis een klus en gescre
    - `NEXT_PUBLIC_SUPABASE_URL`
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
    - `SUPABASE_SERVICE_ROLE_KEY` (geheim; nooit in git zetten)
-   - `NEXT_PUBLIC_SITE_URL` (bijv. `https://schildersconnect.nl`)
+   - `NEXT_PUBLIC_SITE_URL` (bijv. `https://schilderconnect.nl`)
 3. **Supabase → Authentication → URL Configuration**: zet de *Site URL* op je domein en voeg `https://<jouw-domein>/auth/callback` toe aan de *Redirect URLs*.
 4. **Admin worden**: registreer je op de site en voer daarna in de SQL Editor uit:
    ```sql

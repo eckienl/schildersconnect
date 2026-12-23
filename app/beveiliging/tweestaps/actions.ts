@@ -22,7 +22,7 @@ export async function startEnroll(): Promise<MfaState> {
   // Remove half-finished attempts, otherwise a new one is refused.
   const { data: factors } = await supabase.auth.mfa.listFactors();
   for (const f of factors?.all ?? []) if (f.status !== 'verified') await supabase.auth.mfa.unenroll({ factorId: f.id });
-  const { data, error } = await supabase.auth.mfa.enroll({ factorType: 'totp', friendlyName: `SchildersConnect ${new Date().toISOString().slice(0, 10)}` });
+  const { data, error } = await supabase.auth.mfa.enroll({ factorType: 'totp', friendlyName: `SchilderConnect ${new Date().toISOString().slice(0, 10)}` });
   if (error || !data) return { error: 'Instellen lukte niet: ' + (error?.message ?? 'onbekende fout') };
   return { factorId: data.id, qr: data.totp.qr_code, secret: data.totp.secret };
 }

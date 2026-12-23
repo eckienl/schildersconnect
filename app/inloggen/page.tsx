@@ -11,7 +11,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ n
       <div className="container" style={{ maxWidth: 460 }}>
         <div className="card">
           <h1 style={{ fontSize: '1.7rem' }}>Inloggen</h1>
-          <p className="muted">Welkom terug bij SchildersConnect.</p>
+          <p className="muted">Welkom terug bij SchilderConnect.</p>
           {sp.m === 'bevestigd' && <div className="alert alert-success" style={{ marginBottom: 16 }}>Je e-mailadres is bevestigd. Log hieronder in om verder te gaan.</div>}
           {sp.fout === 'link' && <div className="alert alert-error" style={{ marginBottom: 16 }}>De bevestigingslink is verlopen of ongeldig. Log in of vraag een nieuwe aan.</div>}
           <LoginForm next={sp.next ?? ''} />

@@ -24,7 +24,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     <>
       <JsonLd data={[
         breadcrumbs(SITE_BASE, [['Home', '/'], ['Tips', '/tips'], [a.title, `/tips/${a.slug}`]]),
-        { '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.metaDescription, inLanguage: 'nl-NL', mainEntityOfPage: `${SITE_BASE}/tips/${a.slug}`, publisher: { '@type': 'Organization', name: 'SchildersConnect', url: SITE_BASE } },
+        { '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.metaDescription, inLanguage: 'nl-NL', mainEntityOfPage: `${SITE_BASE}/tips/${a.slug}`, publisher: { '@type': 'Organization', name: 'SchilderConnect', url: SITE_BASE } },
       ]} />
       <article className="h-section h-article">
         <div className="container">

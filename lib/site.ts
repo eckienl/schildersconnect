@@ -9,12 +9,12 @@ export async function siteUrl() {
 
 /** Company details for invoices and legal pages. Fill these in Vercel once the KvK registration is done. */
 export const COMPANY = {
-  name: process.env.COMPANY_NAME || 'SchildersConnect',
+  name: process.env.COMPANY_NAME || 'SchilderConnect',
   address: process.env.COMPANY_ADDRESS || '[adres nog in te vullen]',
   kvk: process.env.COMPANY_KVK || '[KvK-nummer nog in te vullen]',
   vat: process.env.COMPANY_VAT || '[btw-nummer nog in te vullen]',
   iban: process.env.COMPANY_IBAN || '[IBAN nog in te vullen]',
-  email: process.env.CONTACT_EMAIL || 'info@schildersconnect.nl',
+  email: process.env.CONTACT_EMAIL || 'info@schilderconnect.nl',
 };
 
 /** Public base URL for canonical links, sitemap and structured data (no request needed). */

@@ -1,4 +1,4 @@
--- SchildersConnect: update 2 (betalen met Mollie, facturen, problemen melden)
+-- SchilderConnect: update 2 (betalen met Mollie, facturen, problemen melden)
 -- Run once in Supabase: SQL Editor -> New query -> paste -> Run. Safe to run twice.
 
 -- Purchases: amounts are stored in cents excl. VAT (column name kept for compatibility).

@@ -4,7 +4,7 @@ import { adminSecondStep } from '@/lib/mfa';
 import { TwoStep } from './TwoStep';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Tweestapsverificatie | SchildersConnect', robots: { index: false } };
+export const metadata = { title: 'Tweestapsverificatie | SchilderConnect', robots: { index: false } };
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
   const sp = await searchParams;

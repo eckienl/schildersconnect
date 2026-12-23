@@ -15,7 +15,7 @@ import { Ticker } from './components/Ticker';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Schilder nodig? Vergelijk gratis gescreende schilders | SchildersConnect',
+  title: 'Schilder nodig? Vergelijk gratis gescreende schilders | SchilderConnect',
   description: 'Plaats gratis je schilderklus en ontvang reacties en prijsindicaties van gescreende schilders uit jouw regio. Jij kiest zelf met wie je verder gaat. In heel Nederland.',
   alternates: { canonical: '/' },
 };

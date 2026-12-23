@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic';
 
 export const metadata = {
   alternates: { canonical: '/voor-schilders' },
-  title: 'Voor schilders: € 25 per lead – SchildersConnect',
+  title: 'Voor schilders: € 25 per lead – SchilderConnect',
   description: 'Reageer gratis op schilderopdrachten in jouw regio. Kiest de klant jou, dan betaal je € 25 excl. btw per lead. Geen abonnement.',
 };
 

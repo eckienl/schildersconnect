@@ -3,7 +3,7 @@ import { JsonLd, faqPage } from '../components/JsonLd';
 import { PAY_WINDOW_HOURS, leadPriceText } from '@/lib/config';
 import { LegalPage } from '../components/LegalPage';
 
-export const metadata = { title: 'Veelgestelde vragen – SchildersConnect' };
+export const metadata = { title: 'Veelgestelde vragen – SchilderConnect' };
 
 const PARTICULIER: [string, string][] = [
   ['Wat kost het om een opdracht te plaatsen?', 'Niets. Plaatsen, reacties ontvangen en een schilder kiezen is gratis en vrijblijvend.'],
@@ -14,7 +14,7 @@ const PARTICULIER: [string, string][] = [
 ];
 const SCHILDER: [string, string][] = [
   ['Ziet de klant mijn bedrijfsnaam?', 'Pas als de klant jou kiest en je de lead hebt betaald. Daarvoor ben je voor de klant “Schilder A uit jouw plaats”, met je beoordeling, bericht en prijsindicatie. Zo kan niemand je buiten het platform om opzoeken, en kies je klant op je aanbod. Zet daarom je naam of website niet in je bericht.'],
-  ['Wat kost SchildersConnect voor een schilder?', `${leadPriceText()} per lead, voor elke klus hetzelfde. Je betaalt alleen als een klant jou kiest; er zijn geen andere kosten.`],
+  ['Wat kost SchilderConnect voor een schilder?', `${leadPriceText()} per lead, voor elke klus hetzelfde. Je betaalt alleen als een klant jou kiest; er zijn geen andere kosten.`],
   ['Wat is een lead precies?', 'Een klant die jou zelf heeft gekozen uit de reacties op zijn opdracht. Pas dan betaal je, en krijg je naam, telefoonnummer, e-mail en adres. Een klant kiest één schilder tegelijk, dus je deelt de klant met niemand tegelijk. Klikt het niet, dan mag de klant daarna nog één andere schilder kiezen; je eigen lead blijft gewoon van jou.'],
   ['Hoe betaal ik?', `Met iDEAL, direct nadat de klant jou kiest. Je hebt ${PAY_WINDOW_HOURS} uur om te bevestigen; daarna vervalt de keuze en kan de klant iemand anders kiezen. Je krijgt meteen een factuur met btw.`],
   ['Krijg ik mijn geld terug als ik de opdracht niet krijg?', 'Nee. Een lead betekent contact met een klant die jou zelf koos; of je de opdracht krijgt hangt af van je offerte en het gesprek. Vermoed je een nepaanvraag, meld het dan bij de opdracht, dan pakken wij het aan.'],

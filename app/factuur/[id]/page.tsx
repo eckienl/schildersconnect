@@ -27,9 +27,9 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   const isCredit = p.kind === 'credit';
   const title = isCredit ? 'Creditnota' : 'Factuur';
   const line =
-    p.kind === 'lead' ? `Lead SchildersConnect: contact met opdrachtgever voor "${job?.title ?? 'opdracht'}"${job?.city ? ` in ${placeName(job.city)}` : ''}`
+    p.kind === 'lead' ? `Lead SchilderConnect: contact met opdrachtgever voor "${job?.title ?? 'opdracht'}"${job?.city ? ` in ${placeName(job.city)}` : ''}`
     : isCredit ? `Terugbetaling lead "${job?.title ?? 'opdracht'}", creditering van factuur ${(p as any).original?.invoice_number ?? ''}`
-    : `Creditbundel ${p.bundle}: ${p.credits} credits voor SchildersConnect`;
+    : `Creditbundel ${p.bundle}: ${p.credits} credits voor SchilderConnect`;
 
   return (
     <div className="section">
@@ -41,7 +41,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         <div className="card" style={{ padding: 36 }}>
           <div className="row between" style={{ alignItems: 'flex-start' }}>
             <div>
-              <div style={{ fontWeight: 800, fontStyle: 'italic', fontSize: '1.4rem' }}>Schilders<span className="accent">Connect</span></div>
+              <div style={{ fontWeight: 800, fontStyle: 'italic', fontSize: '1.4rem' }}>Schilder<span className="accent">Connect</span></div>
               <div className="small muted" style={{ marginTop: 6, lineHeight: 1.6 }}>
                 {COMPANY.name}<br />{COMPANY.address}<br />KvK: {COMPANY.kvk}<br />Btw: {COMPANY.vat}<br />{COMPANY.email}
               </div>

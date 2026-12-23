@@ -58,7 +58,7 @@ async function raiseAlarm(who: Who, reason: string) {
   const info = await insert(who, 'alarm', reason);
   await sendMail(
     ADMIN_EMAIL,
-    'Beveiligingsalarm SchildersConnect',
+    'Beveiligingsalarm SchilderConnect',
     'Er gebeurt iets ongewoons',
     `<p><strong>${reason}</strong></p>
      <p>Account: ${who.email || 'onbekend'}<br>Tijd: ${nlTime()}<br>Apparaat: ${device(info.ua)}${info.where ? `<br>Locatie (ongeveer): ${info.where}` : ''}<br>IP-adres: ${info.ip || 'onbekend'}</p>
@@ -75,7 +75,7 @@ export async function logLogin(who: Who & { role?: string }, how: 'wachtwoord' |
   for (const addr of [...new Set(to)]) {
     await sendMail(
       addr,
-      'Nieuwe inlog op het beheer van SchildersConnect',
+      'Nieuwe inlog op het beheer van SchilderConnect',
       'Er is ingelogd op het beheer',
       `<p>Account: ${who.email}<br>Tijd: ${nlTime()}<br>Apparaat: ${device(info.ua)}${info.where ? `<br>Locatie (ongeveer): ${info.where}` : ''}<br>IP-adres: ${info.ip || 'onbekend'}${how === 'zonder_wachtwoord' ? '<br>Manier: zonder wachtwoord (testfase)' : ''}</p>
        <p>Was jij dit? Dan hoef je niets te doen. Zo niet: wijzig direct je wachtwoord en blokkeer het account in Supabase.</p>`,

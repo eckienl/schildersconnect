@@ -3,7 +3,7 @@ import { NewPasswordForm } from '../components/AuthForms';
 import { getSession } from '@/lib/session';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Nieuw wachtwoord – SchildersConnect', robots: { index: false } };
+export const metadata = { title: 'Nieuw wachtwoord – SchilderConnect', robots: { index: false } };
 
 export default async function Page() {
   const { profile } = await getSession();

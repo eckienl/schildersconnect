@@ -13,7 +13,7 @@ type Step = { icon: string; title: string; text: string; href?: string; target?:
 
 const STEPS: Record<TourView, Step[]> = {
   klant: [
-    { icon: 'house', title: 'Welkom bij SchildersConnect', href: '/account', target: '.dash-head', text: 'Hier regel je alles rond je schilderklus. Een opdracht plaatsen en reacties ontvangen kost je niets. In een paar stappen laten we zien hoe het werkt.' },
+    { icon: 'house', title: 'Welkom bij SchilderConnect', href: '/account', target: '.dash-head', text: 'Hier regel je alles rond je schilderklus. Een opdracht plaatsen en reacties ontvangen kost je niets. In een paar stappen laten we zien hoe het werkt.' },
     { icon: 'plus', title: 'Plaats je opdracht', href: '/account', target: '.dash-head .btn', text: 'Via “Nieuwe opdracht” beschrijf je wat er geschilderd moet worden, met de maten en eventueel foto’s. Schilders zien alleen je plaats, niet je naam, telefoon of adres.' },
     { icon: 'inbox', title: 'Ontvang reacties', text: 'Gescreende schilders uit de buurt reageren met een bericht en een prijsindicatie. Je vindt ze onder “Ontvangen reacties” en we sturen je een mail bij elke nieuwe reactie.', href: '/account/reacties', target: '.dash-main' },
     { icon: 'handshake', title: 'Kies je schilder', text: 'Kies de schilder die bij je past. Hij bevestigt binnen 48 uur en krijgt dan pas je contactgegevens. Daarna neemt hij contact op om langs te komen of een offerte te maken. Bevestigt hij niet op tijd, dan kies je een ander.' },

@@ -1,7 +1,7 @@
 import { COMPANY } from '@/lib/site';
 import { LegalPage } from '../components/LegalPage';
 
-export const metadata = { title: 'Privacyverklaring – SchildersConnect' };
+export const metadata = { title: 'Privacyverklaring – SchilderConnect' };
 
 export default function Page() {
   return (

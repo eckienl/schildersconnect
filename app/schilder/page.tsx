@@ -23,7 +23,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
     const steps: [string, boolean][] = [
       ['Account aangemaakt', true],
       ['Bedrijfsgegevens ingevuld', true],
-      ['Controle door SchildersConnect', false],
+      ['Controle door SchilderConnect', false],
       ['Toegang tot opdrachten: gratis reageren', false],
     ];
     return (
