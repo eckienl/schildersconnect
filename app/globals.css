@@ -1278,3 +1278,5 @@ main:has(.m-painter) + .footer, main:has(.m-painter) ~ .footer { margin-top: 0; 
 .footer .logo .logo-img { height: 54px; }
 @media (max-width: 480px) { .header .logo .logo-img { height: 36px; } }
 @media (max-width: 360px) { .header .logo .logo-img { height: 31px; } }
+/* Hero photo: keep the painter in view when the phone crops it */
+.m-hero-photo img { object-position: 58% 40%; }

@@ -4,7 +4,7 @@
  * Gebruik liggende foto's van minstens 1600 px breed (hero: staand, 1200 x 1500).
  */
 export const PHOTOS: Record<string, string | null> = {
-  hero: null,              // een schilder aan het werk, of een strak geschilderde gevel
+  hero: 'hero.jpg',        // schilder op de ladder aan een witte gevel (2048 x 864)
   zakelijk: null,          // bedrijfspand, kantoor of trappenhuis
   schilder: null,          // schilder met roller of kwast, voor het blok voor schilders
   'muren-en-plafonds': null,
@@ -30,4 +30,9 @@ export const PHOTO_HINTS: Record<string, string> = {
   'behang-en-glasvlies': 'Glasvlies',
   'huis-schilderen': 'Heel huis',
   'bedrijfspand-schilderen': 'Bedrijfspand',
+};
+
+/** Smaller versions for phones (same photo, 1024 px wide). */
+export const PHOTOS_SMALL: Record<string, string> = {
+  hero: 'hero-1024.jpg',
 };

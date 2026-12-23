@@ -1,4 +1,4 @@
-import { PHOTOS } from '@/lib/sitePhotos';
+import { PHOTOS, PHOTOS_SMALL } from '@/lib/sitePhotos';
 
 /**
  * A photo slot. With a file set in lib/sitePhotos.ts it shows the photo; without one it shows a drawn
@@ -10,7 +10,7 @@ export function Photo({ name, alt, className = '', priority = false }: { name: s
     return (
       <div className={`photo ${className}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`/img/site/${file}`} alt={alt} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined} />
+        <img src={`/img/site/${file}`} srcSet={PHOTOS_SMALL[name] ? `/img/site/${PHOTOS_SMALL[name]} 1024w, /img/site/${file} 2048w` : undefined} sizes={PHOTOS_SMALL[name] ? '(max-width: 720px) 100vw, 1200px' : undefined} alt={alt} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined} />
       </div>
     );
   }
