@@ -3,7 +3,7 @@
 import { placeName } from '@/lib/sanitize';
 import { PasswordField } from '@/app/components/PasswordField';
 import Link from 'next/link';
-import { useRef, useState, useTransition } from 'react';
+import { useEffect, useRef, useState, useTransition } from 'react';
 import { createJob, updateJob } from './actions';
 import { CONDITIONS, JOB_TYPES, SUBSTRATES, TIMINGS } from '@/lib/config';
 import { BUDGETS, euro } from '@/lib/budget';
@@ -49,6 +49,7 @@ export function JobWizard({ loggedIn, defaults = {}, budgetLocked = false }: { l
   const formRef = useRef<HTMLFormElement>(null);
   const [step, setStep] = useState(!edit && defaults.job_type ? 1 : 0);
   const [error, setError] = useState('');
+  const [picked, setPicked] = useState<File[]>([]);
   const [pending, start] = useTransition();
   const [v, setV] = useState({
     job_type: defaults.job_type ?? '',
@@ -100,7 +101,7 @@ export function JobWizard({ loggedIn, defaults = {}, budgetLocked = false }: { l
     }
     setError('');
     const fd = new FormData(e.currentTarget);
-    const files = fd.getAll('photos').filter((f): f is File => f instanceof File && f.size > 0).slice(0, 6);
+    const files = picked.slice(0, 6);
     fd.delete('photos');
     for (const f of files) fd.append('photos', await resize(f));
     const total = (fd.getAll('photos') as File[]).reduce((sum, f) => sum + f.size, 0);
@@ -268,10 +269,7 @@ export function JobWizard({ loggedIn, defaults = {}, budgetLocked = false }: { l
                 </div>
               </div>
             )}
-            <div className="field">
-              <label htmlFor="photos"><Icon name="camera" size={18} /> Foto&apos;s toevoegen (optioneel, max. 6)</label>
-              <input id="photos" name="photos" type="file" accept="image/*" multiple />
-            </div>
+            <PhotoPicker files={picked} setFiles={setPicked} max={6 - (defaults.photos?.length ?? 0)} />
           </div>
         </div>
 
@@ -347,5 +345,48 @@ export function JobWizard({ loggedIn, defaults = {}, budgetLocked = false }: { l
       </div>
       {!edit && <p className="small muted center" style={{ marginTop: 12 }}>Gratis en vrijblijvend. Alleen de schilder die jij kiest krijgt je contactgegevens.</p>}
     </form>
+  );
+}
+
+/** Choose photos, see them, and take out a wrong one before sending. */
+function PhotoPicker({ files, setFiles, max }: { files: File[]; setFiles: (f: File[]) => void; max: number }) {
+  const input = useRef<HTMLInputElement>(null);
+  const [urls, setUrls] = useState<string[]>([]);
+  useEffect(() => {
+    const u = files.map((f) => URL.createObjectURL(f));
+    setUrls(u);
+    return () => u.forEach((x) => URL.revokeObjectURL(x));
+  }, [files]);
+  const room = Math.max(0, max - files.length);
+  function add(list: FileList | null) {
+    const chosen = Array.from(list ?? []).filter((f) => f.type.startsWith('image/'));
+    setFiles([...files, ...chosen].slice(0, Math.max(0, max)));
+    if (input.current) input.current.value = '';
+  }
+  return (
+    <div className="field">
+      <span className="label"><Icon name="camera" size={18} /> Foto&apos;s toevoegen (optioneel, max. {Math.max(0, max)})</span>
+      {files.length > 0 && (
+        <ul className="pick-grid">
+          {files.map((f, i) => (
+            <li key={`${f.name}-${f.size}-${i}`}>
+              {urls[i] && <img src={urls[i]} alt={`Gekozen foto ${i + 1}`} />}
+              <button type="button" className="pick-remove" onClick={() => setFiles(files.filter((_, n) => n !== i))} aria-label={`Foto ${i + 1} verwijderen`}>
+                <Icon name="close" size={16} />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <input ref={input} id="photos" type="file" accept="image/*" multiple className="sr-only" onChange={(e) => add(e.target.files)} tabIndex={-1} />
+      {room > 0 ? (
+        <button type="button" className="btn btn-ghost pick-add" onClick={() => input.current?.click()}>
+          <Icon name="plus" size={18} /> {files.length ? 'Nog een foto toevoegen' : "Foto's kiezen"}
+        </button>
+      ) : (
+        <span className="hint">Maximaal aantal foto&apos;s bereikt. Haal er een weg om een andere te kiezen.</span>
+      )}
+      {files.length > 0 && <span className="hint">Verkeerde foto? Tik op het kruisje om hem weg te halen.</span>}
+    </div>
   );
 }
