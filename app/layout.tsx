@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
-import { Instrument_Sans } from 'next/font/google';
+import { Instrument_Sans, Anton } from 'next/font/google';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { MobileCtaWatcher } from './components/MobileCtaWatcher';
@@ -14,6 +14,7 @@ import { JsonLd } from './components/JsonLd';
 export const dynamic = 'force-dynamic';
 
 const face = Instrument_Sans({ subsets: ['latin'], axes: ['wdth'], variable: '--font-body', display: 'swap' });
+const display = Anton({ subsets: ['latin'], weight: '400', variable: '--font-display', display: 'swap' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_BASE),
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="nl" className={face.variable}>
+    <html lang="nl" className={`${face.variable} ${display.variable}`}>
       <body className={DEMO_ENABLED && isConfigured ? 'has-demo' : undefined}>
         <JsonLd data={[
           { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${SITE_BASE}/#organisatie`, name: 'SchildersConnect', url: SITE_BASE, logo: `${SITE_BASE}/icon.svg`, areaServed: 'NL', description: 'Platform dat particulieren, bedrijven en VvE’s in contact brengt met gescreende schilders in heel Nederland.' },

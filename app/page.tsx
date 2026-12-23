@@ -9,6 +9,8 @@ import { Flash } from './components/Flash';
 import { Photo } from './components/Photo';
 import { Parallax } from './components/Parallax';
 import { HeroSearch } from './components/HeroSearch';
+import { BoxLink } from './components/BoxLink';
+import { Ticker } from './components/Ticker';
 
 export const dynamic = 'force-dynamic';
 
@@ -33,14 +35,16 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
         </div>
       )}
 
-      <section className="c-wrap">
-        <div className="c-hero">
-          <span className="tape c-hero-tape">Kosteloos voor opdrachtgevers</span>
-          <div className="c-hero-copy">
-            <h1 className="c-title">Strak geschilderd, zonder zoekwerk.</h1>
-            <p className="c-lead">Gescreende schilders uit de buurt reageren, en jij kiest wie je spreekt.</p>
+      <section className="m-hero">
+        <div className="m-wrap m-hero-grid">
+          <div className="m-hero-head">
+            <span className="tape">Kosteloos voor opdrachtgevers</span>
+            <h1 className="m-display">Strak geschilderd. Zonder zoekwerk.</h1>
+          </div>
+          <div className="m-hero-side">
+            <p className="m-lead">Plaats je klus in twee minuten. Gescreende schilders uit de buurt reageren met een prijsindicatie, en jij kiest wie je spreekt.</p>
             <HeroSearch />
-            <div className="c-popular">
+            <div className="c-popular m-popular">
               <span>Populair</span>
               <div className="c-popular-list">
                 {POPULAR.map((t) => (
@@ -49,17 +53,24 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
               </div>
             </div>
           </div>
-          <div className="c-hero-visual">
-            <Parallax strength={8}>
-              <Photo name="hero" alt="Schilder aan het werk aan een gevel" className="c-hero-photo" priority />
-            </Parallax>
-            <div className="c-note" aria-label="Voorbeeld van een reactie">
-              <span className="c-note-tag">Voorbeeld van een reactie</span>
-              <strong>Van Dijk Schilderwerken</strong>
-              <span>Over twee weken beschikbaar, drie dagen werk. Prijsindicatie € 1.650 incl. btw.</span>
-            </div>
-          </div>
         </div>
+        <div className="m-wrap m-hero-media">
+          <Parallax strength={6}>
+            <div className="notch">
+              <Photo name="hero" alt="Schilder aan het werk aan een gevel" className="m-hero-photo" priority />
+              <div className="notch-corner m-hero-note" aria-label="Voorbeeld van een reactie">
+                <span className="c-note-tag">Voorbeeld van een reactie</span>
+                <strong>Van Dijk Schilderwerken</strong>
+                <span>Over twee weken beschikbaar. Prijsindicatie € 1.650 incl. btw.</span>
+              </div>
+            </div>
+          </Parallax>
+        </div>
+      </section>
+
+      <Ticker items={types.map((t) => { const g = costGuideForType(t); return { label: nice(t), href: g ? `/kosten/${g.slug}` : `/klus-plaatsen?soort=${encodeURIComponent(t)}` }; })} />
+
+      <section className="m-wrap m-trust-wrap">
         <ul className="c-trust">
           <li><Icon name="shield" size={20} />Gecontroleerd op KvK en verzekering</li>
           <li><Icon name="user" size={20} />Alleen jouw gekozen schilder krijgt je gegevens</li>
@@ -68,22 +79,35 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
         </ul>
       </section>
 
-      <section className="c-wrap c-section" id="klussen">
-        <div className="c-head">
-          <h2 className="c-h2">Populaire klussen</h2>
+      <section className="m-wrap m-section" id="hoe-werkt-het">
+        <div className="m-panel">
+          <div className="m-panel-head">
+            <h2 className="m-display m-display-md">Zo werkt het</h2>
+            <p>Drie stappen, en jij houdt de regie. Kiezen is gratis en verplicht je tot niets.</p>
+          </div>
+          <ol className="m-steps">
+            <li><span className="m-num" aria-hidden="true">1</span><h3>Beschrijf je klus</h3><p>Soort werk, maten en eventueel foto’s. Je naam en nummer blijven afgeschermd.</p></li>
+            <li><span className="m-num" aria-hidden="true">2</span><h3>Vergelijk de reacties</h3><p>Schilders uit de buurt sturen een bericht en een prijsindicatie, rustig naast elkaar.</p></li>
+            <li><span className="m-num" aria-hidden="true">3</span><h3>Kies je schilder</h3><p>Alleen hij krijgt je gegevens. Hij bevestigt binnen 48 uur en neemt contact op.</p></li>
+          </ol>
+          <BoxLink href="/klus-plaatsen">Plaats je klus gratis</BoxLink>
+        </div>
+      </section>
+
+      <section className="m-wrap m-section" id="klussen">
+        <div className="m-head">
+          <h2 className="m-display m-display-md">Wat wil je laten schilderen?</h2>
           <Link href="/kosten" className="link-arrow">Alle prijzen</Link>
         </div>
-        <ul className="c-jobs">
+        <ul className="m-jobs">
           {types.map((t) => {
             const guide = costGuideForType(t);
             return (
               <li key={t}>
-                <Link href={guide ? `/kosten/${guide.slug}` : `/klus-plaatsen?soort=${encodeURIComponent(t)}`} className="c-job">
-                  <Photo name={slugFor(t)} alt={nice(t)} className="c-job-photo" />
-                  <span className="c-job-text">
-                    <strong>{nice(t)}</strong>
-                    <span>{priceRange(t)} per m²</span>
-                  </span>
+                <Link href={guide ? `/kosten/${guide.slug}` : `/klus-plaatsen?soort=${encodeURIComponent(t)}`} className="m-job notch">
+                  <Photo name={slugFor(t)} alt={nice(t)} className="m-job-photo" />
+                  <span className="notch-corner m-job-price">{priceRange(t)}<small> per m²</small></span>
+                  <span className="m-job-name">{nice(t)}</span>
                 </Link>
               </li>
             );
@@ -92,42 +116,24 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
         <p className="c-small">Indicaties per m², inclusief materiaal en btw. De echte prijs hoor je van de schilder.</p>
       </section>
 
-      <section className="c-wrap c-section" id="hoe-werkt-het">
-        <h2 className="c-h2">Zo werkt het</h2>
-        <ol className="c-steps">
-          <li>
-            <span className="tape tape-soft">Stap 1</span>
-            <h3>Beschrijf je klus</h3>
-            <p>Soort werk, maten en eventueel foto’s. Je naam en nummer blijven afgeschermd.</p>
-          </li>
-          <li>
-            <span className="tape tape-soft tape-right">Stap 2</span>
-            <h3>Vergelijk de reacties</h3>
-            <p>Schilders uit de buurt sturen een bericht en een prijsindicatie, rustig naast elkaar.</p>
-          </li>
-          <li>
-            <span className="tape tape-soft">Stap 3</span>
-            <h3>Kies je schilder</h3>
-            <p>Alleen hij krijgt je gegevens. Hij bevestigt binnen 48 uur en neemt contact op.</p>
-          </li>
-        </ol>
-      </section>
-
-      <section className="c-wrap c-section" id="zakelijk">
-        <div className="c-split">
-          <Photo name="zakelijk" alt="Bedrijfspand dat geschilderd wordt" className="c-split-photo" />
-          <div className="c-split-copy">
-            <h2 className="c-h2">Bedrijfspand, VvE of complex?</h2>
+      <section className="m-wrap m-section" id="zakelijk">
+        <div className="m-split">
+          <div className="notch">
+            <Photo name="zakelijk" alt="Bedrijfspand dat geschilderd wordt" className="m-split-photo" />
+            <span className="notch-corner m-split-tag"><span className="tape tape-soft">Zakelijk</span></span>
+          </div>
+          <div className="m-split-copy">
+            <h2 className="m-display m-display-md">Bedrijfspand, VvE of complex?</h2>
             <p>Plaats een zakelijke opdracht en ontvang reacties van schildersbedrijven die gewend zijn aan grotere projecten en meerjarig onderhoud.</p>
-            <Link href={`/klus-plaatsen?soort=${encodeURIComponent('Zakelijk / bedrijfspand')}`} className="btn btn-lg">Zakelijke klus plaatsen</Link>
+            <BoxLink href={`/klus-plaatsen?soort=${encodeURIComponent('Zakelijk / bedrijfspand')}`}>Zakelijke klus plaatsen</BoxLink>
           </div>
         </div>
       </section>
 
-      <section className="c-wrap c-section">
+      <section className="m-wrap m-section">
         <div className="c-map">
           <div className="c-map-copy">
-            <h2 className="c-h2">Schilder in de buurt</h2>
+            <h2 className="m-display m-display-md">Schilder in de buurt</h2>
             <p>Van Groningen tot Maastricht: plaats je klus en schilders uit jouw regio reageren. Kies je stad op de kaart of je provincie hieronder.</p>
             <ul className="c-map-places">
               {PROVINCES.map((p) => <li key={p.slug}><Link href={`/schilders/${p.slug}`}>{p.name}</Link></li>)}
@@ -138,18 +144,17 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
         </div>
       </section>
 
-      <section className="c-wrap c-section" id="voor-schilders">
-        <div className="c-painter">
-          <span className="tape c-painter-tape">Voor schilders</span>
-          <div className="c-painter-copy">
-            <h2 className="c-h2">Gratis reageren, betalen per gekozen lead.</h2>
-            <p>Kiest een klant jou, dan betaal je {leadPriceText()}. Je deelt de klant met niemand tegelijk.</p>
-            <div className="c-actions">
-              <Link href="/registreren?rol=schilder" className="btn btn-light btn-lg">Aanmelden als schilder</Link>
-              <Link href="/voor-schilders" className="link-light">Zo werkt het</Link>
-            </div>
+      <section className="m-painter" id="voor-schilders">
+        <div className="m-wrap m-painter-grid">
+          <div>
+            <span className="tape">Voor schilders</span>
+            <h2 className="m-display">Gratis reageren. Betalen als je gekozen wordt.</h2>
           </div>
-          <Photo name="schilder" alt="Schilder met een verfroller" className="c-painter-photo" />
+          <div className="m-painter-side">
+            <p>Kiest een klant jou, dan betaal je {leadPriceText()}. Geen abonnement, geen credits. Je deelt de klant met niemand tegelijk.</p>
+            <BoxLink href="/registreren?rol=schilder" tone="light">Aanmelden als schilder</BoxLink>
+            <Link href="/voor-schilders" className="link-light">Zo werkt het voor schilders</Link>
+          </div>
         </div>
       </section>
 
