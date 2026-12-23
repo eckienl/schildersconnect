@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import { requireAdminSecondStep } from '@/lib/mfa';
 import { placeName } from '@/lib/sanitize';
 import { requireProfile } from '@/lib/session';
 import { db } from '@/lib/supabase/admin';
@@ -17,6 +18,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
     .eq('id', id)
     .maybeSingle();
   if (!p || !['paid', 'refunded'].includes(p.status) || (p.painter_id !== profile.id && profile.role !== 'admin')) notFound();
+  if (p.painter_id !== profile.id) await requireAdminSecondStep();
   const ex = p.price_eur / 100;
   const vat = Math.round(p.price_eur * VAT) / 100;
   const total = Math.round(p.price_eur * (1 + VAT)) / 100;

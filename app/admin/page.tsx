@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { requireAdminSecondStep } from '@/lib/mfa';
 import { placeName } from '@/lib/sanitize';
 import { redirect } from 'next/navigation';
 import { getSession } from '@/lib/session';
@@ -37,6 +38,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
   const { profile } = await getSession();
   if (!profile) redirect('/inloggen?next=/admin');
   if (profile.role !== 'admin') redirect('/');
+  await requireAdminSecondStep(sp.tab ? `/admin?tab=${sp.tab}` : '/admin');
   const tab = ['schilders', 'klussen', 'aankopen', 'matches', 'beveiliging'].includes(sp.tab ?? '') ? sp.tab : 'schilders';
   const shown = typeof sp.toon === 'string' ? sp.toon.slice(0, 64) : '';
   if (shown) await logDataView(profile, `beheer: contactgegevens bekeken (${tab}, ${shown})`);
@@ -192,6 +194,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
       admin_inlog: ['Inlog beheer', 'badge-orange'], inlog: ['Inlog', ''], inlog_mislukt: ['Mislukte inlog', 'badge-yellow'],
       gegevens_bekeken: ['Gegevens bekeken', ''], alarm: ['Alarm', 'badge-red'],
       contact_geblokkeerd: ['Contactgegevens geweigerd', 'badge-yellow'],
+      tweestaps_ok: ['Tweestaps bevestigd', ''], tweestaps_mislukt: ['Tweestaps mislukt', 'badge-yellow'],
     };
     content = (
       <>

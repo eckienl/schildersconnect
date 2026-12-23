@@ -1231,3 +1231,8 @@ main:has(.m-painter) + .footer, main:has(.m-painter) ~ .footer { margin-top: 0; 
 .resp-msg { margin: 0; white-space: pre-wrap; color: var(--ink); line-height: 1.55; max-width: 70ch; }
 .resp-card .badge { justify-content: flex-start; text-align: left; margin: 0; }
 @media (max-width: 600px) { .resp-top { grid-template-columns: auto minmax(0, 1fr); } .resp-price { grid-column: 1 / -1; text-align: left; } }
+/* Two-step verification */
+.tw-steps { margin: 0; padding-left: 1.2em; display: grid; gap: var(--space-2); color: var(--ink); }
+.tw-qr { display: grid; justify-items: center; gap: var(--space-3); padding: var(--space-4); background: var(--white); border-radius: var(--radius); border: 1px solid var(--line); }
+.tw-qr code { word-break: break-all; font-size: 0.85rem; }
+.tw-code { font-size: 1.6rem !important; letter-spacing: 0.3em; text-align: center; font-variant-numeric: tabular-nums; }

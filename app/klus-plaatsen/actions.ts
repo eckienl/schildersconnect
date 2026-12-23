@@ -1,5 +1,6 @@
 'use server';
 
+import { requireAdminSecondStep } from '@/lib/mfa';
 import { findContact, contactRefusal } from '@/lib/contactGuard';
 import { logContactAttempt } from '@/lib/security';
 import { passwordProblem } from '@/lib/password';
@@ -126,6 +127,7 @@ export async function updateJob(jobId: string, fd: FormData): Promise<Result> {
   if (!profile) return { error: 'Je sessie is verlopen. Log opnieuw in.' };
   const client = db();
   const { data: job } = await client.from('jobs').select('*').eq('id', jobId).maybeSingle();
+  if (job && job.customer_id !== profile.id) await requireAdminSecondStep();
   if (!job || (job.customer_id !== profile.id && profile.role !== 'admin')) return { error: 'Deze opdracht kun je niet bewerken.' };
   if (job.status !== 'open') return { error: 'Een gesloten opdracht kun je niet meer bewerken.' };
 

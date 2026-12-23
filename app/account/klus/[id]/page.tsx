@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { requireAdminSecondStep } from '@/lib/mfa';
 import { placeName } from '@/lib/sanitize';
 import { notFound } from 'next/navigation';
 import { requireProfile } from '@/lib/session';
@@ -25,6 +26,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   await expireUnpaidLeads();
   const { data: job } = await client.from('jobs').select('*').eq('id', id).maybeSingle();
   if (!job || (job.customer_id !== profile.id && profile.role !== 'admin') || (job.customer_deleted_at && profile.role !== 'admin')) notFound();
+  if (job.customer_id !== profile.id) await requireAdminSecondStep(`/account/klus/${id}`);
 
   const { data: responses } = await client
     .from('responses')

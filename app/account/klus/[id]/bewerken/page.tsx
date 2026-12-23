@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { requireAdminSecondStep } from '@/lib/mfa';
 import { signedPhotos } from '@/lib/photos';
 import { notFound } from 'next/navigation';
 import { requireProfile } from '@/lib/session';
@@ -17,6 +18,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   const client = db();
   const { data: job } = await client.from('jobs').select('*').eq('id', id).maybeSingle();
   if (!job || (job.customer_id !== profile.id && profile.role !== 'admin')) notFound();
+  if (job.customer_id !== profile.id) await requireAdminSecondStep();
   const { count } = await client.from('responses').select('id', { count: 'exact', head: true }).eq('job_id', id).eq('status', 'chosen');
   const b = budgetIdFor(job.estimate_low, job.estimate_high);
   return (

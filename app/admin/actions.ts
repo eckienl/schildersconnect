@@ -1,6 +1,7 @@
 'use server';
 
 import { redirect } from 'next/navigation';
+import { requireAdminSecondStep } from '@/lib/mfa';
 import { db } from '@/lib/supabase/admin';
 import { getSession } from '@/lib/session';
 import { clean } from '@/lib/sanitize';
@@ -19,6 +20,7 @@ async function painterContact(id: string) {
 async function requireAdmin() {
   const { profile } = await getSession();
   if (!profile || profile.role !== 'admin') redirect('/');
+  await requireAdminSecondStep();
 }
 
 export async function approvePainter(formData: FormData) {
