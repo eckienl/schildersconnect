@@ -40,7 +40,7 @@ export function Logo({ tagline = true, ink }: { tagline?: boolean; ink?: string 
   return (
     <Link href="/" className="logo" aria-label="SchildersConnect, naar de homepage">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="logo-img" src={light ? '/img/sc-logo.png' : '/img/sc-logo-wit.png'} width={900} height={181} alt="SchildersConnect" />
+      <img className="logo-img" src={light ? '/img/sc-logo.png?v=2' : '/img/sc-logo-wit.png?v=2'} width={900} height={181} alt="SchildersConnect" />
     </Link>
   );
 }
