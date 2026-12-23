@@ -1299,3 +1299,12 @@ main:has(.m-painter) + .footer, main:has(.m-painter) ~ .footer { margin-top: 0; 
 .nl-city:not(.major) text { font-size: 14px; }
 .nl-city:hover text, .nl-city:focus-visible text { font-size: 17px; }
 @media (max-width: 560px) { .nl-city text { font-size: 17px; } }
+/* Map on a navy panel: lighter navy country, orange places, names in the headline face without outlines */
+.m-map-panel { background: var(--navy); border-radius: var(--radius-lg); padding: var(--space-6) var(--space-5); display: grid; justify-items: center; min-width: 0; }
+.m-map-panel .nl-map { max-width: 500px; justify-self: center; }
+.m-map-panel .nl-land { fill: #1b3a6b; }
+.m-map-panel .nl-water { fill: var(--navy); }
+.m-map-panel .nl-dot { stroke: var(--navy); }
+.m-map-panel .nl-city text, .m-map-panel .nl-city:not(.major) text { fill: var(--white); stroke: none; paint-order: normal; font-family: var(--face-display); font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em; font-size: 17px; }
+.m-map-panel .nl-city:not(.major) text { font-size: 15px; }
+.m-map-panel .nl-city:hover text, .m-map-panel .nl-city:focus-visible text { fill: var(--orange); font-size: 19px; }

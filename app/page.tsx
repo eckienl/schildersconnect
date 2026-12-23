@@ -140,7 +140,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
             </ul>
             <Link href="/schilders" className="link-arrow">Alle plaatsen</Link>
           </div>
-          <NlMap />
+          <div className="m-map-panel"><NlMap /></div>
         </div>
       </section>
 
