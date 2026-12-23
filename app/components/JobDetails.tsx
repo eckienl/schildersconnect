@@ -1,3 +1,4 @@
+import { maskContact } from '@/lib/contactGuard';
 import { shortPostcode } from '@/lib/sanitize';
 import { budgetLabel } from '@/lib/budget';
 import { signedPhotos } from '@/lib/photos';
@@ -17,7 +18,7 @@ export async function JobDetails({ job, showFullPostcode = false }: { job: any; 
         <dt>Budget</dt><dd>{budgetLabel(job).replace(/^Budget: /, '')}</dd>
         <dt>Locatie</dt><dd>{showFullPostcode ? job.postcode : `${shortPostcode(job.postcode)}..`} {job.city}</dd>
       </dl>
-      {job.description && <p style={{ whiteSpace: 'pre-wrap', margin: 0 }}>{job.description}</p>}
+      {job.description && <p style={{ whiteSpace: 'pre-wrap', margin: 0 }}>{maskContact(job.description)}</p>}
       {photos.length > 0 && (
         <div className="photos">
           {photos.map((p) => (

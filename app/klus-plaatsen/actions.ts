@@ -1,5 +1,7 @@
 'use server';
 
+import { findContact, contactRefusal } from '@/lib/contactGuard';
+import { logContactAttempt } from '@/lib/security';
 import { passwordProblem } from '@/lib/password';
 import { headers } from 'next/headers';
 import { deletePhotos } from '@/lib/photos';
@@ -13,7 +15,7 @@ import { JOB_TYPES } from '@/lib/config';
 
 type Result = { error?: string };
 
-function parseJob(fd: FormData): { error?: string; row?: Record<string, any> } {
+function parseJob(fd: FormData): { error?: string; row?: Record<string, any>; contact?: { kinds: string[]; text: string } } {
   const location = clean(fd.get('location_type'), 10);
   const job_type = clean(fd.get('job_type'), 60);
   const m2 = Math.round(Number(fd.get('surface_m2')));
@@ -24,6 +26,11 @@ function parseJob(fd: FormData): { error?: string; row?: Record<string, any> } {
   if (!['binnen', 'buiten', 'beide'].includes(location)) return { error: 'Kies of het binnen- of buitenwerk is.' };
   if (!m2 || m2 < 1 || m2 > 20000) return { error: 'Vul een geldig aantal m² in.' };
   if (!title) return { error: 'Geef je opdracht een korte titel.' };
+  {
+    const text = `${title} / ${clean(fd.get('description'), 3000)} / ${clean(fd.get('substrate'), 60)}`;
+    const hits = findContact(text);
+    if (hits.length) return { error: contactRefusal(hits, 'klant'), contact: { kinds: hits.map((h) => h.kind), text } };
+  }
   if (!/^\d{4}[A-Z]{2}$/.test(postcode)) return { error: 'Vul een geldige postcode in, bijvoorbeeld 3991 AB.' };
   if (!city) return { error: 'Vul je woonplaats in.' };
   const b = resolveBudget(clean(fd.get('budget'), 20), Math.round(Number(fd.get('own_amount')) || 0));
@@ -73,9 +80,10 @@ async function siteUrl() {
 
 export async function createJob(fd: FormData): Promise<Result> {
   const parsed = parseJob(fd);
+  const { profile } = await getSession();
+  if (parsed.contact) await logContactAttempt({ id: profile?.id, email: profile?.email ?? clean(fd.get('email'), 200), role: profile?.role ?? 'nieuwe klant' }, 'nieuwe klus', parsed.contact.kinds, parsed.contact.text);
   if (parsed.error) return { error: parsed.error };
 
-  const { profile } = await getSession();
   let customerId = profile?.id;
   let loggedIn = Boolean(profile);
   if (profile?.role === 'schilder') return { error: 'Met een schildersaccount kun je geen opdracht plaatsen.' };
@@ -122,6 +130,7 @@ export async function updateJob(jobId: string, fd: FormData): Promise<Result> {
   if (job.status !== 'open') return { error: 'Een gesloten opdracht kun je niet meer bewerken.' };
 
   const parsed = parseJob(fd);
+  if (parsed.contact) await logContactAttempt({ id: profile.id, email: profile.email, role: profile.role }, `klus ${jobId} bewerken`, parsed.contact.kinds, parsed.contact.text);
   if (parsed.error) return { error: parsed.error };
   const row = parsed.row!;
 

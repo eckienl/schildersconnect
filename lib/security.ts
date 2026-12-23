@@ -100,3 +100,17 @@ export async function logDataView(who: Who, detail: string) {
     await raiseAlarm(who, `Ongewoon veel contactgegevens bekeken: meer dan ${VIEW_ALARM_PER_HOUR} keer binnen een uur.`);
   }
 }
+
+/** Days and count after which repeated contact-sharing attempts raise an alarm to the admin. */
+const CONTACT_ALARM = { days: 7, attempts: 3 };
+
+/**
+ * Someone tried to put contact details in text the other side sees before a match. The text was refused;
+ * this records what was tried (for the admin's review) and alarms the admin on repeated attempts.
+ */
+export async function logContactAttempt(who: Who & { role?: string }, where: string, kinds: string[], text: string) {
+  const excerpt = text.replace(/\s+/g, ' ').slice(0, 300);
+  await insert(who, 'contact_geblokkeerd', `${where} (${who.role ?? 'onbekend'}): ${kinds.join(', ')} | "${excerpt}"`);
+  const n = await recentCount(who.id ? { user_id: who.id } : { email: (who.email ?? '').toLowerCase() }, ['contact_geblokkeerd'], CONTACT_ALARM.days * 24 * 60);
+  if (n >= CONTACT_ALARM.attempts) await raiseAlarm(who, `${n} keer geprobeerd contactgegevens te delen in ${CONTACT_ALARM.days} dagen (laatste: ${where}). Bekijk het account en blokkeer het als het opzet is.`);
+}

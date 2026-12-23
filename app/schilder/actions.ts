@@ -3,7 +3,9 @@
 import { redirect } from 'next/navigation';
 import { db } from '@/lib/supabase/admin';
 import { getSession } from '@/lib/session';
-import { clean, stripContact } from '@/lib/sanitize';
+import { clean } from '@/lib/sanitize';
+import { findContact, contactRefusal } from '@/lib/contactGuard';
+import { logContactAttempt } from '@/lib/security';
 import { MAX_RESPONSES_PER_JOB, SPECIALTIES } from '@/lib/config';
 import { startLeadPayment } from '@/lib/leads';
 import { ADMIN_EMAIL, sendMail } from '@/lib/mail';
@@ -19,6 +21,14 @@ async function requirePainterProfile() {
 export async function savePainter(_prev: { error?: string }, formData: FormData): Promise<{ error?: string }> {
   const { profile, painter } = await requirePainterProfile();
   const company_name = clean(formData.get('company_name'), 120);
+  {
+    const desc = clean(formData.get('description'), 2000);
+    const hits = [...findContact(company_name), ...findContact(desc)];
+    if (hits.length) {
+      await logContactAttempt({ id: profile.id, email: profile.email, role: profile.role }, 'bedrijfsprofiel', hits.map((h) => h.kind), `${company_name} / ${desc}`);
+      return { error: contactRefusal(hits, 'schilder') + ' Je website kun je wel apart invullen; die ziet een klant pas na de keuze.' };
+    }
+  }
   const kvk = clean(formData.get('kvk'), 12).replace(/\s/g, '');
   const postcode = clean(formData.get('postcode'), 10).toUpperCase();
   const city = clean(formData.get('city'), 60);
@@ -60,7 +70,7 @@ export async function savePainter(_prev: { error?: string }, formData: FormData)
 }
 
 export async function respond(formData: FormData) {
-  const { painter } = await requirePainterProfile();
+  const { profile, painter } = await requirePainterProfile();
   const jobId = clean(formData.get('job_id'), 64);
   if (!painter || painter.status !== 'approved') redirect('/schilder');
   const client = db();
@@ -74,8 +84,13 @@ export async function respond(formData: FormData) {
   const { count } = await client.from('responses').select('id', { count: 'exact', head: true }).eq('job_id', jobId);
   if ((count ?? 0) >= MAX_RESPONSES_PER_JOB) redirect(`/schilder/klus/${jobId}?m=vol`);
 
-  const message = stripContact(clean(formData.get('message'), 1500));
-  const price_indication = stripContact(clean(formData.get('price_indication'), 60));
+  const message = clean(formData.get('message'), 1500);
+  const price_indication = clean(formData.get('price_indication'), 60);
+  const hits = [...findContact(message), ...findContact(price_indication)];
+  if (hits.length) {
+    await logContactAttempt({ id: profile.id, email: profile.email, role: profile.role }, `reactie op klus ${jobId}`, hits.map((h) => h.kind), `${message} / ${price_indication}`);
+    redirect(`/schilder/klus/${jobId}?m=${encodeURIComponent(contactRefusal(hits, 'schilder'))}`);
+  }
   if (message.length < 20) redirect(`/schilder/klus/${jobId}?m=${encodeURIComponent('Schrijf een bericht van minimaal 20 tekens.')}`);
 
   const { error } = await client.from('responses').insert({ job_id: jobId, painter_id: painter.id, message, price_indication });

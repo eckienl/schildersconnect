@@ -31,7 +31,7 @@ function mask(v: string, kind: 'email' | 'phone') {
   return `${digits.slice(0, 3)} •••• ${digits.slice(-2)}`;
 }
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ tab?: string; m?: string; toon?: string }> }) {
+export default async function Page({ searchParams }: { searchParams: Promise<{ tab?: string; m?: string; toon?: string; soort?: string }> }) {
   const sp = await searchParams;
   const { profile } = await getSession();
   if (!profile) redirect('/inloggen?next=/admin');
@@ -183,10 +183,14 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
   }
 
   if (tab === 'beveiliging') {
-    const { data } = await client.from('security_log').select('*').order('at', { ascending: false }).limit(150);
+    const onlyContact = sp.soort === 'contact';
+    let q = client.from('security_log').select('*').order('at', { ascending: false }).limit(150);
+    if (onlyContact) q = q.eq('action', 'contact_geblokkeerd');
+    const { data } = await q;
     const label: Record<string, [string, string]> = {
       admin_inlog: ['Inlog beheer', 'badge-orange'], inlog: ['Inlog', ''], inlog_mislukt: ['Mislukte inlog', 'badge-yellow'],
       gegevens_bekeken: ['Gegevens bekeken', ''], alarm: ['Alarm', 'badge-red'],
+      contact_geblokkeerd: ['Contactgegevens geweigerd', 'badge-yellow'],
     };
     content = (
       <>
@@ -194,6 +198,11 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
           Alle inlogs, mislukte inlogpogingen en momenten waarop iemand contactgegevens bekeek. Bij elke inlog op het beheer krijg je een mail.
           Een alarm komt bij meer dan 8 mislukte inlogs binnen een uur, of als één account meer dan 40 keer per uur gegevens bekijkt.
           Herken je iets niet? Blokkeer het account in Supabase en volg het datalekprotocol.
+        </p>
+        <p className="small muted">
+          Probeert iemand vóór de keuze een telefoonnummer, e-mailadres, link of app te delen, dan weigert de site de tekst en staat de poging
+          hier als &ldquo;Contactgegevens geweigerd&rdquo;, met wat er geprobeerd werd. Bij 3 pogingen binnen 7 dagen krijg je een alarm.{' '}
+          {onlyContact ? <Link href="/admin?tab=beveiliging">Toon alles</Link> : <Link href="/admin?tab=beveiliging&soort=contact">Toon alleen contactpogingen</Link>}
         </p>
         {!data || data.length === 0 ? <div className="empty">Nog niets gelogd.</div> : (
           <table className="table">
