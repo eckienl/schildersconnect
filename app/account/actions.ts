@@ -9,7 +9,7 @@ import { siteUrl } from '@/lib/site';
 import { deletePhotos } from '@/lib/photos';
 import { findContact, contactRefusal } from '@/lib/contactGuard';
 import { logContactAttempt } from '@/lib/security';
-import { LEAD_PRICE_CENTS, PAY_WINDOW_HOURS, leadPriceText } from '@/lib/config';
+import { LEAD_PRICE_CENTS, PAY_WINDOW_HOURS, leadPriceText, MAX_CHOSEN_PER_JOB } from '@/lib/config';
 
 export async function chooseResponse(formData: FormData) {
   const { profile } = await getSession();
@@ -21,9 +21,7 @@ export async function chooseResponse(formData: FormData) {
   if (code === 'ok') {
     const { data: r } = await db().from('responses').select('painters(company_name, profiles(email)), jobs(title, city)').eq('id', responseId).maybeSingle();
     const x: any = r;
-    const { count: earlier } = await db().from('responses').select('id', { count: 'exact', head: true }).eq('job_id', jobId).eq('status', 'chosen');
-    const second = (earlier ?? 0) > 0
-      ? '<p>Goed om te weten: de klant had eerder contact met een andere schilder en kiest nu voor jou.</p>' : '';
+    const second = `<p>Goed om te weten: een klant kan per klus maximaal ${MAX_CHOSEN_PER_JOB} schilders kiezen om offertes te vergelijken. Meer worden het nooit.</p>`;
     await sendMail(x?.painters?.profiles?.email, `Je bent gekozen voor "${x?.jobs?.title}"`, 'De klant kiest jou!',
       `<p>De klant van "${x?.jobs?.title}" in ${x?.jobs?.city} wil met <strong>${x?.painters?.company_name}</strong> in contact komen.</p>
        <p>Bevestig binnen ${PAY_WINDOW_HOURS} uur door de lead te betalen: ${leadPriceText()}, via iDEAL. Direct daarna zie je naam, telefoonnummer, e-mail en adres van de klant. Betaal je niet op tijd, dan vervalt de keuze en kan de klant iemand anders kiezen.</p>${second}`,

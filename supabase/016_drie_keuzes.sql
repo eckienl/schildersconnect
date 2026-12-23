@@ -1,0 +1,4 @@
+-- Applied via Supabase MCP (migration 016_drie_keuzes): a customer may choose up to 3 painters per job,
+-- at the same time. Up to 8 active reactions per job (declined or refunded ones free a place).
+-- job_is_full(job): 3 chosen/awaiting, or 8 active reactions. painter_available_jobs/count skip full jobs.
+-- select_response: no "one at a time" wait any more; maximum_bereikt at 3.

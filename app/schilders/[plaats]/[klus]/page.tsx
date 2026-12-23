@@ -54,7 +54,7 @@ export default async function Page({ params }: { params: Promise<{ plaats: strin
           </div>
           <div className="h-note">
             <h3><Icon name="shield" size={20} />Veilig en vrijblijvend</h3>
-            <p>Alle schilders zijn gecontroleerd op KvK-inschrijving en verzekering. Opdrachtgevers betalen niets, en alleen de schilder die jij kiest krijgt je contactgegevens.</p>
+            <p>Alle schilders zijn gecontroleerd op KvK-inschrijving en verzekering. Opdrachtgevers betalen niets, en alleen de schilders die jij kiest krijgen je contactgegevens.</p>
           </div>
         </div>
       </section>

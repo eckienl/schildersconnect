@@ -4,7 +4,7 @@
  * A customer chooses one painter at a time. If it doesn't work out after that painter has paid, the customer
  * may choose one other painter: at most this many paid leads per job, never two at once (enforced in select_response).
  */
-export const MAX_CHOSEN_PER_JOB = 2;
+export const MAX_CHOSEN_PER_JOB = 3;
 /** Painters can react for free, up to this many reactions per job. */
 export const MAX_RESPONSES_PER_JOB = 8;
 export const VAT = 0.21;

@@ -254,7 +254,7 @@ export function JobWizard({ loggedIn, defaults = {}, budgetLocked = false }: { l
             <div className="field">
               <label htmlFor="description">Omschrijving</label>
               <textarea id="description" name="description" maxLength={3000} defaultValue={defaults.description} placeholder="Wat moet er gebeuren? Kleurwensen, bijzonderheden, bereikbaarheid…" />
-              <span className="hint">Zet hier geen telefoonnummer of e-mailadres in; die deel je pas met de schilder die jij kiest.</span>
+              <span className="hint">Zet hier geen telefoonnummer of e-mailadres in; die deel je pas met de schilders die jij kiest.</span>
             </div>
             {defaults.photos && defaults.photos.length > 0 && (
               <div className="field">
@@ -304,7 +304,7 @@ export function JobWizard({ loggedIn, defaults = {}, budgetLocked = false }: { l
             <div className="form">
               <p className="muted" style={{ margin: 0 }}>
                 We maken een gratis account voor je aan, zodat je reacties kunt bekijken en je opdracht kunt aanpassen. Je
-                gegevens gaan alleen naar de schilder die jij kiest.
+                gegevens gaan alleen naar de schilders die jij kiest.
               </p>
               <div className="field">
                 <label htmlFor="full_name">Je naam</label>
@@ -343,7 +343,7 @@ export function JobWizard({ loggedIn, defaults = {}, budgetLocked = false }: { l
           )}
         </div>
       </div>
-      {!edit && <p className="small muted center" style={{ marginTop: 12 }}>Gratis en vrijblijvend. Alleen de schilder die jij kiest krijgt je contactgegevens.</p>}
+      {!edit && <p className="small muted center" style={{ marginTop: 12 }}>Gratis en vrijblijvend. Alleen de schilders die jij kiest krijgen je contactgegevens.</p>}
     </form>
   );
 }

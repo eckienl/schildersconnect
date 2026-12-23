@@ -25,7 +25,7 @@ export function PlaceHero({ title, intro, cta, crumb, photo }: { title: React.Re
         <Link href={cta} className="btn btn-lg h-cta">Plaats je klus</Link>
         <ul className="h-trust">
           <li><Icon name="shield" size={18} />Schilders gecontroleerd op KvK en verzekering</li>
-          <li><Icon name="user" size={18} />Alleen de schilder die jij kiest krijgt je gegevens</li>
+          <li><Icon name="user" size={18} />Alleen de schilders die jij kiest krijgen je gegevens</li>
           <li><Icon name="check" size={18} />Kosteloos voor opdrachtgevers</li>
         </ul>
         </div>
@@ -40,7 +40,7 @@ export function HowItWorks() {
   const steps: [string, string][] = [
     ['Beschrijf je klus', 'Vertel in een paar stappen wat er geschilderd moet worden, met maten en foto’s.'],
     ['Vergelijk de reacties', 'Schilders uit de buurt reageren met een bericht en prijsindicatie. Je gegevens blijven afgeschermd.'],
-    ['Kies je schilder', 'Alleen de schilder die jij kiest krijgt je contactgegevens.'],
+    ['Kies je schilders', 'Alleen de schilders die jij kiest krijgen je contactgegevens.'],
   ];
   return (
     <ol className="c-steps">

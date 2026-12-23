@@ -62,7 +62,7 @@ export default async function Page() {
           </div>
           <div className="h-note">
             <h3><Icon name="shield" size={20} />Echte klanten, geen gedeelde leads</h3>
-            <p>De klant kiest één schilder tegelijk, dus je deelt de klant met niemand tegelijk. Klikt het niet, dan mag de klant daarna nog één andere schilder kiezen. Of je de opdracht krijgt, hangt af van jouw offerte en het gesprek met de klant; dat kunnen wij niet garanderen.</p>
+            <p>Een klant kiest maximaal 3 schilders per klus, zodat hij offertes kan vergelijken. Daarna sluit de klus: nooit meer dan 3 schilders per klus. Of je de opdracht krijgt, hangt af van jouw offerte en het gesprek met de klant; dat kunnen wij niet garanderen.</p>
           </div>
         </div>
       </section>

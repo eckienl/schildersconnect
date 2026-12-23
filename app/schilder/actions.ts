@@ -8,7 +8,7 @@ import { findContact, contactRefusal } from '@/lib/contactGuard';
 import { namesPainter } from '@/lib/identity';
 import { placeName as placeNameServer } from '@/lib/sanitize';
 import { logContactAttempt } from '@/lib/security';
-import { MAX_RESPONSES_PER_JOB, SPECIALTIES } from '@/lib/config';
+import { MAX_CHOSEN_PER_JOB, MAX_RESPONSES_PER_JOB, SPECIALTIES } from '@/lib/config';
 import { startLeadPayment } from '@/lib/leads';
 import { ADMIN_EMAIL, sendMail } from '@/lib/mail';
 import { siteUrl } from '@/lib/site';
@@ -81,9 +81,9 @@ export async function respond(formData: FormData) {
   if (!job || job.status !== 'open') redirect(`/schilder/klus/${jobId}?m=klus_gesloten`);
 
   const { count: taken } = await client.from('responses').select('id', { count: 'exact', head: true }).eq('job_id', jobId).in('status', ['awaiting_payment', 'chosen']);
-  if ((taken ?? 0) > 0) redirect(`/schilder/klus/${jobId}?m=al_vergeven`);
+  if ((taken ?? 0) >= MAX_CHOSEN_PER_JOB) redirect(`/schilder/klus/${jobId}?m=vol`);
 
-  const { count } = await client.from('responses').select('id', { count: 'exact', head: true }).eq('job_id', jobId).neq('status', 'declined');
+  const { count } = await client.from('responses').select('id', { count: 'exact', head: true }).eq('job_id', jobId).not('status', 'in', '(declined,refunded)');
   if ((count ?? 0) >= MAX_RESPONSES_PER_JOB) redirect(`/schilder/klus/${jobId}?m=vol`);
 
   const message = clean(formData.get('message'), 1500);

@@ -33,15 +33,12 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
   const nameOf = (r: any) => (r.status === 'chosen' ? r.painters?.company_name : anonName(letter.get(r.id) ?? 0, r.painters?.city));
   const who = (r: any) => ({ company_name: r.painters?.company_name, full_name: r.painters?.profiles?.full_name, website: r.painters?.website });
 
-  // Per job: can the customer choose now? Not while one painter is confirming, and at most two paid per job.
+  // Per job: can the customer choose now? Up to three painters per job, at the same time.
   const canChoose = new Map<string, boolean>();
-  const second = new Map<string, boolean>();
   for (const id of ids) {
     const rs = all.filter((r: any) => r.job_id === id);
-    const paid = rs.filter((r: any) => r.status === 'chosen').length;
-    const waiting = rs.some((r: any) => r.status === 'awaiting_payment');
-    canChoose.set(id, jobById.get(id)?.status === 'open' && !waiting && paid < MAX_CHOSEN_PER_JOB);
-    second.set(id, paid === 1);
+    const taken = rs.filter((r: any) => r.status === 'chosen' || r.status === 'awaiting_payment').length;
+    canChoose.set(id, jobById.get(id)?.status === 'open' && taken < MAX_CHOSEN_PER_JOB);
   }
 
   // Seen here counts as seen: the "new" counter in the menu goes down.
@@ -88,7 +85,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
                             <input type="hidden" name="response_id" value={r.id} />
                             <input type="hidden" name="job_id" value={r.job_id} />
                             <input type="hidden" name="back" value="reacties" />
-                            <button className={second.get(r.job_id) ? 'btn btn-ghost' : 'btn'}>{second.get(r.job_id) ? 'Kies als tweede schilder' : 'Kies deze schilder'}</button>
+                            <button className="btn">Kies deze schilder</button>
                           </form>
                           <details className="confirm">
                             <summary>Niet geïnteresseerd</summary>

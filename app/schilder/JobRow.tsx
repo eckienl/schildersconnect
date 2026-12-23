@@ -25,7 +25,7 @@ export function JobRow({ job: j }: { job: any }) {
       <div className="job-row-side">
         <span className="job-row-budget">{budget}</span>
         <span className="job-row-budget-lbl">richtprijs klant</span>
-        <span className="job-row-count">{count === 0 ? 'Nog geen reacties, wees de eerste' : `${count} van ${MAX_RESPONSES_PER_JOB} reacties`}</span>
+        <span className="job-row-count">{count === 0 ? `Wees de eerste, nog ${MAX_RESPONSES_PER_JOB} plekken vrij` : `Nog ${Math.max(0, MAX_RESPONSES_PER_JOB - count)} van ${MAX_RESPONSES_PER_JOB} plekken vrij`}</span>
       </div>
       <span className="job-row-go" aria-hidden="true"><Icon name="arrow" size={20} /></span>
     </Link>

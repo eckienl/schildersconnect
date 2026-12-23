@@ -42,7 +42,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
             <h1 className="m-display">Strak geschilderd. Zonder zoekwerk.</h1>
           </div>
           <div className="m-hero-side">
-            <p className="m-lead">Plaats je klus in twee minuten. Gescreende schilders uit de buurt reageren met een prijsindicatie, en jij kiest wie je spreekt.</p>
+            <p className="m-lead">Plaats je klus in twee minuten. Gescreende schilders uit de buurt reageren met een prijsindicatie, en jij kiest er tot 3 voor een offerte.</p>
             <HeroSearch />
             <div className="c-popular m-popular">
               <span>Populair</span>
@@ -151,7 +151,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
             <h2 className="m-display">Gratis reageren. Betalen als je gekozen wordt.</h2>
           </div>
           <div className="m-painter-side">
-            <p>Kiest een klant jou, dan betaal je {leadPriceText()}. Geen abonnement, geen credits. Je deelt de klant met niemand tegelijk.</p>
+            <p>Kiest een klant jou, dan betaal je {leadPriceText()}. Geen abonnement, geen credits. Nooit meer dan 3 schilders per klus.</p>
             <BoxLink href="/registreren?rol=schilder" tone="light">Aanmelden als schilder</BoxLink>
             <Link href="/voor-schilders" className="link-light">Zo werkt het voor schilders</Link>
           </div>
