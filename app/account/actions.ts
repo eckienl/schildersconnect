@@ -6,6 +6,7 @@ import { getSession } from '@/lib/session';
 import { clean } from '@/lib/sanitize';
 import { sendMail } from '@/lib/mail';
 import { siteUrl } from '@/lib/site';
+import { deletePhotos } from '@/lib/photos';
 import { LEAD_PRICE_CENTS, PAY_WINDOW_HOURS, leadPriceText } from '@/lib/config';
 
 export async function chooseResponse(formData: FormData) {
@@ -35,4 +36,38 @@ export async function closeJob(formData: FormData) {
   const jobId = clean(formData.get('job_id'), 64);
   await db().from('jobs').update({ status: 'closed' }).eq('id', jobId).eq('customer_id', profile.id);
   redirect(`/account/klus/${jobId}?m=gesloten`);
+}
+
+/** The customer turns down a reaction before choosing. The painter hears it kindly and pays nothing; the place opens up for others. */
+export async function declineResponse(formData: FormData) {
+  const { profile } = await getSession();
+  if (!profile) redirect('/inloggen');
+  const responseId = clean(formData.get('response_id'), 64);
+  const jobId = clean(formData.get('job_id'), 64);
+  const { data, error } = await db().rpc('decline_response', { p_response: responseId, p_customer: profile.id });
+  const code = error ? 'fout' : String(data);
+  if (code === 'ok') {
+    const { data: r } = await db().from('responses').select('painters(company_name, profiles(email)), jobs(title, city)').eq('id', responseId).maybeSingle();
+    const x: any = r;
+    await sendMail(x?.painters?.profiles?.email, `Over je reactie op "${x?.jobs?.title}"`, 'De klant gaat verder met een ander',
+      `<p>De klant van "${x?.jobs?.title}" heeft laten weten niet verder te gaan met jouw reactie. Je hebt hiervoor niets betaald.</p><p>Bedankt voor je reactie. Er staan vast weer nieuwe opdrachten voor je klaar.</p>`,
+      { label: 'Bekijk opdrachten', url: `${await siteUrl()}/schilder/opdrachten` }).catch(() => null);
+  }
+  redirect(`/account/klus/${jobId}?m=${code === 'ok' ? 'afgewezen' : code}`);
+}
+
+/** The customer removes a job from their overview. It closes for painters; paid leads and invoices stay intact. */
+export async function deleteJob(formData: FormData) {
+  const { profile } = await getSession();
+  if (!profile) redirect('/inloggen');
+  const jobId = clean(formData.get('job_id'), 64);
+  const client = db();
+  const { data: job } = await client.from('jobs').select('id, customer_id, photos, responses(status)').eq('id', jobId).maybeSingle();
+  if (!job || job.customer_id !== profile.id) redirect('/account?m=fout');
+  const statuses = ((job as any).responses ?? []).map((r: any) => r.status);
+  if (statuses.includes('awaiting_payment')) redirect(`/account/klus/${jobId}?m=verwijderen_wacht`);
+  await client.from('jobs').update({ status: 'closed', customer_deleted_at: new Date().toISOString() }).eq('id', jobId).eq('customer_id', profile.id);
+  // Nobody has paid for this job: its photos are no longer needed.
+  if (!statuses.includes('chosen') && (job as any).photos?.length) await deletePhotos((job as any).photos).catch(() => null);
+  redirect('/account?m=verwijderd');
 }

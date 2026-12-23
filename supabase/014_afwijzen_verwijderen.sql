@@ -1,0 +1,2 @@
+-- Applied via Supabase MCP (migration 014_afwijzen_verwijderen): status 'declined' + declined_at,
+-- jobs.customer_deleted_at, decline_response(), available-jobs functions skip deleted jobs and declined reactions.

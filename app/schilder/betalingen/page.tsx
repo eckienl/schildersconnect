@@ -9,25 +9,33 @@ import { painterMenu } from '@/lib/menus';
 import { Flash } from '@/app/components/Flash';
 import { DashShell } from '@/app/components/DashShell';
 import { saveWeeklyLimit } from '../actions';
+import { PeriodFilter } from '@/app/components/PeriodFilter';
+import { parsePeriod, yearsSince } from '@/lib/period';
 
 export const dynamic = 'force-dynamic';
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ m?: string }> }) {
-  const { m } = await searchParams;
+export default async function Page({ searchParams }: { searchParams: Promise<{ m?: string; jaar?: string; maand?: string }> }) {
+  const sp = await searchParams;
+  const { m } = sp;
+  const period = parsePeriod(sp);
   const { painter } = await requireProfile('/schilder/betalingen', 'schilder');
   if (!painter || painter.status !== 'approved') redirect('/schilder');
   await expireUnpaidLeads();
   const client = db();
-  const [{ data: waiting }, { data: invoices }] = await Promise.all([
+  let invoiceQuery = client
+    .from('purchases')
+    .select('id, kind, bundle, credits, price_eur, invoice_number, paid_at, created_at, status, responses(jobs(title))')
+    .eq('painter_id', painter.id)
+    .in('status', ['paid', 'refunded'])
+    .order('paid_at', { ascending: false })
+    .limit(500);
+  if (period.from && period.to) invoiceQuery = invoiceQuery.gte('paid_at', period.from).lt('paid_at', period.to);
+  const [{ data: waiting }, { data: invoices }, { data: first }] = await Promise.all([
     client.from('responses').select('id, job_id, selected_at, jobs(title, city)').eq('painter_id', painter.id).eq('status', 'awaiting_payment').order('selected_at', { ascending: true }),
-    client
-      .from('purchases')
-      .select('id, kind, bundle, credits, price_eur, invoice_number, paid_at, created_at, status, responses(jobs(title))')
-      .eq('painter_id', painter.id)
-      .in('status', ['paid', 'refunded'])
-      .order('paid_at', { ascending: false })
-      .limit(100),
+    invoiceQuery,
+    client.from('purchases').select('paid_at').eq('painter_id', painter.id).in('status', ['paid', 'refunded']).not('paid_at', 'is', null).order('paid_at', { ascending: true }).limit(1),
   ]);
+  const periodTotal = (invoices ?? []).reduce((sum: number, p: any) => sum + (p.kind === 'credit' ? -Math.abs(p.price_eur) : p.price_eur), 0);
   const yearStart = new Date(new Date().getFullYear(), 0, 1).getTime();
   const thisYear = (invoices ?? []).filter((p: any) => new Date(p.paid_at).getTime() >= yearStart).reduce((sum: number, p: any) => sum + p.price_eur, 0);
   const leads = (invoices ?? []).filter((p: any) => p.kind === 'lead').length;
@@ -73,8 +81,14 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
         </div>
 
         <h2 style={{ fontSize: '1.2rem', marginTop: 16 }}>Facturen en creditnota&apos;s</h2>
+        {(first ?? []).length > 0 && (
+          <>
+            <PeriodFilter years={yearsSince(first?.[0]?.paid_at)} year={period.year} month={period.month} resetHref="/schilder/betalingen" />
+            {period.year && <p className="job-count">{period.label}: {(invoices ?? []).length} {(invoices ?? []).length === 1 ? 'document' : 'documenten'}, samen {eur(periodTotal / 100)} excl. btw</p>}
+          </>
+        )}
         {(invoices ?? []).length === 0 ? (
-          <div className="empty">Nog geen facturen. Je eerste factuur verschijnt hier zodra een klant jou kiest en je de lead betaalt.</div>
+          <div className="empty">{period.year ? `Geen facturen in ${period.label}.` : 'Nog geen facturen. Je eerste factuur verschijnt hier zodra een klant jou kiest en je de lead betaalt.'}</div>
         ) : (
           <div className="table-wrap">
             <table className="table">

@@ -10,7 +10,7 @@ export const dynamic = 'force-dynamic';
 export default async function Page() {
   const { profile } = await requireProfile('/account/reacties', 'particulier');
   const client = db();
-  const { data: jobs } = await client.from('jobs').select('id, title').eq('customer_id', profile.id).neq('status', 'removed');
+  const { data: jobs } = await client.from('jobs').select('id, title').eq('customer_id', profile.id).neq('status', 'removed').is('customer_deleted_at', null);
   const ids = (jobs ?? []).map((j: any) => j.id);
   const titles = new Map((jobs ?? []).map((j: any) => [j.id, j.title]));
   const { data: responses } = ids.length
@@ -34,7 +34,7 @@ export default async function Page() {
                   {r.price_indication && <span>Indicatie: {r.price_indication}</span>}
                 </div>
               </div>
-              {r.status === 'chosen' ? <span className="badge badge-green">Contact gedeeld</span> : r.status === 'awaiting_payment' ? <span className="badge badge-yellow">Gekozen, wacht op bevestiging</span> : r.status === 'refunded' || r.status === 'expired' ? <span className="badge">Vervallen</span> : !r.customer_seen_at ? <span className="badge badge-orange">Nieuw</span> : <span className="badge">Bekeken</span>}
+              {r.status === 'chosen' ? <span className="badge badge-green">Contact gedeeld</span> : r.status === 'awaiting_payment' ? <span className="badge badge-yellow">Gekozen, wacht op bevestiging</span> : r.status === 'declined' ? <span className="badge">Afgewezen</span> : r.status === 'refunded' || r.status === 'expired' ? <span className="badge">Vervallen</span> : !r.customer_seen_at ? <span className="badge badge-orange">Nieuw</span> : <span className="badge">Bekeken</span>}
             </Link>
           ))}
         </div>

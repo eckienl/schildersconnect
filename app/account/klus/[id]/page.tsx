@@ -13,7 +13,7 @@ import { MAX_CHOSEN_PER_JOB, PAY_WINDOW_HOURS } from '@/lib/config';
 import { expireUnpaidLeads } from '@/lib/leads';
 import { Flash } from '@/app/components/Flash';
 import { JobDetails } from '@/app/components/JobDetails';
-import { chooseResponse, closeJob } from '../../actions';
+import { chooseResponse, closeJob, declineResponse, deleteJob } from '../../actions';
 
 export const dynamic = 'force-dynamic';
 
@@ -24,7 +24,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const client = db();
   await expireUnpaidLeads();
   const { data: job } = await client.from('jobs').select('*').eq('id', id).maybeSingle();
-  if (!job || (job.customer_id !== profile.id && profile.role !== 'admin')) notFound();
+  if (!job || (job.customer_id !== profile.id && profile.role !== 'admin') || (job.customer_deleted_at && profile.role !== 'admin')) notFound();
 
   const { data: responses } = await client
     .from('responses')
@@ -58,9 +58,10 @@ export default async function Page({ params, searchParams }: { params: Promise<{
                 <input type="hidden" name="job_id" value={job.id} />
                 <button className="btn btn-ghost btn-sm">Opdracht sluiten</button>
               </form>
+              <DeleteJobButton jobId={job.id} />
             </div>
           ) : (
-            <span className="badge">Gesloten</span>
+            <div className="row"><span className="badge">Gesloten</span><DeleteJobButton jobId={job.id} /></div>
           )}
         </div>
 
@@ -128,18 +129,24 @@ export default async function Page({ params, searchParams }: { params: Promise<{
                       <strong>Gekozen.</strong> We hebben {p?.company_name} laten weten dat je met hem in contact wilt. Zodra hij bevestigt
                       (uiterlijk {deadline(r.selected_at)}), zien jullie hier elkaars contactgegevens en krijg je een mail.
                     </div>
+                  ) : r.status === 'declined' ? (
+                    <span className="badge">Afgewezen</span>
                   ) : r.status === 'refunded' ? (
                     <span className="badge">Niet meer beschikbaar</span>
                   ) : r.status === 'expired' && !canChoose ? (
                     <span className="badge">Niet bevestigd</span>
                   ) : canChoose ? (
-                    <form action={chooseResponse}>
-                      {r.status === 'expired' && <p className="small muted" style={{ marginTop: 0 }}>Deze schilder heeft eerder niet op tijd bevestigd. Je kunt hem opnieuw kiezen.</p>}
-                      <input type="hidden" name="response_id" value={r.id} />
-                      <input type="hidden" name="job_id" value={job.id} />
-                      <button className={secondChoice ? 'btn btn-ghost' : 'btn'}>{secondChoice ? 'Kies deze schilder als tweede' : 'Kies deze schilder'}</button>
-                    </form>
+                    <div className="resp-actions">
+                      <form action={chooseResponse}>
+                        {r.status === 'expired' && <p className="small muted" style={{ marginTop: 0 }}>Deze schilder heeft eerder niet op tijd bevestigd. Je kunt hem opnieuw kiezen.</p>}
+                        <input type="hidden" name="response_id" value={r.id} />
+                        <input type="hidden" name="job_id" value={job.id} />
+                        <button className={secondChoice ? 'btn btn-ghost' : 'btn'}>{secondChoice ? 'Kies deze schilder als tweede' : 'Kies deze schilder'}</button>
+                      </form>
+                      <DeclineButton responseId={r.id} jobId={job.id} />
+                    </div>
                   ) : null}
+                  {r.status === 'sent' && !canChoose && job.status === 'open' && <DeclineButton responseId={r.id} jobId={job.id} />}
                 </div>
               );
             })
@@ -160,4 +167,31 @@ export default async function Page({ params, searchParams }: { params: Promise<{
 function deadline(selectedAt: string | null) {
   const d = new Date(new Date(selectedAt ?? Date.now()).getTime() + PAY_WINDOW_HOURS * 3600 * 1000);
   return d.toLocaleString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Amsterdam' });
+}
+
+function DeclineButton({ responseId, jobId }: { responseId: string; jobId: string }) {
+  return (
+    <details className="confirm">
+      <summary>Niet geïnteresseerd</summary>
+      <form action={declineResponse} className="confirm-box">
+        <p className="small">De schilder krijgt een nette mail dat je niet verder gaat. Hij betaalt niets, en er komt een plek vrij voor een andere schilder.</p>
+        <input type="hidden" name="response_id" value={responseId} />
+        <input type="hidden" name="job_id" value={jobId} />
+        <button className="btn btn-ghost btn-sm">Ja, wijs deze reactie af</button>
+      </form>
+    </details>
+  );
+}
+
+function DeleteJobButton({ jobId }: { jobId: string }) {
+  return (
+    <details className="confirm">
+      <summary>Verwijderen</summary>
+      <form action={deleteJob} className="confirm-box">
+        <p className="small">De opdracht verdwijnt uit je overzicht en schilders kunnen er niet meer op reageren. Heb je al contact met een schilder, dan blijft dat gewoon bestaan.</p>
+        <input type="hidden" name="job_id" value={jobId} />
+        <button className="btn btn-ghost btn-sm">Ja, verwijder deze opdracht</button>
+      </form>
+    </details>
+  );
 }

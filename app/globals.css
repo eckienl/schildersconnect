@@ -1211,3 +1211,12 @@ main:has(.m-painter) + .footer, main:has(.m-painter) ~ .footer { margin-top: 0; 
   .dash .badge { text-align: left; }
 }
 @media (prefers-reduced-motion: reduce) { .dash .item, .dash a.item::after { transition: none; } }
+/* Confirm-before-acting: a quiet link that opens a small box */
+.confirm { display: inline-block; }
+.confirm > summary { list-style: none; cursor: pointer; font-size: 0.9rem; font-weight: 600; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; padding: var(--space-2) 0; min-height: 40px; display: inline-flex; align-items: center; }
+.confirm > summary::-webkit-details-marker { display: none; }
+.confirm > summary:hover { color: var(--red); }
+.confirm > summary:focus-visible { outline: 2px solid var(--orange-btn); outline-offset: 2px; }
+.confirm-box { margin-top: var(--space-2); padding: var(--space-4); border-radius: var(--radius); background: var(--bg); max-width: 380px; }
+.confirm-box p { margin: 0 0 var(--space-3); color: var(--muted); }
+.resp-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-3) var(--space-5); }

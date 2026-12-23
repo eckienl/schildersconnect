@@ -36,6 +36,8 @@ export default async function Page() {
                 <span className="badge badge-green">Contactgegevens beschikbaar</span>
               ) : r.status === 'refunded' ? (
                 <span className="badge">Terugbetaald</span>
+              ) : r.status === 'declined' ? (
+                <span className="badge">De klant gaat verder met een ander</span>
               ) : r.status === 'expired' ? (
                 <span className="badge">Niet op tijd bevestigd</span>
               ) : r.jobs?.status !== 'open' ? (

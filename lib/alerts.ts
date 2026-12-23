@@ -38,7 +38,7 @@ export async function alertsFor(view: 'klant' | 'schilder' | 'admin', userId: st
     }];
   }
   if (view === 'klant') {
-    const { data: jobs } = await client.from('jobs').select('id, title').eq('customer_id', userId).neq('status', 'removed');
+    const { data: jobs } = await client.from('jobs').select('id, title').eq('customer_id', userId).neq('status', 'removed').is('customer_deleted_at', null);
     const ids = (jobs ?? []).map((j: any) => j.id);
     if (!ids.length) return [];
     const { data } = await client.from('responses').select('job_id').in('job_id', ids).eq('status', 'sent').is('customer_seen_at', null);
@@ -65,7 +65,7 @@ export async function alertsFor(view: 'klant' | 'schilder' | 'admin', userId: st
 /** Count of reactions the customer has not opened yet, for the menu badge. */
 export async function unseenReactions(userId: string) {
   const client = db();
-  const { data: jobs } = await client.from('jobs').select('id').eq('customer_id', userId).neq('status', 'removed');
+  const { data: jobs } = await client.from('jobs').select('id').eq('customer_id', userId).neq('status', 'removed').is('customer_deleted_at', null);
   const ids = (jobs ?? []).map((j: any) => j.id);
   if (!ids.length) return 0;
   const { count } = await client.from('responses').select('id', { count: 'exact', head: true }).in('job_id', ids).eq('status', 'sent').is('customer_seen_at', null);

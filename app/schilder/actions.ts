@@ -81,7 +81,7 @@ export async function respond(formData: FormData) {
   const { count: taken } = await client.from('responses').select('id', { count: 'exact', head: true }).eq('job_id', jobId).in('status', ['awaiting_payment', 'chosen']);
   if ((taken ?? 0) > 0) redirect(`/schilder/klus/${jobId}?m=al_vergeven`);
 
-  const { count } = await client.from('responses').select('id', { count: 'exact', head: true }).eq('job_id', jobId);
+  const { count } = await client.from('responses').select('id', { count: 'exact', head: true }).eq('job_id', jobId).neq('status', 'declined');
   if ((count ?? 0) >= MAX_RESPONSES_PER_JOB) redirect(`/schilder/klus/${jobId}?m=vol`);
 
   const message = clean(formData.get('message'), 1500);

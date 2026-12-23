@@ -95,6 +95,9 @@ export default async function Page({ params, searchParams }: { params: Promise<{
             {mine.status === 'sent' && (
               <div className="alert alert-info">Wacht op de klant. Je betaalt alleen als de klant jou kiest: {leadPriceText()}.</div>
             )}
+            {mine.status === 'declined' && (
+              <div className="alert alert-info">De klant gaat niet verder met jouw reactie. Je hebt niets betaald. Bedankt voor je reactie.</div>
+            )}
             {mine.status === 'expired' && (
               <div className="alert alert-info">De klant had jou gekozen, maar je hebt niet binnen {PAY_WINDOW_HOURS} uur bevestigd. De klant kan je opnieuw kiezen.</div>
             )}
