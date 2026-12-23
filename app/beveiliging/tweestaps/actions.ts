@@ -5,6 +5,7 @@ import { createAuthClient } from '@/lib/supabase/server';
 import { getSession } from '@/lib/session';
 import { clean } from '@/lib/sanitize';
 import { db } from '@/lib/supabase/admin';
+import { logTwoStepFailure } from '@/lib/security';
 
 export type MfaState = { error?: string; factorId?: string; qr?: string; secret?: string };
 
@@ -43,7 +44,7 @@ export async function verifyCode(prev: MfaState, formData: FormData): Promise<Mf
   if (!factorId) return { error: 'Er is nog geen app ingesteld.' };
   const { error } = await supabase.auth.mfa.challengeAndVerify({ factorId, code });
   if (error) {
-    await log(profile.id, profile.email, 'tweestaps_mislukt', 'Verkeerde code bij beheer');
+    await logTwoStepFailure({ id: profile.id, email: profile.email });
     return { ...prev, error: 'Die code klopt niet of is verlopen. Probeer de nieuwste code uit je app.' };
   }
   await log(profile.id, profile.email, 'tweestaps_ok', formData.get('factor_id') ? 'App ingesteld en bevestigd' : 'Code bevestigd');

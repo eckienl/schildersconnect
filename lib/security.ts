@@ -8,6 +8,20 @@ import { siteUrl } from './site';
 const VIEW_ALARM_PER_HOUR = 40;
 /** More failed logins than this within one hour, for one address, raises an alarm. */
 const FAILED_LOGIN_ALARM_PER_HOUR = 8;
+/** For an admin account the bar is lower: a few wrong passwords or codes already raise the alarm. */
+const ADMIN_FAILED_ALARM_PER_HOUR = 3;
+
+/** Every admin gets security mail (Brian and Peter), plus the fixed admin address. */
+async function adminAddresses() {
+  const { data } = await db().from('profiles').select('email').eq('role', 'admin');
+  const all = [ADMIN_EMAIL, ...(data ?? []).map((r: any) => r.email)].filter(Boolean).map((e) => String(e).toLowerCase());
+  return [...new Set(all)];
+}
+
+async function isAdminEmail(email: string) {
+  const { data } = await db().from('profiles').select('role').eq('email', email.toLowerCase()).maybeSingle();
+  return data?.role === 'admin';
+}
 
 type Who = { id?: string | null; email?: string | null };
 
@@ -56,27 +70,35 @@ async function raiseAlarm(who: Who, reason: string) {
   const filter = who.id ? { user_id: who.id } : { email: (who.email ?? '').toLowerCase() };
   if ((await recentCount(filter, ['alarm'])) > 0) return; // at most one alarm per hour per account
   const info = await insert(who, 'alarm', reason);
-  await sendMail(
-    ADMIN_EMAIL,
+  const url = `${await siteUrl()}/admin?tab=beveiliging`;
+  for (const to of await adminAddresses()) await sendMail(
+    to,
     'Beveiligingsalarm SchilderConnect',
     'Er gebeurt iets ongewoons',
     `<p><strong>${reason}</strong></p>
      <p>Account: ${who.email || 'onbekend'}<br>Tijd: ${nlTime()}<br>Apparaat: ${device(info.ua)}${info.where ? `<br>Locatie (ongeveer): ${info.where}` : ''}<br>IP-adres: ${info.ip || 'onbekend'}</p>
      <p>Ben jij dit niet of klopt het niet? Blokkeer het account in Supabase (Authentication, Users), wijzig je wachtwoorden en volg het datalekprotocol in het go-liveplan.</p>`,
-    { label: 'Bekijk het logboek', url: `${await siteUrl()}/admin?tab=beveiliging` },
+    { label: 'Bekijk het logboek', url },
   ).catch(() => null);
 }
 
 /** Every successful login. For admins also an e-mail, so a login that was not you stands out at once. */
 export async function logLogin(who: Who & { role?: string }, how: 'wachtwoord' | 'zonder_wachtwoord') {
-  const info = await insert(who, who.role === 'admin' ? 'admin_inlog' : 'inlog', how === 'zonder_wachtwoord' ? 'zonder wachtwoord (testfase)' : '');
+  // Seen this device before for this admin? Then it is a routine login; otherwise the mail says "new device".
+  let known = true;
+  if (who.role === 'admin' && who.id) {
+    const now = await requestInfo();
+    const { data: prev } = await db().from('security_log').select('ip, ua').eq('user_id', who.id).eq('action', 'admin_inlog')
+      .gte('at', new Date(Date.now() - 90 * 864e5).toISOString()).limit(200);
+    known = (prev ?? []).some((r: any) => r.ua === now.ua && (r.ip ?? '').split('.').slice(0, 2).join('.') === now.ip.split('.').slice(0, 2).join('.'));
+  }
+  const info = await insert(who, who.role === 'admin' ? 'admin_inlog' : 'inlog', [how === 'zonder_wachtwoord' ? 'zonder wachtwoord (testfase)' : '', known ? '' : 'nieuw apparaat'].filter(Boolean).join(', '));
   if (who.role !== 'admin') return;
-  const to = [ADMIN_EMAIL, who.email].filter(Boolean).map((e) => e!.toLowerCase());
-  for (const addr of [...new Set(to)]) {
+  for (const addr of await adminAddresses()) {
     await sendMail(
       addr,
-      'Nieuwe inlog op het beheer van SchilderConnect',
-      'Er is ingelogd op het beheer',
+      known ? 'Nieuwe inlog op het beheer van SchilderConnect' : 'Let op: inlog op het beheer vanaf een nieuw apparaat',
+      known ? 'Er is ingelogd op het beheer' : 'Inlog vanaf een nieuw apparaat',
       `<p>Account: ${who.email}<br>Tijd: ${nlTime()}<br>Apparaat: ${device(info.ua)}${info.where ? `<br>Locatie (ongeveer): ${info.where}` : ''}<br>IP-adres: ${info.ip || 'onbekend'}${how === 'zonder_wachtwoord' ? '<br>Manier: zonder wachtwoord (testfase)' : ''}</p>
        <p>Was jij dit? Dan hoef je niets te doen. Zo niet: wijzig direct je wachtwoord en blokkeer het account in Supabase.</p>`,
     ).catch(() => null);
@@ -87,8 +109,22 @@ export async function logLogin(who: Who & { role?: string }, how: 'wachtwoord' |
 export async function logFailedLogin(email: string) {
   const e = email.toLowerCase();
   await insert({ email: e }, 'inlog_mislukt', '');
-  if ((await recentCount({ email: e }, ['inlog_mislukt'])) >= FAILED_LOGIN_ALARM_PER_HOUR) {
-    await raiseAlarm({ email: e }, `Meer dan ${FAILED_LOGIN_ALARM_PER_HOUR} mislukte inlogpogingen binnen een uur voor ${e}.`);
+  const admin = await isAdminEmail(e);
+  const limit = admin ? ADMIN_FAILED_ALARM_PER_HOUR : FAILED_LOGIN_ALARM_PER_HOUR;
+  const n = await recentCount({ email: e }, ['inlog_mislukt']);
+  if (n >= limit) {
+    await raiseAlarm({ email: e }, admin
+      ? `${n} mislukte inlogpogingen binnen een uur op het beheeraccount ${e}. Iemand probeert mogelijk het wachtwoord te raden.`
+      : `Meer dan ${FAILED_LOGIN_ALARM_PER_HOUR} mislukte inlogpogingen binnen een uur voor ${e}.`);
+  }
+}
+
+/** Wrong code at the admin's second step. The password was right, so a few of these are a strong warning. */
+export async function logTwoStepFailure(who: Who) {
+  await insert(who, 'tweestaps_mislukt', 'Verkeerde code bij beheer');
+  const n = await recentCount(who.id ? { user_id: who.id } : { email: (who.email ?? '').toLowerCase() }, ['tweestaps_mislukt']);
+  if (n >= ADMIN_FAILED_ALARM_PER_HOUR) {
+    await raiseAlarm(who, `${n} keer een verkeerde code bij de tweestapsverificatie binnen een uur. Het wachtwoord van ${who.email} klopte wel: wijzig het direct als jij dit niet was.`);
   }
 }
 
