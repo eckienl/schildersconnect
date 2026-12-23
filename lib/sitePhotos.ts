@@ -5,7 +5,7 @@
  */
 export const PHOTOS: Record<string, string | null> = {
   hero: 'hero.jpg',        // schilder op de ladder aan een witte gevel (2048 x 864)
-  zakelijk: null,          // bedrijfspand, kantoor of trappenhuis
+  zakelijk: 'zakelijk.jpg', // emmer en roller met logo, schilder op de achtergrond (1672 x 941)
   schilder: null,          // schilder met roller of kwast, voor het blok voor schilders
   'muren-en-plafonds': null,
   'latex-spuiten': null,
@@ -35,4 +35,5 @@ export const PHOTO_HINTS: Record<string, string> = {
 /** Smaller versions for phones (same photo, 1024 px wide). */
 export const PHOTOS_SMALL: Record<string, string> = {
   hero: 'hero-1024.jpg',
+  zakelijk: 'zakelijk-1024.jpg',
 };
