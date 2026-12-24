@@ -23,7 +23,8 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   const vat = Math.round(p.price_eur * VAT) / 100;
   const total = Math.round(p.price_eur * (1 + VAT)) / 100;
   const pr: any = p.painters;
-  const job: any = (p as any).responses?.jobs;
+  // The invoice has its own copy of the job's title and city: the job itself is removed after two years.
+  const job: any = p.line_title ? { title: p.line_title, city: p.line_city } : (p as any).responses?.jobs;
   const isCredit = p.kind === 'credit';
   const title = isCredit ? 'Creditnota' : 'Factuur';
   const line =

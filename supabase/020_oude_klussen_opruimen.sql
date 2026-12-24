@@ -1,0 +1,3 @@
+-- Applied via Supabase MCP (migration 020_oude_klussen_opruimen):
+-- purchases.line_title/line_city (own invoice text, trigger purchase_keep_line), reviews survive a removed job (on delete set null),
+-- jobs.closed_at (trigger job_closed_at), jobs_to_remove(limit): closed 2 years ago, or open without activity for 2 years. Service role only.

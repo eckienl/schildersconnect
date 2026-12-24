@@ -24,7 +24,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
   const client = db();
   let invoiceQuery = client
     .from('purchases')
-    .select('id, kind, bundle, credits, price_eur, invoice_number, paid_at, created_at, status, responses(jobs(title))')
+    .select('id, kind, bundle, credits, price_eur, invoice_number, paid_at, created_at, status, line_title, responses(jobs(title))')
     .eq('painter_id', painter.id)
     .in('status', ['paid', 'refunded'])
     .order('paid_at', { ascending: false })
@@ -99,7 +99,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
                     <td>{p.invoice_number ?? '–'}</td>
                     <td>{new Date(p.paid_at ?? p.created_at).toLocaleDateString('nl-NL')}</td>
                     <td>
-                      {p.kind === 'lead' ? `Lead: ${p.responses?.jobs?.title ?? 'opdracht'}` : p.kind === 'credit' ? `Creditnota: ${p.responses?.jobs?.title ?? ''}` : `Creditbundel ${p.bundle}`}
+                      {p.kind === 'lead' ? `Lead: ${p.line_title || p.responses?.jobs?.title || 'opdracht'}` : p.kind === 'credit' ? `Creditnota: ${p.line_title || p.responses?.jobs?.title || ''}` : `Creditbundel ${p.bundle}`}
                       {p.status === 'refunded' && <span className="badge" style={{ marginLeft: 8 }}>Terugbetaald</span>}
                     </td>
                     <td style={{ textAlign: 'right' }}>{eur(inclVat(p.price_eur))}</td>

@@ -181,7 +181,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
               <tr key={p.id}>
                 <td>{new Date(p.created_at).toLocaleDateString('nl-NL')}</td>
                 <td>{p.painters?.company_name}<div className="small muted">{p.painters?.profiles?.email}</div></td>
-                <td>{KIND[p.kind] ?? p.kind}{p.responses?.jobs?.title ? `: ${p.responses.jobs.title}` : ''}</td>
+                <td>{KIND[p.kind] ?? p.kind}{p.line_title || p.responses?.jobs?.title ? `: ${p.line_title || p.responses.jobs.title}` : ''}</td>
                 <td style={{ textAlign: 'right' }}>{eur(inclVat(p.price_eur))}</td>
                 <td><span className={`badge ${STATE[p.status]?.[1] ?? ''}`}>{STATE[p.status]?.[0] ?? p.status}</span></td>
                 <td>
@@ -209,7 +209,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
           <div key={r.id} className="item">
             <div>
               <h3>{r.painters?.company_name}: {r.rating} van 5</h3>
-              <div className="meta"><span>{r.jobs?.title}</span><span>{new Date(r.created_at).toLocaleDateString('nl-NL')}</span></div>
+              <div className="meta"><span>{r.jobs?.title ?? 'Klus verwijderd'}</span><span>{new Date(r.created_at).toLocaleDateString('nl-NL')}</span></div>
               {r.body && <p style={{ margin: '8px 0 0', whiteSpace: 'pre-wrap' }}>{r.body}</p>}
             </div>
             <form action={toggleReview}>

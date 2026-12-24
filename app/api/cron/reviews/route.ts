@@ -2,13 +2,14 @@ import { NextResponse } from 'next/server';
 import { db } from '@/lib/supabase/admin';
 import { sendMail } from '@/lib/mail';
 import { REVIEW_AFTER_DAYS } from '@/lib/reviews';
+import { removeOldJobs } from '@/lib/cleanup';
 import { removeOldLog } from '@/lib/securityLog';
 
 export const dynamic = 'force-dynamic';
 
 /**
  * Runs once a day (vercel.json). Leads paid at least REVIEW_AFTER_DAYS ago get one review e-mail to the customer.
- * Also clears security log entries older than a year.
+ * Also clears security log entries older than a year, and jobs that closed two years ago.
  * Safe to call more often: each lead is asked once (review_requested_at), nothing else happens.
  */
 export async function GET(req: Request) {
@@ -37,6 +38,7 @@ export async function GET(req: Request) {
       { label: 'Geef een beoordeling', url: `${site}/account/beoordelen/${r.id}` }).catch(() => null);
     sent++;
   }
+  const jobsRemoved = await removeOldJobs().catch(() => 0);
   const logRemoved = await removeOldLog().catch(() => 0);
-  return NextResponse.json({ ok: true, sent, logRemoved });
+  return NextResponse.json({ ok: true, sent, logRemoved, jobsRemoved });
 }

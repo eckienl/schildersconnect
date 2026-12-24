@@ -45,7 +45,7 @@ export default function Page() {
       <h2>Hoe lang bewaren we ze?</h2>
       <ul>
         <li><strong>Je account:</strong> zolang je het hebt. Vraag je ons om het te verwijderen, dan doen we dat.</li>
-        <li><strong>Klussen:</strong> tot 2 jaar na sluiting.</li>
+        <li><strong>Klussen:</strong> tot 2 jaar na sluiting. Daarna verwijderen we de klus, de foto&rsquo;s en de reacties automatisch. Een klus die open blijft staan zonder activiteit, verwijderen we ook na 2 jaar. De beoordeling van de schilder blijft staan.</li>
         <li><strong>Facturen:</strong> 7 jaar, omdat de belastingwet dat verplicht.</li>
         <li><strong>Gegevens over inloggen en beveiliging:</strong> maximaal 1 jaar.</li>
         <li><strong>Je aanmelding voor de start:</strong> tot we je die ene mail hebben gestuurd.</li>

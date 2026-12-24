@@ -14,13 +14,14 @@ export const LOG_LABEL: Record<string, [string, string]> = {
   contact_geblokkeerd: ['Contactgegevens geweigerd', 'badge-yellow'],
   schilder_gepauzeerd: ['Schilder op pauze', ''],
   logboek_gedownload: ['Logboek gedownload', ''],
+  klussen_opgeruimd: ['Oude klussen verwijderd', ''],
   site_open: ['Site live gezet', 'badge-green'],
   site_dicht: ['Site dichtgezet', 'badge-orange'],
 };
 
 export const LOG_KINDS = [
   { id: 'alarm', label: 'Alarmen', actions: ['alarm'] },
-  { id: 'beheer', label: 'Inlogs op het beheer', actions: ['admin_inlog', 'tweestaps_ok', 'tweestaps_mislukt', 'tweestaps_verwijderd', 'logboek_gedownload', 'site_open', 'site_dicht'] },
+  { id: 'beheer', label: 'Inlogs op het beheer', actions: ['admin_inlog', 'tweestaps_ok', 'tweestaps_mislukt', 'tweestaps_verwijderd', 'logboek_gedownload', 'site_open', 'site_dicht', 'klussen_opgeruimd'] },
   { id: 'mislukt', label: 'Mislukte inlogs', actions: ['inlog_mislukt', 'tweestaps_mislukt'] },
   { id: 'inlog', label: 'Inlogs van klanten en schilders', actions: ['inlog'] },
   { id: 'wachtwoord', label: 'Wachtwoord gewijzigd', actions: ['wachtwoord_gewijzigd'] },
