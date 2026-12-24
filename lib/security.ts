@@ -3,6 +3,7 @@ import { headers } from 'next/headers';
 import { db } from './supabase/admin';
 import { ADMIN_EMAIL, sendMail } from './mail';
 import { siteUrl } from './site';
+import { deviceName } from './securityLogKinds';
 
 /** More views of contact details than this within one hour, by one account, raises an alarm. */
 const VIEW_ALARM_PER_HOUR = 40;
@@ -39,12 +40,6 @@ async function requestInfo() {
   }
 }
 
-function device(ua: string) {
-  const os = /iPhone|iPad/.test(ua) ? 'iPhone/iPad' : /Android/.test(ua) ? 'Android' : /Windows/.test(ua) ? 'Windows' : /Mac OS X/.test(ua) ? 'Mac' : /Linux/.test(ua) ? 'Linux' : 'onbekend apparaat';
-  const browser = /Edg\//.test(ua) ? 'Edge' : /Chrome\//.test(ua) ? 'Chrome' : /Firefox\//.test(ua) ? 'Firefox' : /Safari\//.test(ua) ? 'Safari' : 'browser';
-  return `${browser} op ${os}`;
-}
-
 function nlTime(d = new Date()) {
   return d.toLocaleString('nl-NL', { timeZone: 'Europe/Amsterdam', dateStyle: 'medium', timeStyle: 'short' });
 }
@@ -76,7 +71,7 @@ async function raiseAlarm(who: Who, reason: string) {
     'Beveiligingsalarm SchilderConnect',
     'Er gebeurt iets ongewoons',
     `<p><strong>${reason}</strong></p>
-     <p>Account: ${who.email || 'onbekend'}<br>Tijd: ${nlTime()}<br>Apparaat: ${device(info.ua)}${info.where ? `<br>Locatie (ongeveer): ${info.where}` : ''}<br>IP-adres: ${info.ip || 'onbekend'}</p>
+     <p>Account: ${who.email || 'onbekend'}<br>Tijd: ${nlTime()}<br>Apparaat: ${(deviceName(info.ua) || 'onbekend')}${info.where ? `<br>Locatie (ongeveer): ${info.where}` : ''}<br>IP-adres: ${info.ip || 'onbekend'}</p>
      <p>Ben jij dit niet of klopt het niet? Blokkeer het account in Supabase (Authentication, Users), wijzig je wachtwoorden en volg het datalekprotocol in het go-liveplan.</p>`,
     { label: 'Bekijk het logboek', url },
   ).catch(() => null);
@@ -99,7 +94,7 @@ export async function logLogin(who: Who & { role?: string }, how: 'wachtwoord' |
       addr,
       known ? 'Nieuwe inlog op het beheer van SchilderConnect' : 'Let op: inlog op het beheer vanaf een nieuw apparaat',
       known ? 'Er is ingelogd op het beheer' : 'Inlog vanaf een nieuw apparaat',
-      `<p>Account: ${who.email}<br>Tijd: ${nlTime()}<br>Apparaat: ${device(info.ua)}${info.where ? `<br>Locatie (ongeveer): ${info.where}` : ''}<br>IP-adres: ${info.ip || 'onbekend'}${how === 'zonder_wachtwoord' ? '<br>Manier: zonder wachtwoord (testfase)' : ''}</p>
+      `<p>Account: ${who.email}<br>Tijd: ${nlTime()}<br>Apparaat: ${(deviceName(info.ua) || 'onbekend')}${info.where ? `<br>Locatie (ongeveer): ${info.where}` : ''}<br>IP-adres: ${info.ip || 'onbekend'}${how === 'zonder_wachtwoord' ? '<br>Manier: zonder wachtwoord (testfase)' : ''}</p>
        <p>Was jij dit? Dan hoef je niets te doen. Zo niet: wijzig direct je wachtwoord en blokkeer het account in Supabase.</p>`,
     ).catch(() => null);
   }
@@ -149,4 +144,9 @@ export async function logContactAttempt(who: Who & { role?: string }, where: str
   await insert(who, 'contact_geblokkeerd', `${where} (${who.role ?? 'onbekend'}): ${kinds.join(', ')} | "${excerpt}"`);
   const n = await recentCount(who.id ? { user_id: who.id } : { email: (who.email ?? '').toLowerCase() }, ['contact_geblokkeerd'], CONTACT_ALARM.days * 24 * 60);
   if (n >= CONTACT_ALARM.attempts) await raiseAlarm(who, `${n} keer geprobeerd contactgegevens te delen in ${CONTACT_ALARM.days} dagen (laatste: ${where}). Bekijk het account en blokkeer het als het opzet is.`);
+}
+
+/** Someone downloaded the security log: that is personal data leaving the site, so it is logged too. */
+export async function logDownload(who: Who, rows: number) {
+  await insert(who, 'logboek_gedownload', `${rows} regels`);
 }

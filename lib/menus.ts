@@ -1,3 +1,4 @@
+import { countAttention } from './securityLog';
 import 'server-only';
 import { availableCount } from '@/lib/available';
 import { db } from './supabase/admin';
@@ -40,10 +41,10 @@ export async function painterMenu(painter: Painter | null): Promise<MenuItem[]> 
 
 export async function adminMenu(): Promise<MenuItem[]> {
   const client = db();
-  const [{ count: pending }, { count: purchases }, { count: alarms }] = await Promise.all([
+  const [{ count: pending }, { count: purchases }, alarms] = await Promise.all([
     client.from('painters').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
     client.from('purchases').select('id', { count: 'exact', head: true }).eq('status', 'open'),
-    client.from('security_log').select('id', { count: 'exact', head: true }).eq('action', 'alarm').gte('at', new Date(Date.now() - 7 * 864e5).toISOString()),
+    countAttention(),
   ]);
   return [
     { href: '/admin', label: 'Schilders', icon: 'shield', badge: pending ?? 0, badgeTone: 'orange' },
@@ -51,6 +52,6 @@ export async function adminMenu(): Promise<MenuItem[]> {
     { href: '/admin?tab=aankopen', label: 'Betalingen', icon: 'coins', badge: purchases ?? 0, badgeTone: 'orange' },
     { href: '/admin?tab=matches', label: 'Leads', icon: 'handshake' },
     { href: '/admin?tab=beoordelingen', label: 'Beoordelingen', icon: 'chat' },
-    { href: '/admin?tab=beveiliging', label: 'Beveiliging', icon: 'shield', badge: alarms ?? 0, badgeTone: 'orange' },
+    { href: '/admin?tab=beveiliging', label: 'Beveiliging', icon: 'shield', badge: alarms, badgeTone: 'orange' },
   ];
 }

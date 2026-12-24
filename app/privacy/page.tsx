@@ -29,7 +29,7 @@ export default function Page() {
         verwerkersovereenkomsten. We verkopen je gegevens nooit.
       </p>
       <h2>Hoe lang bewaren we ze?</h2>
-      <p>Zolang je account bestaat. Factuurgegevens bewaren we 7 jaar vanwege de fiscale bewaarplicht. Opdrachten verwijderen we 2 jaar na sluiting.</p>
+      <p>Zolang je account bestaat. Factuurgegevens bewaren we 7 jaar vanwege de fiscale bewaarplicht. Opdrachten verwijderen we 2 jaar na sluiting. Het beveiligingslogboek (wie wanneer inlogde of contactgegevens bekeek, met IP-adres en apparaat) bewaren we maximaal 1 jaar.</p>
       <h2>Jouw rechten</h2>
       <p>Je mag je gegevens inzien, laten corrigeren of verwijderen, en bezwaar maken. Mail naar {COMPANY.email}. Je kunt ook een klacht indienen bij de Autoriteit Persoonsgegevens.</p>
       <h2>Cookies</h2>

@@ -10,6 +10,7 @@ import { MOLLIE_ENABLED, refundPayment } from '@/lib/mollie';
 import { sendMail } from '@/lib/mail';
 import { siteUrl } from '@/lib/site';
 import { mailPaid } from '@/lib/notify';
+import { logQuery, readLogFilter } from '@/lib/securityLogKinds';
 
 async function painterContact(id: string) {
   const { data } = await db().from('painters').select('company_name, profiles(email, full_name)').eq('id', id).maybeSingle();
@@ -134,4 +135,18 @@ export async function liftPause(formData: FormData) {
   const id = clean(formData.get('painter_id'), 64);
   await db().from('painters').update({ paused_until: null, paused_at: new Date().toISOString() }).eq('id', id);
   redirect('/admin?m=opgeslagen');
+}
+
+/** Tick off an alarm or a login from a new device: it leaves the top of the log, but stays in the log itself. */
+export async function handleLogEntry(formData: FormData) {
+  await requireAdmin();
+  const { profile } = await getSession();
+  const id = Number(clean(formData.get('id'), 20));
+  if (Number.isSafeInteger(id)) {
+    await db().from('security_log').update({ handled_at: new Date().toISOString(), handled_by: profile?.email ?? '' }).eq('id', id).is('handled_at', null);
+  }
+  const back = new URLSearchParams(clean(formData.get('back'), 300));
+  const page = parseInt(back.get('pagina') ?? '1', 10) || 1;
+  const filter = readLogFilter({ soort: back.get('soort'), periode: back.get('periode'), account: back.get('account') });
+  redirect(`/admin?tab=beveiliging&${logQuery(filter, page > 1 ? { pagina: String(page) } : {})}`);
 }

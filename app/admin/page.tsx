@@ -13,7 +13,10 @@ import { expireUnpaidLeads } from '@/lib/leads';
 import { DashShell } from '@/app/components/DashShell';
 import { QUICK_LOGIN_EMAIL, quickLoginOn } from '@/lib/quickLogin';
 import { Flash } from '@/app/components/Flash';
-import { approvePainter, cancelPurchase, confirmPurchase, refundMatch, rejectReport, removeJob, setPainterStatus, toggleReview, liftPause } from './actions';
+import { approvePainter, cancelPurchase, confirmPurchase, refundMatch, rejectReport, removeJob, setPainterStatus, toggleReview, liftPause, handleLogEntry } from './actions';
+import { SecurityLog } from './SecurityLog';
+import { LOG_PER_PAGE, logPage, openAttention } from '@/lib/securityLog';
+import { readLogFilter } from '@/lib/securityLogKinds';
 
 export const dynamic = 'force-dynamic';
 
@@ -33,7 +36,7 @@ function mask(v: string, kind: 'email' | 'phone') {
   return `${digits.slice(0, 3)} •••• ${digits.slice(-2)}`;
 }
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ tab?: string; m?: string; toon?: string; soort?: string }> }) {
+export default async function Page({ searchParams }: { searchParams: Promise<{ tab?: string; m?: string; toon?: string; soort?: string; periode?: string; account?: string; pagina?: string }> }) {
   const sp = await searchParams;
   const { profile } = await getSession();
   if (!profile) redirect('/inloggen?next=/admin');
@@ -216,46 +219,10 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
     );
   }
   if (tab === 'beveiliging') {
-    const onlyContact = sp.soort === 'contact';
-    let q = client.from('security_log').select('*').order('at', { ascending: false }).limit(150);
-    if (onlyContact) q = q.eq('action', 'contact_geblokkeerd');
-    const { data } = await q;
-    const label: Record<string, [string, string]> = {
-      admin_inlog: ['Inlog beheer', 'badge-orange'], inlog: ['Inlog', ''], inlog_mislukt: ['Mislukte inlog', 'badge-yellow'],
-      gegevens_bekeken: ['Gegevens bekeken', ''], alarm: ['Alarm', 'badge-red'],
-      contact_geblokkeerd: ['Contactgegevens geweigerd', 'badge-yellow'],
-      tweestaps_ok: ['Tweestaps bevestigd', ''], tweestaps_mislukt: ['Tweestaps mislukt', 'badge-yellow'],
-    };
-    content = (
-      <>
-        <p className="small muted">
-          Alle inlogs, mislukte inlogpogingen en momenten waarop iemand contactgegevens bekeek. Bij elke inlog op het beheer krijg je een mail.
-          Een alarm komt bij meer dan 8 mislukte inlogs binnen een uur, of als één account meer dan 40 keer per uur gegevens bekijkt.
-          Herken je iets niet? Blokkeer het account in Supabase en volg het datalekprotocol.
-        </p>
-        <p className="small muted">
-          Probeert iemand vóór de keuze een telefoonnummer, e-mailadres, link of app te delen, dan weigert de site de tekst en staat de poging
-          hier als &ldquo;Contactgegevens geweigerd&rdquo;, met wat er geprobeerd werd. Bij 3 pogingen binnen 7 dagen krijg je een alarm.{' '}
-          {onlyContact ? <Link href="/admin?tab=beveiliging">Toon alles</Link> : <Link href="/admin?tab=beveiliging&soort=contact">Toon alleen contactpogingen</Link>}
-        </p>
-        {!data || data.length === 0 ? <div className="empty">Nog niets gelogd.</div> : (
-          <table className="table">
-            <thead><tr><th>Tijd</th><th>Wat</th><th>Account</th><th>Details</th><th>IP-adres</th></tr></thead>
-            <tbody>
-              {data.map((e: any) => (
-                <tr key={e.id}>
-                  <td className="small">{new Date(e.at).toLocaleString('nl-NL', { timeZone: 'Europe/Amsterdam', dateStyle: 'short', timeStyle: 'short' })}</td>
-                  <td><span className={`badge ${label[e.action]?.[1] ?? ''}`}>{label[e.action]?.[0] ?? e.action}</span></td>
-                  <td className="small">{e.email || '–'}</td>
-                  <td className="small">{e.detail}</td>
-                  <td className="small muted">{e.ip || '–'}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
-      </>
-    );
+    const filter = readLogFilter(sp);
+    const page = Math.max(1, parseInt(sp.pagina ?? '1', 10) || 1);
+    const [log, attention] = await Promise.all([logPage(filter, page), openAttention()]);
+    content = <SecurityLog filter={filter} page={page} perPage={LOG_PER_PAGE} rows={log.rows} total={log.total} attention={attention} handle={handleLogEntry} />;
   }
 
   if (tab === 'matches') {
@@ -320,7 +287,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
           <div className="stat"><div className="num">{reports ?? 0}</div><div className="lbl">Meldingen te beoordelen</div></div>
           <div className="stat"><div className="num">{eur(revenue)}</div><div className="lbl">Omzet deze maand excl. btw ({leadsThisMonth} leads)</div></div>
         </div>
-        <div className="table-wrap">{content}</div>
+        {tab === 'beveiliging' ? content : <div className="table-wrap">{content}</div>}
       </div>
     </DashShell>
   );
