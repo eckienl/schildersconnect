@@ -9,7 +9,7 @@ import { homeFor } from '@/lib/session';
 import { clean } from '@/lib/sanitize';
 import { isConfigured } from '@/lib/env';
 import { QUICK_LOGIN_EMAIL, quickLoginOn } from '@/lib/quickLogin';
-import { logFailedLogin, logLogin } from '@/lib/security';
+import { logFailedLogin, logLogin, passwordChanged } from '@/lib/security';
 
 function safeNext(next: string) {
   return next && next.startsWith('/') && !next.startsWith('//') ? next : '';
@@ -128,6 +128,9 @@ export async function setNewPassword(_prev: AuthState, formData: FormData): Prom
   if (!data.user) return { error: 'De link is verlopen. Vraag een nieuwe aan via “Wachtwoord vergeten”.' };
   const { error } = await supabase.auth.updateUser({ password });
   if (error) return { error: /different|same/i.test(error.message) ? 'Kies een ander wachtwoord dan je oude.' : 'Opslaan lukte niet. Probeer het opnieuw.' };
+  // Whoever was still logged in elsewhere (perhaps not the owner) is out now, and the owner hears about the change.
+  await supabase.auth.signOut({ scope: 'others' }).then(() => null, () => null);
+  await passwordChanged({ id: data.user.id, email: data.user.email });
   const { data: profile } = await db().from('profiles').select('role').eq('id', data.user.id).maybeSingle();
   redirect(homeFor((profile?.role as any) ?? 'particulier'));
 }

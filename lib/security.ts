@@ -150,3 +150,15 @@ export async function logContactAttempt(who: Who & { role?: string }, where: str
 export async function logDownload(who: Who, rows: number) {
   await insert(who, 'logboek_gedownload', `${rows} regels`);
 }
+
+/** New password set: logged, and always mailed, so an owner who did not do this can act at once. */
+export async function passwordChanged(who: Who) {
+  const info = await insert(who, 'wachtwoord_gewijzigd', 'via Wachtwoord vergeten');
+  await sendMail(who.email, 'Je wachtwoord is gewijzigd', 'Je wachtwoord is gewijzigd',
+    `<p>Het wachtwoord van je account bij SchilderConnect is zojuist gewijzigd. Op andere apparaten ben je uitgelogd.</p>
+     <p>Tijd: ${nlTime()}<br>Apparaat: ${deviceName(info.ua) || 'onbekend'}${info.where ? `<br>Locatie (ongeveer): ${info.where}` : ''}</p>
+     <p>Was jij dit? Dan hoef je niets te doen.</p>
+     <p><strong>Was jij dit niet?</strong> Dan heeft iemand anders waarschijnlijk toegang tot je mailbox. Wijzig eerst het wachtwoord van je e-mail, kies daarna via de knop een nieuw wachtwoord bij ons en laat het ons weten.</p>`,
+    { label: 'Nieuw wachtwoord kiezen', url: `${await siteUrl()}/wachtwoord-vergeten` },
+  ).catch(() => null);
+}
