@@ -1374,3 +1374,48 @@ main:has(.m-painter) + .footer, main:has(.m-painter) ~ .footer { margin-top: 0; 
 .resp-actions .confirm > summary { min-height: 48px; }
 .row .confirm > summary { min-height: 40px; }
 .header-actions .btn-sm { min-height: 44px; }
+
+/* ===== Content pages in the homepage's media style =====
+   Navy title band with the display face, display-face section heads, light panels, rounded cards. */
+.h-hero { background: var(--navy); color: var(--paper); border: 0; border-radius: 0 0 var(--radius-lg) var(--radius-lg); overflow: clip; --notch-bg: var(--navy); }
+.h-hero-grid { padding-top: var(--space-10); padding-bottom: var(--space-10); }
+.h-title { font-family: var(--face-display); font-weight: 400; text-transform: uppercase; letter-spacing: 0; line-height: 0.92; font-size: clamp(2.6rem, 6.4vw, 5.6rem); color: var(--paper); margin: 0 0 var(--space-5); overflow-wrap: break-word; min-width: 0; }
+.h-lead { color: var(--white-a85); font-size: 1.1rem; line-height: 1.55; max-width: 46ch; }
+.h-hero .h-crumbs, .h-hero .h-crumbs a { color: var(--white-a78); }
+.h-hero .h-crumbs a:hover { color: var(--orange-light); }
+.h-hero .h-trust { color: var(--paper); }
+.h-hero .h-trust svg { color: var(--orange-light); }
+.h-hero .link-arrow { color: var(--paper); }
+.h-hero .link-arrow:hover { color: var(--orange-light); }
+.h-hero-pic { border-radius: var(--radius-lg); }
+.h-hero-text-page .h-hero-grid { padding-bottom: var(--space-8); }
+.h-hero-text-page .h-title { margin-bottom: var(--space-2); }
+
+.h-h2 { font-family: var(--face-display); font-weight: 400; text-transform: uppercase; letter-spacing: 0; line-height: 0.95; font-size: clamp(2rem, 4.2vw, 3.4rem); color: var(--navy); margin: 0 0 var(--space-6); }
+.h-section { padding: var(--space-12) 0; }
+.h-soft { background: transparent; border: 0; }
+.h-soft > .container { background: var(--panel); border-radius: var(--radius-lg); padding: clamp(var(--space-6), 5vw, var(--space-12)); }
+
+.h-price-card { background: var(--white); color: var(--navy); box-shadow: 0 24px 50px var(--navy-a30); }
+.h-price-card > strong { font-family: var(--face-display); font-weight: 400; font-size: 4rem; line-height: 1; }
+.h-price-card > span, .h-price-card > small { color: var(--muted); opacity: 1; }
+.h-price-card li svg { color: var(--orange); }
+
+.h-guides { gap: var(--space-4); }
+.h-guides a { border: 0; border-radius: var(--radius-lg); background: var(--white); padding: var(--space-5) var(--space-6); min-height: 84px; box-shadow: 0 1px 0 var(--line); transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out); }
+.h-guides a:hover { transform: translateY(-2px); box-shadow: 0 14px 30px var(--navy-a12); }
+.h-guide-text strong { font-family: var(--face-display); font-weight: 400; text-transform: uppercase; font-size: 1.5rem; letter-spacing: 0; }
+.h-guide-icon { background: var(--navy); color: var(--orange-light); border-radius: var(--radius-ctl); }
+
+.h-prices { border: 0; border-radius: var(--radius-lg); }
+.h-prices a { padding: var(--space-4) var(--space-5); }
+.h-prices strong { font-family: var(--face-display); font-weight: 400; font-size: 1.25rem; }
+
+.h-province h2 { font-family: var(--face-display); font-weight: 400; text-transform: uppercase; font-size: 1.8rem; letter-spacing: 0; }
+.h-cities a { font-weight: 500; }
+.h-note { border: 0; border-radius: var(--radius-lg); background: var(--white); }
+
+.legal { border: 0; border-radius: var(--radius-lg); padding: clamp(var(--space-6), 4vw, var(--space-10)); }
+.legal h2 { font-family: var(--face-display); font-weight: 400; text-transform: uppercase; font-size: 1.7rem; letter-spacing: 0; color: var(--navy); }
+.faq summary { font-size: 1.05rem; }
+@media (prefers-reduced-motion: reduce) { .h-guides a { transition: none; } .h-guides a:hover { transform: none; } }
