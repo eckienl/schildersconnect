@@ -5,7 +5,7 @@ export function PauseNotice({ until }: { until?: string | null }) {
   return (
     <div className="alert alert-error" role="status">
       <strong>Je account staat op pauze tot {date}.</strong> Je bent drie keer door een klant gekozen zonder op tijd te bevestigen.
-      Tot die datum kun je niet reageren op nieuwe klussen. Daarna gaat je account vanzelf weer open. Was er iets aan de hand? Neem dan contact met ons op.
+      Tot die datum kun je niet reageren op nieuwe klussen. Daarna gaat je account vanzelf weer open. Niet mee eens? Dan kun je bezwaar maken via de contactpagina; we reageren binnen 14 dagen.
     </div>
   );
 }

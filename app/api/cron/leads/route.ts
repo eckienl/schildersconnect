@@ -52,7 +52,7 @@ export async function GET(req: Request) {
     const { data: who } = await client.from('profiles').select('email, full_name').eq('id', p.painter_id).maybeSingle();
     await client.from('security_log').insert({ user_id: p.painter_id, email: who?.email ?? null, action: 'schilder_gepauzeerd', detail: `${p.lapsed} keuzes laten verlopen; 14 dagen pauze` });
     await sendMail(who?.email, 'Je account staat 14 dagen op pauze', 'Je account staat op pauze',
-      `<p>Hallo ${(who?.full_name ?? '').split(' ')[0]},</p><p>Je bent ${p.lapsed} keer door een klant gekozen zonder op tijd te bevestigen. Die klanten hebben daardoor op je gewacht. Daarom kun je de komende 14 dagen niet reageren op nieuwe klussen. Daarna gaat je account vanzelf weer open.</p><p>Was er iets aan de hand? Laat het ons weten via de contactpagina.</p>`,
+      `<p>Hallo ${(who?.full_name ?? '').split(' ')[0]},</p><p>Je bent ${p.lapsed} keer door een klant gekozen zonder op tijd te bevestigen. Die klanten hebben daardoor op je gewacht. Daarom kun je de komende 14 dagen niet reageren op nieuwe klussen. Daarna gaat je account vanzelf weer open.</p><p>Niet mee eens? Dan kun je bezwaar maken via de contactpagina; we reageren binnen 14 dagen.</p>`,
       { label: 'Naar je account', url: `${site}/schilder` }).catch(() => null);
   }
   return NextResponse.json({ ok: true, reminders, paused: (paused ?? []).length });

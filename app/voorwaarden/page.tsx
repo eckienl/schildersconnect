@@ -28,12 +28,12 @@ export default function Page() {
       <ol>
         <li>Na aanmelding controleert SchilderConnect je gegevens (onder meer KvK, verzekering en portfolio). Wijzen we een aanmelding af, dan laten we je weten waarom.</li>
         <li>Reageren op opdrachten is gratis. Kiest een opdrachtgever jou, dan is dat een <strong>lead</strong>. Je bevestigt de lead door binnen {PAY_WINDOW_HOURS} uur {leadPriceText()} te betalen via iDEAL; daarna krijgen jullie elkaars contactgegevens. Bevestig je niet op tijd, dan vervalt de keuze zonder kosten.</li>
-        <li>Een lead is contact met een opdrachtgever die jou koos en <strong>geen gegarandeerde opdracht</strong>. Een betaalde lead wordt <strong>niet terugbetaald</strong>, ook niet als de opdracht niet aan jou wordt gegund, als de opdrachtgever daarna een andere schilder kiest, of als je de opdrachtgever niet bereikt. Een opdrachtgever kiest per opdracht maximaal drie schilders, ook tegelijk, zodat hij offertes kan vergelijken; jij kunt dus een van hooguit drie gekozen schilders zijn. Bevestig je een keuze niet binnen 48 uur, dan vervalt die. Laat je binnen 90 dagen drie keuzes verlopen, dan kun je 14 dagen niet reageren op nieuwe opdrachten; daarna gaat je account vanzelf weer open. Tot je de lead hebt betaald, ziet de opdrachtgever je niet bij naam; noem je naam, bedrijfsnaam of website daarom niet in je reactie.</li>
-        <li>Vermoed je een nepaanvraag of misbruik, meld het dan via je dashboard. We gebruiken meldingen om opdrachtgevers die misbruik maken te weren. Een melding geeft geen recht op terugbetaling; SchilderConnect kan alleen in uitzonderlijke gevallen, naar eigen inzicht, een bedrag crediteren.</li>
+        <li>Een lead is contact met een opdrachtgever die jou koos en <strong>geen gegarandeerde opdracht</strong>. Een betaalde lead wordt <strong>niet terugbetaald</strong>, ook niet als de opdracht niet aan jou wordt gegund, als de opdrachtgever daarna een andere schilder kiest, of als je de opdrachtgever niet bereikt. <strong>Uitzondering:</strong> gaat het mis door een fout van SchilderConnect, bijvoorbeeld omdat je na betaling de contactgegevens niet krijgt, dan herstellen we de fout of betalen we de leadprijs terug (zie artikel 11). Een opdrachtgever kiest per opdracht maximaal drie schilders, ook tegelijk, zodat hij offertes kan vergelijken; jij kunt dus een van hooguit drie gekozen schilders zijn. Bevestig je een keuze niet binnen 48 uur, dan vervalt die. Laat je binnen 90 dagen drie keuzes verlopen, dan kun je 14 dagen niet reageren op nieuwe opdrachten; daarna gaat je account vanzelf weer open. Je krijgt de reden per e-mail en kunt tegen de pauze bezwaar maken, zoals hieronder bij schorsen staat. Tot je de lead hebt betaald, ziet de opdrachtgever je niet bij naam; noem je naam, bedrijfsnaam of website daarom niet in je reactie.</li>
+        <li>Vermoed je een nepaanvraag of misbruik, meld het dan via je dashboard. We gebruiken meldingen om opdrachtgevers die misbruik maken te weren. Een nepaanvraag of misbruik door een opdrachtgever geldt niet als fout van SchilderConnect en een melding geeft geen recht op terugbetaling; SchilderConnect kan alleen in uitzonderlijke gevallen, naar eigen inzicht, een bedrag crediteren.</li>
         <li>Je mag vóórdat een opdrachtgever jou kiest geen contactgegevens uitwisselen of contact buiten het platform om zoeken. Bij misbruik kan SchilderConnect je account blokkeren en de leadprijs alsnog in rekening brengen.</li>
         <li>Reacties op een opdracht ziet de opdrachtgever op volgorde van binnenkomst. SchilderConnect betaalt of rekent niets voor een hogere plek.</li>
         <li>
-          Schorsen we je account, dan hoor je uiterlijk op het moment van schorsen waarom. Beëindigen we je account,
+          Schorsen of pauzeren we je account, dan hoor je uiterlijk op dat moment waarom. Beëindigen we je account,
           dan melden we dat minstens 30 dagen vooraf met de reden, behalve bij een wettelijke verplichting, fraude of herhaalde
           overtreding van deze voorwaarden. Je kunt tegen een besluit bezwaar maken door te mailen naar {COMPANY.email}; we
           reageren binnen 14 dagen.
@@ -47,7 +47,12 @@ export default function Page() {
         <li>SchilderConnect mag de prijs per lead aanpassen. Dat melden we minstens 15 dagen vooraf per e-mail. Een nieuwe prijs geldt alleen voor leads die na de ingangsdatum ontstaan.</li>
       </ul>
       <h2>5. Reviews</h2>
-      <p>Reviews moeten eerlijk zijn en gaan over een werkelijk uitgevoerde opdracht. Een review kopen, ruilen of belonen mag niet. SchilderConnect mag reviews die in strijd zijn met deze regels verwijderen.</p>
+      <ul>
+        <li><strong>Wie een review kan geven.</strong> Alleen een ingelogde opdrachtgever die de schilder via SchilderConnect heeft gekozen, en pas nadat de schilder de lead heeft betaald. Het systeem controleert dat automatisch. Per gekozen schilder kan een opdrachtgever één review geven.</li>
+        <li><strong>Wat we niet controleren.</strong> We gaan niet na of het werk is uitgevoerd of hoe het resultaat is. Een review is de eigen ervaring van de opdrachtgever met de schilder.</li>
+        <li><strong>Wat we tonen.</strong> We tonen positieve en negatieve reviews. De score is het gemiddelde van alle getoonde reviews van een schilder.</li>
+        <li><strong>Wat niet mag.</strong> Reviews moeten eerlijk zijn. Een review kopen, ruilen of belonen mag niet. SchilderConnect mag reviews die in strijd zijn met deze regels of met de wet verwijderen, maar verwijdert een review niet omdat hij negatief is.</li>
+      </ul>
       <h2>6. Je account</h2>
       <ul>
         <li>Je account is persoonlijk. Je houdt je inloggegevens geheim en bent verantwoordelijk voor wat er met je account gebeurt. Denk je dat iemand anders toegang heeft, meld het dan direct via {COMPANY.email}.</li>
