@@ -15,6 +15,8 @@ export type Profile = {
 };
 
 export type Painter = {
+  paused_until?: string | null;
+  paused_at?: string | null;
   id: string;
   company_name: string;
   kvk: string;
