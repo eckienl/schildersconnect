@@ -6,6 +6,7 @@ import { logContactAttempt } from '@/lib/security';
 import { passwordProblem } from '@/lib/password';
 import { headers } from 'next/headers';
 import { deletePhotos } from '@/lib/photos';
+import { CLOSED_TEXT, accountsClosed } from '@/lib/launch';
 import { redirect } from 'next/navigation';
 import { db } from '@/lib/supabase/admin';
 import { createAuthClient } from '@/lib/supabase/server';
@@ -91,6 +92,7 @@ export async function createJob(fd: FormData): Promise<Result> {
 
   if (!profile) {
     // Werkspot-style: the account is created at the end of the request.
+    if (await accountsClosed()) return { error: CLOSED_TEXT };
     const full_name = clean(fd.get('full_name'), 120);
     const email = clean(fd.get('email'), 200).toLowerCase();
     const phone = clean(fd.get('phone'), 30);

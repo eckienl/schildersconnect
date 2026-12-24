@@ -8,6 +8,7 @@ import { db } from '@/lib/supabase/admin';
 import { homeFor } from '@/lib/session';
 import { clean } from '@/lib/sanitize';
 import { isConfigured } from '@/lib/env';
+import { CLOSED_TEXT, accountsClosed } from '@/lib/launch';
 import { QUICK_LOGIN_EMAIL, quickLoginOn } from '@/lib/quickLogin';
 import { logFailedLogin, logLogin, passwordChanged } from '@/lib/security';
 
@@ -63,6 +64,7 @@ const EXISTS = 'Er bestaat al een account met dit e-mailadres. Log in met dat ac
 
 export async function signUp(_prev: AuthState, formData: FormData): Promise<AuthState> {
   if (!isConfigured) return { error: 'De database is nog niet gekoppeld.' };
+  if (await accountsClosed()) return { error: CLOSED_TEXT };
   const role = formData.get('role') === 'schilder' ? 'schilder' : 'particulier';
   const full_name = clean(formData.get('full_name'), 120);
   const phone = clean(formData.get('phone'), 30);

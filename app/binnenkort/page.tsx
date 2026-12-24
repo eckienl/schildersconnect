@@ -42,7 +42,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ a
             </form>
           )}
         </div>
-        <p className="soon-foot"><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a><Link href="/privacy">Privacy</Link><Link href="/inloggen">Inloggen</Link></p>
+        <p className="soon-foot"><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a><Link href="/privacy">Privacy</Link></p>
       </div>
       <picture className="soon-photo">
         <source media="(max-width: 899px)" srcSet="/img/binnenkort-klein.jpg" />
