@@ -27,9 +27,9 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   const isCredit = p.kind === 'credit';
   const title = isCredit ? 'Creditnota' : 'Factuur';
   const line =
-    p.kind === 'lead' ? `Lead SchilderConnect: contact met opdrachtgever voor "${job?.title ?? 'opdracht'}"${job?.city ? ` in ${placeName(job.city)}` : ''}`
+    p.kind === 'lead' ? `Lead SchildersConnect: contact met opdrachtgever voor "${job?.title ?? 'opdracht'}"${job?.city ? ` in ${placeName(job.city)}` : ''}`
     : isCredit ? `Terugbetaling lead "${job?.title ?? 'opdracht'}", creditering van factuur ${(p as any).original?.invoice_number ?? ''}`
-    : `Creditbundel ${p.bundle}: ${p.credits} credits voor SchilderConnect`;
+    : `Creditbundel ${p.bundle}: ${p.credits} credits voor SchildersConnect`;
 
   return (
     <div className="section">

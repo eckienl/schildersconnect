@@ -24,7 +24,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
     const steps: [string, boolean][] = [
       ['Account aangemaakt', true],
       ['Bedrijfsgegevens ingevuld', true],
-      ['Controle door SchilderConnect', false],
+      ['Controle door SchildersConnect', false],
       ['Toegang tot opdrachten: gratis reageren', false],
     ];
     return (
@@ -111,7 +111,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
             {reviews.length === 0 ? (
               <p className="muted" style={{ marginBottom: 0 }}>
                 Nog geen beoordelingen. Na elke klus waarvoor je gekozen bent, vragen we de klant na {REVIEW_AFTER_DAYS} dagen om een beoordeling.
-                Je sterren staan daarna bij al je volgende reacties. Tot dan staat er &ldquo;Nieuw op SchilderConnect&rdquo; bij je reacties.
+                Je sterren staan daarna bij al je volgende reacties. Tot dan staat er &ldquo;Nieuw op SchildersConnect&rdquo; bij je reacties.
               </p>
             ) : (
             <ul className="review-list">

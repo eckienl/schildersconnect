@@ -1,4 +1,4 @@
--- SchilderConnect 003: vier prijsklassen (klein, middel, groot, extra) en 20 welkomstcredits.
+-- SchildersConnect 003: vier prijsklassen (klein, middel, groot, extra) en 20 welkomstcredits.
 -- Veilig om meerdere keren te draaien. Draai eerst 002, dan dit bestand.
 
 alter table public.jobs drop constraint if exists jobs_size_class_check;

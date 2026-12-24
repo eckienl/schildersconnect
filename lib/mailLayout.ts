@@ -24,14 +24,14 @@ export function mailText(title: string, body: string, cta?: MailCta) {
     .replace(/<br\s*\/?>/gi, '\n').replace(/<\/p>/gi, '\n\n').replace(/<\/?(?:p|strong)>/gi, '')
     .replace(/&ldquo;|&rdquo;|&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
     .replace(/[ \t]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
-  return `${title}\n\n${text}${cta ? `\n\n${cta.label}: ${cta.url}` : ''}\n\nSchilderConnect, het landelijke platform voor schilderwerk`;
+  return `${title}\n\n${text}${cta ? `\n\n${cta.label}: ${cta.url}` : ''}\n\nSchildersConnect, het landelijke platform voor schilderwerk`;
 }
 
 export function mailLayout(o: { title: string; body: string; cta?: MailCta; site: string; company: MailCompany; reason?: string }) {
   const { site, company: c } = o;
   const url = o.cta ? escapeHtml(o.cta.url) : '';
   const details = [c.name, c.address, c.kvk && !c.kvk.startsWith('[') ? `KvK ${c.kvk}` : ''].filter((x) => x && !x.startsWith('[')).map(escapeHtml).join(', ');
-  const preview = escapeHtml(mailText('', o.body).split('\n\nSchilderConnect,')[0].replace(/\s+/g, ' ').trim().slice(0, 130));
+  const preview = escapeHtml(mailText('', o.body).split('\n\nSchildersConnect,')[0].replace(/\s+/g, ' ').trim().slice(0, 130));
   const link = `color:${MUTED};text-decoration:underline`;
   return `<!doctype html>
 <html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"><title>${escapeHtml(o.title)}</title>
@@ -45,7 +45,7 @@ export function mailLayout(o: { title: string; body: string; cta?: MailCta; site
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${BG}"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px">
 <tr><td class="pad" bgcolor="${NAVY}" style="background:${NAVY};padding:26px 36px 24px;border-bottom:5px solid ${ORANGE};border-radius:10px 10px 0 0">
-<a href="${site}" style="text-decoration:none;color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:22px;font-weight:bold"><img src="${site}/img/sc-logo-wit.png?v=2" width="230" alt="SchilderConnect" style="display:block;width:230px;max-width:100%;height:auto;border:0;color:#ffffff"></a></td></tr>
+<a href="${site}" style="text-decoration:none;color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:22px;font-weight:bold"><img src="${site}/img/sc-logo-wit.png?v=3" width="242" alt="SchildersConnect" style="display:block;width:242px;max-width:100%;height:auto;border:0;color:#ffffff"></a></td></tr>
 <tr><td class="pad" bgcolor="#ffffff" style="background:#ffffff;padding:36px 36px 22px;border-left:1px solid ${LINE};border-right:1px solid ${LINE}">
 <h1 style="margin:0 0 18px;font-family:${HEAD};font-size:30px;line-height:37px;font-weight:700;color:${NAVY}">${escapeHtml(o.title)}</h1>
 ${paragraphs(o.body)}
@@ -53,6 +53,6 @@ ${o.cta ? `<table role="presentation" class="btnt" cellpadding="0" cellspacing="
 <p style="margin:0 0 14px;font-family:${TEXT};font-size:13px;line-height:19px;color:${MUTED}">Werkt de knop niet? Open dan <a href="${url}" style="${link}">deze link</a>.</p>` : ''}
 </td></tr>
 <tr><td class="pad" bgcolor="#ffffff" style="background:#ffffff;padding:18px 36px 24px;border:1px solid ${LINE};border-radius:0 0 10px 10px;font-family:${TEXT};font-size:14px;line-height:21px;color:${MUTED}">Vraag? Mail naar <a href="mailto:${escapeHtml(c.email)}" style="${link}">${escapeHtml(c.email)}</a>.</td></tr>
-<tr><td class="pad" align="center" style="padding:20px 36px 8px;font-family:${TEXT};font-size:12px;line-height:19px;color:${MUTED}">${o.reason ?? 'Je krijgt deze mail omdat je een account hebt bij SchilderConnect.'}<br>${details}<br><a href="${site}/voorwaarden" style="${link}">Voorwaarden</a> &nbsp; <a href="${site}/privacy" style="${link}">Privacy</a></td></tr>
+<tr><td class="pad" align="center" style="padding:20px 36px 8px;font-family:${TEXT};font-size:12px;line-height:19px;color:${MUTED}">${o.reason ?? 'Je krijgt deze mail omdat je een account hebt bij SchildersConnect.'}<br>${details}<br><a href="${site}/voorwaarden" style="${link}">Voorwaarden</a> &nbsp; <a href="${site}/privacy" style="${link}">Privacy</a></td></tr>
 </table></td></tr></table></body></html>`;
 }

@@ -25,6 +25,6 @@ export async function GET(req: Request) {
   for (const r of rows) lines.push([nlTime(r.at), LOG_LABEL[r.action]?.[0] ?? r.action, r.email, r.detail, r.ip, deviceName(r.ua), nlTime(r.handled_at), r.handled_by].map(cell).join(';'));
   const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' });
   return new Response('\ufeff' + lines.join('\r\n'), {
-    headers: { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': `attachment; filename="logboek-schilderconnect-${today}.csv"`, 'Cache-Control': 'no-store' },
+    headers: { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': `attachment; filename="logboek-schildersconnect-${today}.csv"`, 'Cache-Control': 'no-store' },
   });
 }

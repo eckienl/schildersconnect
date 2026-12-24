@@ -3,7 +3,7 @@ import { JsonLd, faqPage } from '../components/JsonLd';
 import { PAY_WINDOW_HOURS, leadPriceText } from '@/lib/config';
 import { LegalPage } from '../components/LegalPage';
 
-export const metadata = { title: 'Veelgestelde vragen – SchilderConnect' };
+export const metadata = { title: 'Veelgestelde vragen – SchildersConnect' };
 
 const PARTICULIER: [string, string][] = [
   ['Wat kost het om een opdracht te plaatsen?', 'Niets. Plaatsen, reacties ontvangen en een schilder kiezen is gratis en vrijblijvend.'],
@@ -11,11 +11,11 @@ const PARTICULIER: [string, string][] = [
   ['Hoe snel krijg ik reacties?', 'Dat hangt af van hoeveel schilders er in jouw regio beschikbaar zijn. We mailen je zodra er een reactie binnenkomt. Komt er na een paar dagen niets, pas dan je omschrijving aan of neem contact met ons op.'],
   ['Kan ik mijn opdracht nog aanpassen?', 'Ja, zolang hij open staat. Ga naar je opdracht en klik op Bewerken. Heb je al een schilder gekozen, dan ligt het budget vast.'],
   ['Zijn de schilders gecontroleerd?', 'Ja. We controleren elke schilder voordat hij opdrachten ziet: KvK-inschrijving, verzekering en portfolio.'],
-  ['Zijn de beoordelingen echt?', 'Alleen een klant die de schilder via SchilderConnect heeft gekozen kan een beoordeling geven, nadat de schilder de lead heeft betaald, en maar één keer per schilder die hij kiest. We tonen ook negatieve beoordelingen. Of het werk is uitgevoerd controleren we niet; het is de eigen ervaring van de klant.'],
+  ['Zijn de beoordelingen echt?', 'Alleen een klant die de schilder via SchildersConnect heeft gekozen kan een beoordeling geven, nadat de schilder de lead heeft betaald, en maar één keer per schilder die hij kiest. We tonen ook negatieve beoordelingen. Of het werk is uitgevoerd controleren we niet; het is de eigen ervaring van de klant.'],
 ];
 const SCHILDER: [string, string][] = [
   ['Ziet de klant mijn bedrijfsnaam?', 'Pas als de klant jou kiest en je de lead hebt betaald. Daarvoor ben je voor de klant “Schilder A uit jouw plaats”, met je beoordeling, bericht en prijsindicatie. Zo kan niemand je buiten het platform om opzoeken, en kies je klant op je aanbod. Zet daarom je naam of website niet in je bericht.'],
-  ['Wat kost SchilderConnect voor een schilder?', `${leadPriceText()} per lead, voor elke klus hetzelfde. Je betaalt alleen als een klant jou kiest; er zijn geen andere kosten.`],
+  ['Wat kost SchildersConnect voor een schilder?', `${leadPriceText()} per lead, voor elke klus hetzelfde. Je betaalt alleen als een klant jou kiest; er zijn geen andere kosten.`],
   ['Wat is een lead precies?', 'Een klant die jou zelf heeft gekozen uit de reacties op zijn opdracht. Pas dan betaal je, en krijg je naam, telefoonnummer, e-mail en adres. Een klant kiest maximaal 3 schilders per klus, dus je deelt de klant met hooguit 2 anderen; bevestig je binnen 48 uur niet, dan vervalt de keuze (laat je dat drie keer gebeuren, dan staat je account 14 dagen op pauze); je eigen lead blijft gewoon van jou.'],
   ['Hoe betaal ik?', `Met iDEAL, direct nadat de klant jou kiest. Je hebt ${PAY_WINDOW_HOURS} uur om te bevestigen; daarna vervalt de keuze en kan de klant iemand anders kiezen. Je krijgt meteen een factuur met btw.`],
   ['Krijg ik mijn geld terug als ik de opdracht niet krijg?', 'Nee. Een lead betekent contact met een klant die jou zelf koos; of je de opdracht krijgt hangt af van je offerte en het gesprek. Alleen als er door een fout van ons iets misgaat, bijvoorbeeld als je na betaling de contactgegevens niet krijgt, herstellen we dat of betalen we de lead terug. Vermoed je een nepaanvraag, meld het dan bij de opdracht, dan pakken wij het aan.'],

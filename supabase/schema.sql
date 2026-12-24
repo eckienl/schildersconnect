@@ -1,4 +1,4 @@
--- SchilderConnect database schema
+-- SchildersConnect database schema
 -- Run this once in Supabase: SQL Editor -> New query -> paste -> Run.
 -- All tables have Row Level Security enabled without policies: the browser
 -- (anon key) cannot read or write anything directly. The Next.js server uses
@@ -189,7 +189,7 @@ begin
 
   update painters set credits = credits + r.credits_charged where id = r.painter_id;
   insert into credit_transactions (painter_id, amount, reason, job_id, note)
-  values (r.painter_id, r.credits_charged, 'terugboeking', r.job_id, 'Match teruggeboekt door SchilderConnect');
+  values (r.painter_id, r.credits_charged, 'terugboeking', r.job_id, 'Match teruggeboekt door SchildersConnect');
   update responses set status = 'refunded' where id = p_response;
   return 'ok';
 end;

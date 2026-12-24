@@ -32,7 +32,7 @@ export async function sendMail(to: string | undefined | null, subject: string, t
   }
   try {
     await getTransporter().sendMail({
-      from: process.env.MAIL_FROM || `SchilderConnect <${process.env.SMTP_USER}>`,
+      from: process.env.MAIL_FROM || `SchildersConnect <${process.env.SMTP_USER}>`,
       to,
       subject,
       html: mailLayout({ title, body, cta, site: SITE_BASE, company: COMPANY }),

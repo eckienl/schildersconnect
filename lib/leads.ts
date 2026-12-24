@@ -44,7 +44,7 @@ export async function startLeadPayment(opts: { responseId: string; painterId: st
   try {
     const payment = await createPayment({
       amountCents: Math.round(LEAD_PRICE_CENTS * (1 + VAT)),
-      description: `SchilderConnect lead: ${opts.jobTitle}`.slice(0, 120),
+      description: `SchildersConnect lead: ${opts.jobTitle}`.slice(0, 120),
       redirectUrl: `${back}?betaling=${purchaseId}`,
       webhookUrl: `${site}/api/mollie/webhook`,
       purchaseId: purchaseId!,

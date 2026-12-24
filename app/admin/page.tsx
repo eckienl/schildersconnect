@@ -272,7 +272,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
   return (
     <DashShell title="Beheer" icon="shield" menu={await adminMenu()} active={tab === 'schilders' ? '/admin' : `/admin?tab=${tab}`}>
       <div className="dash-head">
-        <div><div className="muted small">Beheer</div><h1>SchilderConnect admin</h1></div>
+        <div><div className="muted small">Beheer</div><h1>SchildersConnect admin</h1></div>
       </div>
       <div className="stack">
         {quickLoginOn() && (

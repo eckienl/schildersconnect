@@ -1,4 +1,4 @@
--- SchilderConnect 006: van credits naar een vaste prijs per lead.
+-- SchildersConnect 006: van credits naar een vaste prijs per lead.
 -- Een lead = de klant kiest een schilder. De schilder betaalt dan via iDEAL en krijgt direct de contactgegevens.
 -- Betaalt hij niet binnen 48 uur, dan vervalt de keuze en kan de klant iemand anders kiezen.
 -- Veilig om meerdere keren te draaien. Draai eerst 002, 003 en 005.

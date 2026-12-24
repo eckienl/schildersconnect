@@ -13,7 +13,7 @@ export const DEMO_USERS: Record<DemoRole, { email: string; name: string; phone: 
   particulier: { email: 'demo-particulier@schildersconnect.nl', name: 'Sanne de Vries', phone: '06 12 34 56 78', role: 'particulier', label: 'Particulier' },
   schilder_nieuw: { email: 'demo-schilder-nieuw@schildersconnect.nl', name: 'Mark Jansen', phone: '06 23 45 67 89', role: 'schilder', label: 'Schilder (in behandeling)' },
   schilder: { email: 'demo-schilder@schildersconnect.nl', name: 'Peter van Dijk', phone: '06 98 76 54 32', role: 'schilder', label: 'Schilder (goedgekeurd)' },
-  admin: { email: 'demo-admin@schildersconnect.nl', name: 'Beheer SchilderConnect', phone: '030 000 00 00', role: 'admin', label: 'Admin' },
+  admin: { email: 'demo-admin@schildersconnect.nl', name: 'Beheer SchildersConnect', phone: '030 000 00 00', role: 'admin', label: 'Admin' },
 };
 
 export function demoPassword(email: string) {

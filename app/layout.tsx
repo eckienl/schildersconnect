@@ -18,16 +18,16 @@ const display = Anton({ subsets: ['latin'], weight: '400', variable: '--font-dis
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_BASE),
-  title: 'SchilderConnect – vind de juiste schilder voor jouw schilderwerk',
+  title: 'SchildersConnect – vind de juiste schilder voor jouw schilderwerk',
   description:
     'Plaats gratis je schilderklus en ontvang reacties van gescreende schilders uit jouw regio. Je kiest zelf met wie je in contact komt.',
-  applicationName: 'SchilderConnect',
+  applicationName: 'SchildersConnect',
   openGraph: {
     type: 'website',
     locale: 'nl_NL',
-    siteName: 'SchilderConnect',
+    siteName: 'SchildersConnect',
     url: '/',
-    title: 'SchilderConnect – vind de juiste schilder voor jouw schilderwerk',
+    title: 'SchildersConnect – vind de juiste schilder voor jouw schilderwerk',
     description: 'Plaats gratis je schilderklus en ontvang reacties van gescreende schilders uit jouw regio.',
   },
   twitter: { card: 'summary_large_image' },
@@ -40,8 +40,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="nl" className={`${face.variable} ${display.variable}`}>
       <body className={DEMO_ENABLED && isConfigured ? 'has-demo' : undefined}>
         <JsonLd data={[
-          { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${SITE_BASE}/#organisatie`, name: 'SchilderConnect', url: SITE_BASE, logo: `${SITE_BASE}/icon.svg`, areaServed: 'NL', description: 'Platform dat particulieren, bedrijven en VvE’s in contact brengt met gescreende schilders in heel Nederland.' },
-          { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE_BASE}/#website`, name: 'SchilderConnect', url: SITE_BASE, inLanguage: 'nl-NL', publisher: { '@id': `${SITE_BASE}/#organisatie` } },
+          { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${SITE_BASE}/#organisatie`, name: 'SchildersConnect', url: SITE_BASE, logo: `${SITE_BASE}/icon.svg`, areaServed: 'NL', description: 'Platform dat particulieren, bedrijven en VvE’s in contact brengt met gescreende schilders in heel Nederland.' },
+          { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE_BASE}/#website`, name: 'SchildersConnect', url: SITE_BASE, inLanguage: 'nl-NL', publisher: { '@id': `${SITE_BASE}/#organisatie` } },
         ]} />
         <Header />
         {!isConfigured && <SetupNotice />}

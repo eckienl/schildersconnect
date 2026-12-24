@@ -4,7 +4,7 @@ import { ARTICLES } from '@/lib/articles';
 import { Icon } from '../components/Icon';
 
 export const metadata: Metadata = {
-  title: 'Tips voor je schilderklus – SchilderConnect',
+  title: 'Tips voor je schilderklus – SchildersConnect',
   description: 'Praktische tips: een goede schilder kiezen, offertes vergelijken en buitenschilderwerk op tijd plannen.',
   alternates: { canonical: '/tips' },
 };

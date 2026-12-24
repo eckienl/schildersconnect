@@ -24,7 +24,7 @@ export function Footer() {
           <Link href="/registreren?rol=schilder">Aanmelden</Link>
         </div>
         <div>
-          <h4>SchilderConnect</h4>
+          <h4>SchildersConnect</h4>
           <Link href="/#zakelijk">Voor bedrijven &amp; VvE</Link>
           <Link href="/veelgestelde-vragen">Veelgestelde vragen</Link>
           <Link href="/contact">Contact</Link>

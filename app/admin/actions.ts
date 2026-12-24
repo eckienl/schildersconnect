@@ -29,7 +29,7 @@ export async function approvePainter(formData: FormData) {
   const id = clean(formData.get('id'), 64);
   await db().from('painters').update({ status: 'approved', approved_at: new Date().toISOString(), admin_note: '' }).eq('id', id);
   const c = await painterContact(id);
-  await sendMail(c.email, 'Je aanmelding is goedgekeurd', `Welkom bij SchilderConnect, ${c.company ?? ''}!`,
+  await sendMail(c.email, 'Je aanmelding is goedgekeurd', `Welkom bij SchildersConnect, ${c.company ?? ''}!`,
     `<p>Je aanmelding is goedgekeurd. Je kunt nu opdrachten bekijken en er gratis op reageren. Je betaalt alleen als een klant jou kiest.</p>`,
     { label: 'Bekijk opdrachten', url: `${await siteUrl()}/schilder/opdrachten` });
   redirect('/admin?m=goedgekeurd');
@@ -48,7 +48,7 @@ export async function setPainterStatus(formData: FormData) {
       `<p>Om je aanmelding af te ronden hebben we nog het volgende nodig:</p><p><strong>${note || 'Neem contact met ons op.'}</strong></p>`,
       { label: 'Gegevens aanvullen', url: `${await siteUrl()}/schilder/aanmelden` });
   } else if (status === 'rejected') {
-    await sendMail(c.email, 'Je aanmelding bij SchilderConnect', 'Je aanmelding is niet goedgekeurd', `<p>${note || 'Neem contact met ons op als je denkt dat dit niet klopt.'}</p>`);
+    await sendMail(c.email, 'Je aanmelding bij SchildersConnect', 'Je aanmelding is niet goedgekeurd', `<p>${note || 'Neem contact met ons op als je denkt dat dit niet klopt.'}</p>`);
   }
   redirect('/admin?m=opgeslagen');
 }
@@ -83,7 +83,7 @@ export async function refundMatch(formData: FormData) {
   // First the money (if paid through Mollie); only when that worked do we change the records.
   if (purchase?.mollie_payment_id && MOLLIE_ENABLED) {
     try {
-      await refundPayment(purchase.mollie_payment_id, Math.round(purchase.price_eur * 1.21), 'Terugbetaling lead SchilderConnect');
+      await refundPayment(purchase.mollie_payment_id, Math.round(purchase.price_eur * 1.21), 'Terugbetaling lead SchildersConnect');
     } catch (e) {
       console.error('[refund]', e);
       redirect('/admin?tab=matches&m=terugbetaling_mislukt');

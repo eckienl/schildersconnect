@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: { params: Promise<{ plaats: s
   if (!p) return {};
   return {
     alternates: { canonical: `/schilders/${p.slug}` },
-    title: `Schilder in ${p.name} – gratis reacties van gescreende schilders | SchilderConnect`,
+    title: `Schilder in ${p.name} – gratis reacties van gescreende schilders | SchildersConnect`,
     description: `Op zoek naar een schilder in ${p.name}? Plaats gratis je opdracht en ontvang reacties van gescreende schilders uit ${p.isProvince ? 'jouw provincie' : `${p.name} en omgeving`}. Je kiest zelf wie je gegevens krijgt.`,
   };
 }

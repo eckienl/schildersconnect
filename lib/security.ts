@@ -68,7 +68,7 @@ async function raiseAlarm(who: Who, reason: string) {
   const url = `${await siteUrl()}/admin?tab=beveiliging`;
   for (const to of await adminAddresses()) await sendMail(
     to,
-    'Beveiligingsalarm SchilderConnect',
+    'Beveiligingsalarm SchildersConnect',
     'Er gebeurt iets ongewoons',
     `<p><strong>${reason}</strong></p>
      <p>Account: ${who.email || 'onbekend'}<br>Tijd: ${nlTime()}<br>Apparaat: ${(deviceName(info.ua) || 'onbekend')}${info.where ? `<br>Locatie (ongeveer): ${info.where}` : ''}<br>IP-adres: ${info.ip || 'onbekend'}</p>
@@ -92,7 +92,7 @@ export async function logLogin(who: Who & { role?: string }, how: 'wachtwoord' |
   for (const addr of await adminAddresses()) {
     await sendMail(
       addr,
-      known ? 'Nieuwe inlog op het beheer van SchilderConnect' : 'Let op: inlog op het beheer vanaf een nieuw apparaat',
+      known ? 'Nieuwe inlog op het beheer van SchildersConnect' : 'Let op: inlog op het beheer vanaf een nieuw apparaat',
       known ? 'Er is ingelogd op het beheer' : 'Inlog vanaf een nieuw apparaat',
       `<p>Account: ${who.email}<br>Tijd: ${nlTime()}<br>Apparaat: ${(deviceName(info.ua) || 'onbekend')}${info.where ? `<br>Locatie (ongeveer): ${info.where}` : ''}<br>IP-adres: ${info.ip || 'onbekend'}${how === 'zonder_wachtwoord' ? '<br>Manier: zonder wachtwoord (testfase)' : ''}</p>
        <p>Was jij dit? Dan hoef je niets te doen. Zo niet: wijzig direct je wachtwoord en blokkeer het account in Supabase.</p>`,
@@ -155,7 +155,7 @@ export async function logDownload(who: Who, rows: number) {
 export async function passwordChanged(who: Who) {
   const info = await insert(who, 'wachtwoord_gewijzigd', 'via Wachtwoord vergeten');
   await sendMail(who.email, 'Je wachtwoord is gewijzigd', 'Je wachtwoord is gewijzigd',
-    `<p>Het wachtwoord van je account bij SchilderConnect is zojuist gewijzigd. Op andere apparaten ben je uitgelogd.</p>
+    `<p>Het wachtwoord van je account bij SchildersConnect is zojuist gewijzigd. Op andere apparaten ben je uitgelogd.</p>
      <p>Tijd: ${nlTime()}<br>Apparaat: ${deviceName(info.ua) || 'onbekend'}${info.where ? `<br>Locatie (ongeveer): ${info.where}` : ''}</p>
      <p>Was jij dit? Dan hoef je niets te doen.</p>
      <p><strong>Was jij dit niet?</strong> Dan heeft iemand anders waarschijnlijk toegang tot je mailbox. Wijzig eerst het wachtwoord van je e-mail, kies daarna via de knop een nieuw wachtwoord bij ons en laat het ons weten.</p>`,

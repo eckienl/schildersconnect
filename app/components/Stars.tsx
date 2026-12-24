@@ -20,5 +20,5 @@ export function Stars({ value, count, size = 16 }: { value: number; count?: numb
 export function RatingOrNew({ rating }: { rating?: { avg: number; count: number } | null }) {
   return rating && rating.count > 0
     ? <Stars value={rating.avg} count={rating.count} />
-    : <span className="label-new">Nieuw op SchilderConnect</span>;
+    : <span className="label-new">Nieuw op SchildersConnect</span>;
 }
