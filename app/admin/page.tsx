@@ -13,7 +13,7 @@ import { expireUnpaidLeads } from '@/lib/leads';
 import { DashShell } from '@/app/components/DashShell';
 import { QUICK_LOGIN_EMAIL, quickLoginOn } from '@/lib/quickLogin';
 import { Flash } from '@/app/components/Flash';
-import { approvePainter, cancelPurchase, confirmPurchase, refundMatch, rejectReport, removeJob, setPainterStatus, toggleReview } from './actions';
+import { approvePainter, cancelPurchase, confirmPurchase, refundMatch, rejectReport, removeJob, setPainterStatus, toggleReview, liftPause } from './actions';
 
 export const dynamic = 'force-dynamic';
 
@@ -77,7 +77,16 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
                   <span>{p.profiles?.full_name}</span>{reveal(p.id, p.profiles?.email, 'email')}{reveal(p.id, p.profiles?.phone, 'phone')}{showLink(p.id)}
                 </div>
               </div>
-              <span className={`badge ${STATUS[p.status]?.[1]}`}>{STATUS[p.status]?.[0]}</span>
+              <div className="row">
+                {p.paused_until && new Date(p.paused_until).getTime() > Date.now() && (
+                  <form action={liftPause}>
+                    <input type="hidden" name="painter_id" value={p.id} />
+                    <span className="badge badge-red">Pauze tot {new Date(p.paused_until).toLocaleDateString('nl-NL')}</span>
+                    <button className="btn btn-ghost btn-sm" type="submit">Pauze opheffen</button>
+                  </form>
+                )}
+                <span className={`badge ${STATUS[p.status]?.[1]}`}>{STATUS[p.status]?.[0]}</span>
+              </div>
             </div>
             <dl className="kv" style={{ marginTop: 12 }}>
               <dt>KvK</dt>

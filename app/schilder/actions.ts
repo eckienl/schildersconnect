@@ -75,6 +75,7 @@ export async function respond(formData: FormData) {
   const { profile, painter } = await requirePainterProfile();
   const jobId = clean(formData.get('job_id'), 64);
   if (!painter || painter.status !== 'approved') redirect('/schilder');
+  if (painter.paused_until && new Date(painter.paused_until).getTime() > Date.now()) redirect(`/schilder/klus/${jobId}?m=gepauzeerd`);
   const client = db();
 
   const { data: job } = await client.from('jobs').select('id, status').eq('id', jobId).maybeSingle();

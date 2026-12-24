@@ -1,0 +1,3 @@
+-- Applied via Supabase MCP (migration 017_herinnering_pauze):
+-- painters.paused_until / paused_at, responses.reminded_at / final_reminded_at,
+-- pause_unreliable_painters(): 3 lapsed choices (since last pause, within 90 days) => 14 days pause.

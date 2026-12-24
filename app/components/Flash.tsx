@@ -23,6 +23,7 @@ const MESSAGES: Record<string, { type: 'error' | 'success' | 'info'; text: strin
   // painter
   aangemeld: { type: 'success', text: 'Bedankt! Je aanmelding is in behandeling. We controleren je gegevens, meestal binnen 2 werkdagen.' },
   gereageerd: { type: 'success', text: 'Je reactie is verstuurd. Je betaalt pas als de klant jou kiest. Een lead is contact met de klant, geen gegarandeerde opdracht.' },
+  gepauzeerd: { type: 'error', text: 'Je account staat tijdelijk op pauze, omdat je drie keer een keuze van een klant hebt laten verlopen. Je kunt weer reageren zodra de pauze voorbij is.' },
   vol: { type: 'error', text: 'Deze klus is vol: de klant heeft drie schilders gekozen of er staan al acht reacties. Reageren kan niet meer.' },
   al_gereageerd: { type: 'info', text: 'Je hebt al op deze klus gereageerd.' },
   betaalverzoek_volgt: { type: 'success', text: 'Bedankt! Je ontvangt een betaalverzoek. Zodra we de betaling hebben, zie je hier de contactgegevens.' },

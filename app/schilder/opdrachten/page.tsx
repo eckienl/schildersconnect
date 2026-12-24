@@ -5,6 +5,7 @@ import { painterMenu } from '@/lib/menus';
 import { JOB_TYPES } from '@/lib/config';
 import { availableJobs, JOBS_PER_PAGE } from '@/lib/available';
 import { DashShell } from '@/app/components/DashShell';
+import { PauseNotice } from '../PauseNotice';
 import { JobRow } from '../JobRow';
 import { AutoSubmit } from './AutoSubmit';
 
@@ -35,6 +36,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ r
 
   return (
     <DashShell title="Schildersaccount" icon="roller" menu={await painterMenu(painter)} active="/schilder/opdrachten">
+      <PauseNotice until={painter.paused_until} />
       <div className="dash-head"><h1>Beschikbare opdrachten</h1></div>
       <p className="muted">Reageren is gratis. Je betaalt alleen als de klant jou kiest: één vaste prijs per lead.</p>
       <AutoSubmit>

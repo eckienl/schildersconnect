@@ -1,6 +1,7 @@
 import { availableJobs } from '@/lib/available';
 import { ratingsFor, REVIEW_AFTER_DAYS } from '@/lib/reviews';
 import { Stars } from '@/app/components/Stars';
+import { PauseNotice } from './PauseNotice';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { requireProfile } from '@/lib/session';
@@ -99,6 +100,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
             <Link href="/schilder/betalingen">Bevestig en betaal</Link>
           </div>
         )}
+        <PauseNotice until={painter.paused_until} />
         <div className="grid grid-3">
           <div className="stat"><div className="num">{waiting}</div><div className="lbl">Wachten op jouw bevestiging</div></div>
           <div className="stat"><div className="num">{mine?.length ?? 0}</div><div className="lbl">Reacties verstuurd</div></div>

@@ -127,3 +127,11 @@ export async function toggleReview(formData: FormData) {
   if (data) await db().from('reviews').update({ status: data.status === 'published' ? 'hidden' : 'published' }).eq('id', id);
   redirect('/admin?tab=beoordelingen');
 }
+
+/** Lift a painter's pause early (for instance when there was a good reason). */
+export async function liftPause(formData: FormData) {
+  await requireAdmin();
+  const id = clean(formData.get('painter_id'), 64);
+  await db().from('painters').update({ paused_until: null, paused_at: new Date().toISOString() }).eq('id', id);
+  redirect('/admin?m=opgeslagen');
+}
