@@ -33,6 +33,7 @@ export async function sendMail(to: string | undefined | null, subject: string, t
   try {
     await getTransporter().sendMail({
       from: process.env.MAIL_FROM || `SchildersConnect <${process.env.SMTP_USER}>`,
+      replyTo: COMPANY.email, // the sender is noreply@; an answer still reaches us
       to,
       subject,
       html: mailLayout({ title, body, cta, site: SITE_BASE, company: COMPANY }),
