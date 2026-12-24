@@ -117,6 +117,7 @@ export async function setNewPassword(_prev: AuthState, formData: FormData): Prom
   const { data } = await supabase.auth.getUser();
   if (!data.user) return { error: 'De link is verlopen. Vraag een nieuwe aan via “Wachtwoord vergeten”.' };
   const { error } = await supabase.auth.updateUser({ password });
+  if (error && (error.code === 'insufficient_aal' || /aal2/i.test(error.message))) redirect('/beveiliging/tweestaps?next=%2Fwachtwoord-nieuw');
   if (error) return { error: /different|same/i.test(error.message) ? 'Kies een ander wachtwoord dan je oude.' : 'Opslaan lukte niet. Probeer het opnieuw.' };
   // Whoever was still logged in elsewhere (perhaps not the owner) is out now, and the owner hears about the change.
   await supabase.auth.signOut({ scope: 'others' }).then(() => null, () => null);

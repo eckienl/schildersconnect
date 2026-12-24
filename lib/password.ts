@@ -3,7 +3,7 @@ export const PASSWORD_RULES = [
   { id: 'len', label: 'Minimaal 8 tekens', test: (p: string) => p.length >= 8 },
   { id: 'letter', label: 'Een letter', test: (p: string) => /[A-Za-zÀ-ÿ]/.test(p) },
   { id: 'digit', label: 'Een cijfer', test: (p: string) => /\d/.test(p) },
-  { id: 'sign', label: 'Een teken, zoals ! ? # of @', test: (p: string) => /[^A-Za-zÀ-ÿ0-9\s]/.test(p) },
+  { id: 'sign', label: 'Een teken, zoals ! of ?', test: (p: string) => /[^A-Za-zÀ-ÿ0-9\s]/.test(p) },
 ] as const;
 
 /** null when fine, else the message to show. */
