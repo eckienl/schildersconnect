@@ -73,7 +73,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
       <section className="m-wrap m-trust-wrap">
         <ul className="c-trust">
           <li><Icon name="shield" size={20} />Gecontroleerd op KvK en verzekering</li>
-          <li><Icon name="user" size={20} />Alleen jouw gekozen schilder krijgt je gegevens</li>
+          <li><Icon name="user" size={20} />Alleen de schilders die jij kiest krijgen je gegevens</li>
           <li><Icon name="chat" size={20} />Vergelijk berichten en prijsindicaties</li>
           <li><Icon name="pin" size={20} />Schilders in heel Nederland</li>
         </ul>
@@ -88,7 +88,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
           <ol className="m-steps">
             <li><span className="m-num" aria-hidden="true">1</span><h3>Beschrijf je klus</h3><p>Soort werk, maten en eventueel foto’s. Je naam en nummer blijven afgeschermd.</p></li>
             <li><span className="m-num" aria-hidden="true">2</span><h3>Vergelijk de reacties</h3><p>Schilders uit de buurt sturen een bericht en een prijsindicatie, rustig naast elkaar.</p></li>
-            <li><span className="m-num" aria-hidden="true">3</span><h3>Kies je schilder</h3><p>Alleen hij krijgt je gegevens. Hij bevestigt binnen 48 uur en neemt contact op.</p></li>
+            <li><span className="m-num" aria-hidden="true">3</span><h3>Kies tot 3 schilders</h3><p>Alleen zij krijgen je gegevens. Ze bevestigen binnen 48 uur en nemen contact op.</p></li>
           </ol>
           <BoxLink href="/klus-plaatsen">Plaats je klus gratis</BoxLink>
         </div>
