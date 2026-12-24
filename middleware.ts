@@ -21,6 +21,8 @@ function canonicalRedirect(request: NextRequest) {
 
 /** Pages that stay reachable while the site is closed: the page itself, logging in, the admin area, payments and legal texts. */
 const ALWAYS_OPEN = /^\/(binnenkort|api|auth|inloggen|beveiliging|admin|wachtwoord-vergeten|wachtwoord-nieuw|privacy|voorwaarden|contact|robots\.txt|opengraph-image)(\/|$|\?)/;
+/** A real login. Asking for a new password also leaves an "auth-token-code-verifier" cookie; that one is not a login. */
+const isLoginCookie = (name: string) => name.startsWith('sb-') && /-auth-token(\.\d+)?$/.test(name);
 const CHECK_EVERY_MS = 30_000;
 let siteOpen = { value: true, at: 0 };
 
@@ -46,7 +48,7 @@ export async function middleware(request: NextRequest) {
 
   const path = request.nextUrl.pathname;
   const cookies = request.cookies.getAll();
-  const insider = cookies.some((c) => c.name === 'sc_voorproef' || (c.name.startsWith('sb-') && c.name.includes('auth-token')));
+  const insider = cookies.some((c) => c.name === 'sc_voorproef' || isLoginCookie(c.name));
   if (path === '/binnenkort' ? !insider : !insider && !ALWAYS_OPEN.test(path)) {
     const open = await isSiteOpen(url, key);
     if (open && path === '/binnenkort') return NextResponse.redirect(new URL('/', request.url), 307);
