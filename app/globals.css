@@ -1356,3 +1356,21 @@ main:has(.m-painter) + .footer, main:has(.m-painter) ~ .footer { margin-top: 0; 
 .label-new { display: inline-block; font-size: 0.85rem; font-weight: 600; color: var(--orange-text); background: var(--orange-soft, #fff1e7); padding: 2px 8px; border-radius: 6px; }
 .seen-as { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 12px 14px; margin-bottom: 12px; background: var(--panel); border-radius: var(--radius-ctl); }
 .seen-as .small:last-child { flex-basis: 100%; }
+
+/* Header actions: every control the same height, border and corner, so the row lines up */
+.header-actions { align-items: center; }
+.header-actions form { display: flex; margin: 0; }
+.header-actions .btn-sm, .header-actions .mobile-menu-button { height: 44px; min-height: 44px; box-sizing: border-box; border: 1px solid var(--line); border-radius: var(--radius-ctl); background: var(--white); color: var(--navy); box-shadow: none; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); line-height: 1; }
+.header-actions .btn-navy.btn-sm { background: var(--navy); color: var(--white); border-color: var(--navy); }
+.header-actions .mobile-menu-button { width: 44px; padding: 0; }
+@media (max-width: 560px) { .header-actions .btn-ghost.btn-sm { width: 44px; padding: 0; } }
+
+/* One height for buttons everywhere, so buttons side by side always line up */
+.btn { min-height: 48px; box-sizing: border-box; line-height: 1.2; }
+.btn-sm { min-height: 40px; }
+.btn svg { flex-shrink: 0; display: block; }
+.row > form, .resp-actions > form, .dash-head form, .actions > form { display: flex; margin: 0; }
+.resp-actions { align-items: flex-start; }
+.resp-actions .confirm > summary { min-height: 48px; }
+.row .confirm > summary { min-height: 40px; }
+.header-actions .btn-sm { min-height: 44px; }
