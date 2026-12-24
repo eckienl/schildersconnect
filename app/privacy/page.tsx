@@ -13,6 +13,7 @@ export default function Page() {
       <ul>
         <li><strong>Opdrachtgevers:</strong> naam, e-mailadres, telefoonnummer, postcode en plaats, de opdracht en foto&apos;s.</li>
         <li><strong>Schilders:</strong> naam, e-mailadres, telefoonnummer, bedrijfsgegevens (KvK, vestiging, website), betaal- en factuurgegevens.</li>
+        <li><strong>Aanmelden voor de start:</strong> je e-mailadres en of je klant of schilder bent. Alleen met je toestemming, voor één mail zodra we live zijn. Daarna verwijderen we het. Eerder weg? Mail ons.</li>
         <li>Technische gegevens die nodig zijn om in te loggen en de site veilig te houden.</li>
       </ul>
       <h2>Waarvoor gebruiken we ze?</h2>

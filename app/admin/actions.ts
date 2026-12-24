@@ -1,6 +1,7 @@
 'use server';
 
 import { redirect } from 'next/navigation';
+import { cookies } from 'next/headers';
 import { requireAdminSecondStep } from '@/lib/mfa';
 import { db } from '@/lib/supabase/admin';
 import { getSession } from '@/lib/session';
@@ -9,6 +10,7 @@ import { eur, inclVat } from '@/lib/config';
 import { MOLLIE_ENABLED, refundPayment } from '@/lib/mollie';
 import { sendMail } from '@/lib/mail';
 import { siteUrl } from '@/lib/site';
+import { PREVIEW_COOKIE } from '@/lib/launch';
 import { mailPaid } from '@/lib/notify';
 import { logQuery, readLogFilter } from '@/lib/securityLogKinds';
 
@@ -149,4 +151,21 @@ export async function handleLogEntry(formData: FormData) {
   const page = parseInt(back.get('pagina') ?? '1', 10) || 1;
   const filter = readLogFilter({ soort: back.get('soort'), periode: back.get('periode'), account: back.get('account') });
   redirect(`/admin?tab=beveiliging&${logQuery(filter, page > 1 ? { pagina: String(page) } : {})}`);
+}
+
+/** Open the whole site for visitors, or show them the "binnenkort" page again. */
+export async function setSiteOpen(formData: FormData) {
+  await requireAdmin();
+  const { profile } = await getSession();
+  const open = formData.get('open') === 'ja';
+  const { error } = await db().from('site_state').update({ is_open: open, changed_at: new Date().toISOString(), changed_by: profile?.email ?? '' }).eq('id', true);
+  if (!error) await db().from('security_log').insert({ user_id: profile?.id ?? null, email: profile?.email ?? '', action: open ? 'site_open' : 'site_dicht', detail: '' });
+  redirect(`/admin?m=${error ? 'fout' : open ? 'site_open' : 'site_dicht'}`);
+}
+
+/** Lets this browser through while the site is closed, also when logged out: to test it like a visitor. */
+export async function setPreview() {
+  await requireAdmin();
+  (await cookies()).set(PREVIEW_COOKIE, '1', { httpOnly: true, secure: true, sameSite: 'lax', path: '/', maxAge: 60 * 60 * 24 * 30 });
+  redirect('/admin?m=voorproef');
 }

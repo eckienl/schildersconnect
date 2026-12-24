@@ -18,4 +18,4 @@ export const COMPANY = {
 };
 
 /** Public base URL for canonical links, sitemap and structured data (no request needed). */
-export const SITE_BASE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://schildersconnect-eckiemedia.vercel.app').replace(/\/$/, '');
+export const SITE_BASE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://schildersconnect.nl').replace(/\/$/, '');

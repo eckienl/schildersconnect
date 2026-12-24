@@ -19,6 +19,23 @@ function canonicalRedirect(request: NextRequest) {
   return NextResponse.redirect(target, 308);
 }
 
+/** Pages that stay reachable while the site is closed: the page itself, logging in, the admin area, payments and legal texts. */
+const ALWAYS_OPEN = /^\/(binnenkort|api|auth|inloggen|beveiliging|admin|wachtwoord-vergeten|wachtwoord-nieuw|privacy|voorwaarden|contact|robots\.txt|opengraph-image)(\/|$|\?)/;
+const CHECK_EVERY_MS = 30_000;
+let siteOpen = { value: true, at: 0 };
+
+/** The switch in the admin area (table site_state). Asked at most every 30 seconds; if the database is silent, the last answer holds. */
+async function isSiteOpen(url: string, key: string) {
+  if (Date.now() - siteOpen.at < CHECK_EVERY_MS) return siteOpen.value;
+  try {
+    const res = await fetch(`${url}/rest/v1/rpc/site_is_open`, {
+      method: 'POST', headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' }, body: '{}', cache: 'no-store', signal: AbortSignal.timeout(2500),
+    });
+    if (res.ok) siteOpen = { value: (await res.json()) !== false, at: Date.now() };
+  } catch { /* keep the last answer */ }
+  return siteOpen.value;
+}
+
 export async function middleware(request: NextRequest) {
   const moved = canonicalRedirect(request);
   if (moved) return moved;
@@ -26,6 +43,22 @@ export async function middleware(request: NextRequest) {
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   let response = NextResponse.next({ request });
   if (!url || !key) return response;
+
+  const path = request.nextUrl.pathname;
+  const cookies = request.cookies.getAll();
+  const insider = cookies.some((c) => c.name === 'sc_voorproef' || (c.name.startsWith('sb-') && c.name.includes('auth-token')));
+  if (path === '/binnenkort' ? !insider : !insider && !ALWAYS_OPEN.test(path)) {
+    const open = await isSiteOpen(url, key);
+    if (open && path === '/binnenkort') return NextResponse.redirect(new URL('/', request.url), 307);
+    if (!open && path !== '/binnenkort') {
+      const soon = request.nextUrl.clone();
+      soon.pathname = '/binnenkort';
+      const page = NextResponse.rewrite(soon);
+      page.headers.set('X-Robots-Tag', 'noindex');
+      page.headers.set('Cache-Control', 'no-store');
+      return page;
+    }
+  }
 
   const supabase = createServerClient(url, key, {
     cookies: {

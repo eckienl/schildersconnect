@@ -1,0 +1,54 @@
+import Link from 'next/link';
+import { COMPANY } from '@/lib/site';
+import { LAUNCH_CONSENT } from '@/lib/launch';
+
+export const metadata = {
+  title: 'SchildersConnect gaat binnenkort open',
+  description: 'Plaats straks gratis je schilderklus en krijg tot 3 offertes van gescreende schilders uit de buurt.',
+  robots: { index: false, follow: false },
+};
+
+const ERRORS: Record<string, string> = {
+  mail: 'Vul een geldig e-mailadres in.',
+  akkoord: 'Zet het vinkje aan, dan mogen we je mailen.',
+  later: 'Het lukte even niet. Probeer het over een paar minuten opnieuw.',
+};
+
+export default async function Page({ searchParams }: { searchParams: Promise<{ aangemeld?: string; fout?: string }> }) {
+  const sp = await searchParams;
+  const error = ERRORS[sp.fout ?? ''];
+  return (
+    <div className="soon">
+      <div className="soon-text">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="soon-logo" src="/img/sc-logo-wit.png?v=3" width={948} height={181} alt="SchildersConnect" />
+        <div className="soon-main">
+          <h1>Nog even de laatste laag</h1>
+          <p className="soon-lead">SchildersConnect gaat binnenkort open. Straks plaats je hier gratis je schilderklus, krijg je tot 3 offertes van gescreende schilders uit de buurt en kies je zelf.</p>
+          {sp.aangemeld ? (
+            <div className="soon-done" role="status"><strong>Gelukt.</strong> Je krijgt één mail zodra we live zijn.</div>
+          ) : (
+            <form className="soon-form" method="post" action="/api/binnenkort">
+              {error && <p className="soon-error" role="alert">{error}</p>}
+              <fieldset>
+                <legend>Wat zoek je?</legend>
+                <label><input type="radio" name="kind" value="klant" defaultChecked /><span>Ik zoek een schilder</span></label>
+                <label><input type="radio" name="kind" value="schilder" /><span>Ik ben schilder</span></label>
+              </fieldset>
+              <label className="soon-field"><span>E-mailadres</span><input type="email" name="email" required maxLength={200} autoComplete="email" placeholder="naam@voorbeeld.nl" /></label>
+              <div className="soon-trap" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
+              <label className="soon-consent"><input type="checkbox" name="akkoord" value="ja" required /><span>{LAUNCH_CONSENT} Lees de <Link href="/privacy">privacyverklaring</Link>.</span></label>
+              <button className="btn btn-orange">Mail mij bij de start</button>
+            </form>
+          )}
+        </div>
+        <p className="soon-foot"><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a><Link href="/privacy">Privacy</Link><Link href="/inloggen">Inloggen</Link></p>
+      </div>
+      <picture className="soon-photo">
+        <source media="(max-width: 899px)" srcSet="/img/binnenkort-klein.jpg" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/img/binnenkort.jpg" width={1080} height={1240} alt="Een half geverfde blauwe muur met een ladder en een emmer verf ervoor" />
+      </picture>
+    </div>
+  );
+}

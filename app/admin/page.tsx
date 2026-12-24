@@ -15,6 +15,8 @@ import { QUICK_LOGIN_EMAIL, quickLoginOn } from '@/lib/quickLogin';
 import { Flash } from '@/app/components/Flash';
 import { approvePainter, cancelPurchase, confirmPurchase, refundMatch, rejectReport, removeJob, setPainterStatus, toggleReview, liftPause, handleLogEntry } from './actions';
 import { SecurityLog } from './SecurityLog';
+import { LaunchBox } from './LaunchBox';
+import { launchState } from '@/lib/launch';
 import { LOG_PER_PAGE, logPage, openAttention } from '@/lib/securityLog';
 import { readLogFilter } from '@/lib/securityLogKinds';
 
@@ -62,6 +64,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
   // Revenue this month excl. VAT: paid leads minus credit notes. A refunded lead counts, its credit note subtracts it again.
   const revenue = (month ?? []).reduce((sum: number, p: any) => sum + p.price_eur, 0) / 100;
   const leadsThisMonth = (month ?? []).filter((p: any) => p.kind === 'lead').length;
+
+  const launch = await launchState();
 
   let content: React.ReactNode = null;
 
@@ -281,6 +285,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
           </div>
         )}
         <Flash code={sp.m} />
+        {tab === 'schilders' && <LaunchBox {...launch} />}
         <div className="grid grid-4">
           <div className="stat"><div className="num">{pendingCount ?? 0}</div><div className="lbl">Schilders wachten op controle</div></div>
           <div className="stat"><div className="num">{openJobs ?? 0}</div><div className="lbl">Open opdrachten</div></div>

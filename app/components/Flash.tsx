@@ -1,5 +1,8 @@
 const MESSAGES: Record<string, { type: 'error' | 'success' | 'info'; text: string }> = {
   // generic
+  site_open: { type: 'success', text: 'De site gaat open. Binnen een minuut ziet iedereen de hele site.' },
+  site_dicht: { type: 'success', text: 'De site gaat dicht. Binnen een minuut zien bezoekers alleen de pagina “binnenkort”.' },
+  voorproef: { type: 'success', text: 'Deze browser kan 30 dagen de hele site zien, ook als je bent uitgelogd. Log uit om te testen als bezoeker.' },
   opgeslagen: { type: 'success', text: 'Opgeslagen.' },
   fout: { type: 'error', text: 'Er ging iets mis. Probeer het opnieuw.' },
   // customer

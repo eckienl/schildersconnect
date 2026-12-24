@@ -1,0 +1,2 @@
+-- Applied via Supabase MCP (migration 019_binnenkort): site_state (open/closed switch), site_is_open() for the middleware,
+-- launch_signups (e-mail addresses that want one mail at the launch, with the consent text they agreed to). Service role only.

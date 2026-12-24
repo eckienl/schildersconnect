@@ -1453,3 +1453,39 @@ main:has(.m-painter) + .footer, main:has(.m-painter) ~ .footer { margin-top: 0; 
   .log-day li { grid-template-columns: 52px minmax(0, 1fr); }
   .log-what { grid-column: 2; }
 }
+
+/* "Binnenkort": the only page visitors see until the site opens */
+body:has(.soon) .header, body:has(.soon) .footer, body:has(.soon) .mobile-cta { display: none; }
+.soon { display: grid; min-height: 100vh; min-height: 100svh; background: var(--navy); color: var(--white); }
+.soon-text { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-6); padding: var(--space-6) var(--space-5); min-width: 0; }
+.soon-logo { display: block; width: 260px; max-width: 80%; height: auto; }
+.soon-main { max-width: 520px; }
+.soon h1 { font-family: var(--face-display); font-weight: 400; font-size: clamp(2.5rem, 11vw, 4.6rem); line-height: 1.12; letter-spacing: 0; margin: 0 0 var(--space-4); color: var(--white); overflow-wrap: break-word; }
+.soon-lead { font-size: 1.1rem; line-height: 1.55; margin: 0 0 var(--space-5); color: #d5deed; }
+.soon-form { display: grid; gap: var(--space-4); }
+.soon-form fieldset { border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+.soon-form legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.soon-form fieldset label { position: relative; cursor: pointer; }
+.soon-form fieldset input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.soon-form fieldset span { height: 100%; display: grid; place-items: center; text-align: center; min-height: 48px; padding: var(--space-2); border: 2px solid #44587d; border-radius: var(--radius-ctl); font-weight: 600; }
+.soon-form fieldset input:checked + span { border-color: var(--orange); background: #1d3358; }
+.soon-form fieldset input:focus-visible + span { outline: 3px solid var(--white); outline-offset: 2px; }
+.soon-field { display: grid; gap: var(--space-1); font-weight: 600; }
+.soon-field input { min-height: 52px; width: 100%; border: 0; border-radius: var(--radius-ctl); padding: 0 var(--space-4); font: inherit; font-weight: 400; font-size: 1.05rem; background: var(--white); color: var(--ink); }
+.soon-consent { display: flex; gap: var(--space-3); align-items: flex-start; font-size: 0.95rem; line-height: 1.5; color: #d5deed; cursor: pointer; }
+.soon-consent input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--orange-btn); }
+.soon a { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
+.soon .btn { min-height: 54px; font-size: 1.08rem; justify-self: start; padding-inline: var(--space-6); }
+.soon-trap { position: absolute; left: -9999px; }
+.soon-error { margin: 0; padding: var(--space-3) var(--space-4); border-radius: var(--radius-ctl); background: var(--red-soft); color: var(--red); font-weight: 600; }
+.soon-done { padding: var(--space-5); border-radius: var(--radius-ctl); background: #1d3358; border-left: 5px solid var(--orange); font-size: 1.1rem; }
+.soon-foot { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: 0; font-size: 0.92rem; }
+.soon-foot a { padding: var(--space-2) 0; }
+.soon-photo { display: block; min-width: 0; }
+.soon-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+@media (max-width: 899px) { .soon-photo { order: -1; } .soon-photo img { height: 24svh; object-position: 50% 30%; } .soon-text { padding-top: var(--space-5); } }
+@media (max-width: 480px) { .soon .btn { justify-self: stretch; } }
+@media (min-width: 900px) { .soon { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } .soon-text { padding: var(--space-8) clamp(var(--space-8), 6vw, 110px); } .soon-photo { position: relative; } .soon-photo img { position: absolute; inset: 0; } }
+.launch { border-top: 5px solid var(--orange); }
+.launch h2 { margin: 0 0 var(--space-2); }
+.launch p { margin: 0 0 var(--space-3); }
