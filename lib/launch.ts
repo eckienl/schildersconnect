@@ -3,7 +3,7 @@ import { cookies } from 'next/headers';
 import { db } from './supabase/admin';
 
 /** Shown next to the tick box and stored with every address, as proof of what someone agreed to. */
-export const LAUNCH_CONSENT = 'Ja, mail mij één keer zodra SchildersConnect live is. Daarna wordt mijn adres verwijderd.';
+export const LAUNCH_CONSENT = 'Ja, mail mij zodra SchildersConnect live is. Daarna wordt mijn adres verwijderd.';
 /** Cookie that lets this browser see the whole site while it is still closed for visitors. */
 export const PREVIEW_COOKIE = 'sc_voorproef';
 

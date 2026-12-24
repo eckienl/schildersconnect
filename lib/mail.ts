@@ -23,7 +23,7 @@ function getTransporter() {
   return transporter;
 }
 
-export async function sendMail(to: string | undefined | null, subject: string, title: string, body: string, cta?: { label: string; url: string }) {
+export async function sendMail(to: string | undefined | null, subject: string, title: string, body: string, cta?: { label: string; url: string }, extra: { reason?: string; unsubscribe?: string } = {}) {
   if (!to) return;
   if (to.endsWith('@schildersconnect.nl') && to.startsWith('demo-')) return; // never mail demo accounts
   if (!MAIL_ENABLED) {
@@ -36,8 +36,9 @@ export async function sendMail(to: string | undefined | null, subject: string, t
       replyTo: COMPANY.email, // the sender is noreply@; an answer still reaches us
       to,
       subject,
-      html: mailLayout({ title, body, cta, site: SITE_BASE, company: COMPANY }),
-      text: mailText(title, body, cta),
+      html: mailLayout({ title, body, cta, site: SITE_BASE, company: COMPANY, ...extra }),
+      text: mailText(title, body, cta, extra.unsubscribe),
+      ...(extra.unsubscribe ? { headers: { 'List-Unsubscribe': `<${extra.unsubscribe}>` } } : {}),
     });
   } catch (e) {
     console.error('[mail fout]', subject, e);

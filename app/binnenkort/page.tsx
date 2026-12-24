@@ -26,7 +26,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ a
           <h1>Nog even de laatste laag</h1>
           <p className="soon-lead">SchildersConnect gaat binnenkort open. Straks plaats je hier gratis je schilderklus, krijg je tot 3 offertes van gescreende schilders uit de buurt en kies je zelf.</p>
           {sp.aangemeld ? (
-            <div className="soon-done" role="status"><strong>Gelukt.</strong> Je krijgt één mail zodra we live zijn.</div>
+            <div className="soon-done" role="status"><strong>Gelukt.</strong> We hebben je een bevestiging gemaild. Je hoort van ons zodra we live zijn.</div>
           ) : (
             <form className="soon-form" method="post" action="/api/binnenkort">
               {error && <p className="soon-error" role="alert">{error}</p>}

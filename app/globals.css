@@ -1489,3 +1489,5 @@ body:has(.soon) .header, body:has(.soon) .footer, body:has(.soon) .mobile-cta { 
 .launch { border-top: 5px solid var(--orange); }
 .launch h2 { margin: 0 0 var(--space-2); }
 .launch p { margin: 0 0 var(--space-3); }
+
+@media (min-width: 900px) { .soon-single { grid-template-columns: minmax(0, 1fr); } }

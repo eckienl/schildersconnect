@@ -28,7 +28,7 @@ export default function Page() {
         <li><strong>Betalingen en facturen</strong> van schilders verwerken. Dat is nodig voor onze afspraak en de belastingwet verplicht ons om facturen te bewaren.</li>
         <li><strong>Schilders controleren</strong> voordat ze opdrachten zien. Daar hebben we een goede reden voor: klanten moeten op onze schilders kunnen vertrouwen.</li>
         <li><strong>Het platform veilig en eerlijk houden.</strong> We zien wanneer er wordt ingelogd en wie contactgegevens bekijkt, zodat we misbruik van jouw gegevens ontdekken. Probeert iemand te vroeg contactgegevens te delen, dan weigeren we het bericht en leggen we dat vast. Ook hier hebben we een goede reden voor: de bescherming van onze gebruikers.</li>
-        <li><strong>Een mail bij de start sturen.</strong> Dat doen we alleen met jouw toestemming. Je kunt die altijd intrekken door ons te mailen.</li>
+        <li><strong>Een mail bij de start sturen.</strong> Dat doen we alleen met jouw toestemming. Je kunt die altijd intrekken met de afmeldlink in de bevestigingsmail, of door ons te mailen.</li>
       </ul>
 
       <h2>Wie ziet jouw gegevens?</h2>
@@ -48,7 +48,7 @@ export default function Page() {
         <li><strong>Klussen:</strong> tot 2 jaar na sluiting. Daarna verwijderen we de klus, de foto&rsquo;s en de reacties automatisch. Een klus die open blijft staan zonder activiteit, verwijderen we ook na 2 jaar. De beoordeling van de schilder blijft staan.</li>
         <li><strong>Facturen:</strong> 7 jaar, omdat de belastingwet dat verplicht.</li>
         <li><strong>Gegevens over inloggen en beveiliging:</strong> maximaal 1 jaar.</li>
-        <li><strong>Je aanmelding voor de start:</strong> tot we je die ene mail hebben gestuurd.</li>
+        <li><strong>Je aanmelding voor de start:</strong> tot we je hebben gemaild dat we live zijn, of tot je je afmeldt.</li>
       </ul>
 
       <h2>Neemt de computer beslissingen over jou?</h2>

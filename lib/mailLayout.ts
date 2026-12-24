@@ -22,15 +22,15 @@ const paragraphs = (html: string) =>
   safeBody(html).replace(/<p>/gi, `<p class="t" style="margin:0 0 14px;font-family:${TEXT};font-size:17px;line-height:26px;color:${INK}">`);
 
 /** Plain-text version: better for spam filters and for people who read mail as text. */
-export function mailText(title: string, body: string, cta?: MailCta) {
+export function mailText(title: string, body: string, cta?: MailCta, unsubscribe?: string) {
   const text = safeBody(body)
     .replace(/<br\s*\/?>/gi, '\n').replace(/<\/p>/gi, '\n\n').replace(/<\/?(?:p|strong)>/gi, '')
     .replace(/&ldquo;|&rdquo;|&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
     .replace(/[ \t]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
-  return `${title}\n\n${text}${cta ? `\n\n${cta.label}: ${cta.url}` : ''}\n\nSchildersConnect, het landelijke platform voor schilderwerk`;
+  return `${title}\n\n${text}${cta ? `\n\n${cta.label}: ${cta.url}` : ''}${unsubscribe ? `\n\nAfmelden: ${unsubscribe}` : ''}\n\nSchildersConnect, het landelijke platform voor schilderwerk`;
 }
 
-export function mailLayout(o: { title: string; body: string; cta?: MailCta; site: string; company: MailCompany; reason?: string }) {
+export function mailLayout(o: { title: string; body: string; cta?: MailCta; site: string; company: MailCompany; reason?: string; unsubscribe?: string }) {
   const { site, company: c } = o;
   const url = o.cta ? escapeHtml(o.cta.url) : '';
   const details = [c.name, c.address, c.kvk && !c.kvk.startsWith('[') ? `KvK ${c.kvk}` : ''].filter((x) => x && !x.startsWith('[')).map(escapeHtml).join(', ');
@@ -58,6 +58,6 @@ ${o.cta ? `<table role="presentation" class="btnt" cellpadding="0" cellspacing="
 <p class="m" style="margin:0 0 8px;font-family:${TEXT};font-size:14px;line-height:21px;color:${MUTED}">Werkt de knop niet? Open dan <a href="${url}" style="${link}">deze link</a>.</p>` : ''}
 </td></tr>
 <tr><td class="pad" style="padding:0 36px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid ${LINE};font-size:0;line-height:0">&nbsp;</td></tr></table></td></tr>
-<tr><td class="pad m" style="padding:14px 36px 8px;font-family:${TEXT};font-size:13px;line-height:21px;color:${MUTED}">Vraag? Mail naar <a href="mailto:${escapeHtml(c.email)}" style="${link}">${escapeHtml(c.email)}</a>.<br>${o.reason ?? 'Je krijgt deze mail omdat je een account hebt bij SchildersConnect.'}<br>${details}<br><a href="${site}/voorwaarden" style="${link}">Voorwaarden</a> &nbsp; <a href="${site}/privacy" style="${link}">Privacy</a></td></tr>
+<tr><td class="pad m" style="padding:14px 36px 8px;font-family:${TEXT};font-size:13px;line-height:21px;color:${MUTED}">Vraag? Mail naar <a href="mailto:${escapeHtml(c.email)}" style="${link}">${escapeHtml(c.email)}</a>.<br>${o.reason ?? 'Je krijgt deze mail omdat je een account hebt bij SchildersConnect.'}<br>${details}<br><a href="${site}/voorwaarden" style="${link}">Voorwaarden</a> &nbsp; <a href="${site}/privacy" style="${link}">Privacy</a>${o.unsubscribe ? ` &nbsp; <a href="${escapeHtml(o.unsubscribe)}" style="${link}">Afmelden</a>` : ''}</td></tr>
 </table></td></tr></table></body></html>`;
 }
