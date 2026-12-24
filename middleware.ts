@@ -19,8 +19,10 @@ function canonicalRedirect(request: NextRequest) {
   return NextResponse.redirect(target, 308);
 }
 
-/** Pages that stay reachable while the site is closed: the page itself, logging in, the admin area, payments and legal texts. */
-const ALWAYS_OPEN = /^\/(binnenkort|api|auth|inloggen|beveiliging|admin|wachtwoord-vergeten|wachtwoord-nieuw|privacy|voorwaarden|contact|robots\.txt|opengraph-image)(\/|$|\?)/;
+/** The owners' own way in. While the site is closed the normal login page is hidden, this one is not. Password and app code do the real protecting. */
+const OWNER_LOGIN = '/inlogbrian';
+/** Pages that stay reachable while the site is closed: the page itself, the admin area, payments and legal texts. */
+const ALWAYS_OPEN = /^\/(binnenkort|api|auth|beveiliging|admin|wachtwoord-vergeten|wachtwoord-nieuw|privacy|voorwaarden|contact|robots\.txt|opengraph-image)(\/|$|\?)/;
 /** A real login. Asking for a new password also leaves an "auth-token-code-verifier" cookie; that one is not a login. */
 const isLoginCookie = (name: string) => name.startsWith('sb-') && /-auth-token(\.\d+)?$/.test(name);
 const CHECK_EVERY_MS = 30_000;
@@ -47,6 +49,13 @@ export async function middleware(request: NextRequest) {
   if (!url || !key) return response;
 
   const path = request.nextUrl.pathname;
+  if (path.toLowerCase().replace(/\/$/, '') === OWNER_LOGIN) {
+    const login = request.nextUrl.clone();
+    login.pathname = '/inloggen';
+    const page = NextResponse.rewrite(login, { request });
+    page.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    return page;
+  }
   const cookies = request.cookies.getAll();
   const insider = cookies.some((c) => c.name === 'sc_voorproef' || isLoginCookie(c.name));
   if (path === '/binnenkort' ? !insider : !insider && !ALWAYS_OPEN.test(path)) {
