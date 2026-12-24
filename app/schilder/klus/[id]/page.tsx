@@ -41,6 +41,9 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   if (!job || job.status === 'removed') notFound();
   const { data: mine } = await client.from('responses').select('*').eq('job_id', id).eq('painter_id', painter.id).maybeSingle();
   const myRating = (await ratingsFor([painter.id])).get(painter.id);
+  // Lapsed choices that count towards a pause (within 90 days, since the last pause).
+  const since = new Date(Math.max(Date.now() - 90 * 864e5, painter.paused_at ? new Date(painter.paused_at).getTime() : 0)).toISOString();
+  const { count: lapsed } = await client.from('responses').select('id', { count: 'exact', head: true }).eq('painter_id', painter.id).eq('status', 'expired').gt('selected_at', since);
   if (mine?.status === 'chosen') await logDataView(profile, `contactgegevens klant bij klus ${id}`);
   const { data: invoice } = mine
     ? await client.from('purchases').select('id, invoice_number').eq('response_id', mine.id).eq('kind', 'lead').in('status', ['paid', 'refunded']).maybeSingle()
@@ -156,6 +159,12 @@ export default async function Page({ params, searchParams }: { params: Promise<{
               elkaars contactgegevens. Telefoonnummers, e-mailadressen en links worden uit je bericht gefilterd; contact buiten het platform om
               vóór een keuze van de klant is niet toegestaan.
             </p>
+            {(lapsed ?? 0) >= 2 && (
+              <div className="alert alert-warn" role="status">
+                <strong>Let op: je hebt al {lapsed} keer een keuze van een klant laten verlopen.</strong> Reageer alleen als je deze klus echt wilt doen.
+                Kiest de klant jou en bevestig je niet binnen {PAY_WINDOW_HOURS} uur, dan staat je account 14 dagen op pauze en kun je niet reageren op nieuwe klussen.
+              </div>
+            )}
             <form action={respond} className="form">
               <input type="hidden" name="job_id" value={job.id} />
               <div className="field">
