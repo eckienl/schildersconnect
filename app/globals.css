@@ -1491,3 +1491,14 @@ body:has(.soon) .header, body:has(.soon) .footer, body:has(.soon) .mobile-cta { 
 .launch p { margin: 0 0 var(--space-3); }
 
 @media (min-width: 900px) { .soon-single { grid-template-columns: minmax(0, 1fr); } }
+
+/* Binnenkort form: one height, one corner, one gap for every block */
+.soon-form { gap: 14px; }
+.soon-form fieldset { gap: 10px; min-width: 0; }
+.soon-form fieldset label { display: block; min-width: 0; }
+.soon-form fieldset span { box-sizing: border-box; height: 54px; min-height: 54px; padding: 0 var(--space-2); font-size: 1rem; line-height: 1.2; white-space: nowrap; border-radius: 12px; }
+.soon-field input { box-sizing: border-box; height: 54px; min-height: 54px; border-radius: 12px; }
+.soon-form .btn, .soon-main form .btn { box-sizing: border-box; height: 54px; min-height: 54px; border-radius: 12px; }
+.soon-error, .soon-done { border-radius: 12px; }
+.soon-form .soon-consent { margin: 2px 0; }
+.soon-form .btn { justify-self: stretch; width: 100%; }

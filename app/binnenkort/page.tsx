@@ -31,8 +31,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ a
             <form className="soon-form" method="post" action="/api/binnenkort">
               {error && <p className="soon-error" role="alert">{error}</p>}
               <fieldset>
-                <legend>Wat zoek je?</legend>
-                <label><input type="radio" name="kind" value="klant" defaultChecked /><span>Ik zoek een schilder</span></label>
+                <legend>Ben je klant of schilder?</legend>
+                <label><input type="radio" name="kind" value="klant" defaultChecked /><span>Ik ben klant</span></label>
                 <label><input type="radio" name="kind" value="schilder" /><span>Ik ben schilder</span></label>
               </fieldset>
               <label className="soon-field"><span>E-mailadres</span><input type="email" name="email" required maxLength={200} autoComplete="email" placeholder="naam@voorbeeld.nl" /></label>
