@@ -1352,3 +1352,7 @@ main:has(.m-painter) + .footer, main:has(.m-painter) ~ .footer { margin-top: 0; 
   .m-map-panel .nl-city.major:hover text, .m-map-panel .nl-city.major:focus-visible text { font-size: 21px; }
   .m-map-panel .nl-city:not(.major):hover text, .m-map-panel .nl-city:not(.major):focus-visible text { font-size: 19px; }
 }
+/* "New" label for painters without reviews, and the painter's preview of how a customer sees him */
+.label-new { display: inline-block; font-size: 0.85rem; font-weight: 600; color: var(--orange-text); background: var(--orange-soft, #fff1e7); padding: 2px 8px; border-radius: 6px; }
+.seen-as { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 12px 14px; margin-bottom: 12px; background: var(--panel); border-radius: var(--radius-ctl); }
+.seen-as .small:last-child { flex-basis: 100%; }

@@ -7,7 +7,7 @@ import { MAX_CHOSEN_PER_JOB } from '@/lib/config';
 import { maskContact } from '@/lib/contactGuard';
 import { anonName, hideIdentity } from '@/lib/identity';
 import { ratingsFor } from '@/lib/reviews';
-import { Stars } from '../../components/Stars';
+import { RatingOrNew } from '../../components/Stars';
 import { DashShell } from '../../components/DashShell';
 import { Flash } from '../../components/Flash';
 import { chooseResponse, declineResponse } from '../actions';
@@ -69,7 +69,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
                         <div className="resp-who">
                           <h3>{nameOf(r)}</h3>
                           <div className="meta">
-                            {ratings.get(r.painters?.id) && <Stars value={ratings.get(r.painters?.id)!.avg} count={ratings.get(r.painters?.id)!.count} />}
+                            <RatingOrNew rating={ratings.get(r.painters?.id)} />
                             {r.painters?.insured && <span>Verzekerd</span>}
                             <span>Op: <Link href={`/account/klus/${r.job_id}`}>{job?.title}</Link></span>
                           </div>

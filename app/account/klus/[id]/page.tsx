@@ -9,7 +9,7 @@ import { budgetLabel } from '@/lib/budget';
 import { maskContact } from '@/lib/contactGuard';
 import { anonName, hideIdentity } from '@/lib/identity';
 import { ratingsFor } from '@/lib/reviews';
-import { Stars } from '@/app/components/Stars';
+import { RatingOrNew } from '@/app/components/Stars';
 import { customerMenu } from '@/lib/menus';
 import { DashShell } from '@/app/components/DashShell';
 import { Icon } from '@/app/components/Icon';
@@ -105,7 +105,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
                     <div>
                       <h3 style={{ margin: 0 }}>{name}</h3>
                       <div className="meta">
-                        {rating && <Stars value={rating.avg} count={rating.count} />}
+                        <RatingOrNew rating={rating} />
                         <span className="badge badge-green">Gescreend</span>
                         {p?.insured && <span className="badge">Verzekerd</span>}
                       </div>

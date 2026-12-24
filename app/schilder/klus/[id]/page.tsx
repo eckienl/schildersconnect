@@ -14,6 +14,8 @@ import { Icon } from '@/app/components/Icon';
 import { painterMenu } from '@/lib/menus';
 import { JobDetails } from '@/app/components/JobDetails';
 import { payLead, reportMatch, respond } from '../../actions';
+import { ratingsFor } from '@/lib/reviews';
+import { RatingOrNew } from '@/app/components/Stars';
 
 export const dynamic = 'force-dynamic';
 
@@ -38,6 +40,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const { data: job } = await client.from('jobs').select('*, profiles(full_name, phone, email)').eq('id', id).maybeSingle();
   if (!job || job.status === 'removed') notFound();
   const { data: mine } = await client.from('responses').select('*').eq('job_id', id).eq('painter_id', painter.id).maybeSingle();
+  const myRating = (await ratingsFor([painter.id])).get(painter.id);
   if (mine?.status === 'chosen') await logDataView(profile, `contactgegevens klant bij klus ${id}`);
   const { data: invoice } = mine
     ? await client.from('purchases').select('id, invoice_number').eq('response_id', mine.id).eq('kind', 'lead').in('status', ['paid', 'refunded']).maybeSingle()
@@ -89,6 +92,14 @@ export default async function Page({ params, searchParams }: { params: Promise<{
         {mine ? (
           <div className="card">
             <h3>Jouw reactie</h3>
+            {mine.status !== 'chosen' && (
+              <div className="seen-as">
+                <span className="small muted">Zo ziet de klant je:</span>
+                <strong>Schilder uit {placeName(painter.city ?? '')}</strong>
+                <RatingOrNew rating={myRating} />
+                <span className="small muted">Je bedrijfsnaam ziet de klant pas als je bevestigd en betaald hebt.</span>
+              </div>
+            )}
             <p style={{ whiteSpace: 'pre-wrap' }}>{mine.message}</p>
             {mine.price_indication && <p className="small muted">Prijsindicatie: {mine.price_indication}</p>}
 

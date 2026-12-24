@@ -1,5 +1,5 @@
 import { availableJobs } from '@/lib/available';
-import { ratingsFor } from '@/lib/reviews';
+import { ratingsFor, REVIEW_AFTER_DAYS } from '@/lib/reviews';
 import { Stars } from '@/app/components/Stars';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
@@ -104,16 +104,21 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
           <div className="stat"><div className="num">{mine?.length ?? 0}</div><div className="lbl">Reacties verstuurd</div></div>
           <div className="stat"><div className="num">{matches}</div><div className="lbl">Leads: klanten met wie je contact hebt</div></div>
         </div>
-        {reviews.length > 0 && (
-          <div className="card">
+        <div className="card">
             <div className="row between"><h3 style={{ margin: 0 }}>Je beoordelingen</h3>{rating && <Stars value={rating.avg} count={rating.count} />}</div>
+            {reviews.length === 0 ? (
+              <p className="muted" style={{ marginBottom: 0 }}>
+                Nog geen beoordelingen. Na elke klus waarvoor je gekozen bent, vragen we de klant na {REVIEW_AFTER_DAYS} dagen om een beoordeling.
+                Je sterren staan daarna bij al je volgende reacties. Tot dan staat er &ldquo;Nieuw op SchilderConnect&rdquo; bij je reacties.
+              </p>
+            ) : (
             <ul className="review-list">
               {reviews.map((r: any) => (
                 <li key={r.id}><Stars value={r.rating} size={14} /> {r.body ? <span>&ldquo;{r.body}&rdquo;</span> : <span className="muted">Geen toelichting</span>} <span className="small muted">{new Date(r.created_at).toLocaleDateString('nl-NL')}</span></li>
               ))}
             </ul>
-          </div>
-        )}
+            )}
+        </div>
         <div className="row between" style={{ marginTop: 18 }}>
           <h2 style={{ fontSize: '1.2rem', margin: 0 }}>Nieuwste opdrachten</h2>
           <Link href="/schilder/opdrachten" className="link-arrow">Alle {freshTotal.toLocaleString('nl-NL')} opdrachten</Link>

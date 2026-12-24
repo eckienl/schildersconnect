@@ -15,3 +15,10 @@ export function Stars({ value, count, size = 16 }: { value: number; count?: numb
     </span>
   );
 }
+
+/** Stars when a painter has reviews; otherwise an honest "new" label instead of an empty spot. */
+export function RatingOrNew({ rating }: { rating?: { avg: number; count: number } | null }) {
+  return rating && rating.count > 0
+    ? <Stars value={rating.avg} count={rating.count} />
+    : <span className="label-new">Nieuw op SchilderConnect</span>;
+}
