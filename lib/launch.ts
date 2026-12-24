@@ -21,7 +21,8 @@ export const CLOSED_TEXT = 'SchildersConnect is nog niet open. Laat je e-mailadr
 
 /** New accounts only once the site is open, or in a browser an admin has marked for testing. Checked on the server, not just hidden. */
 export async function accountsClosed() {
-  if ((await cookies()).get(PREVIEW_COOKIE)?.value === '1') return false;
-  const { data } = await db().from('site_state').select('is_open').maybeSingle();
-  return data?.is_open === false;
+  const { data } = await db().from('site_state').select('is_open, preview_token').maybeSingle();
+  if (data?.is_open) return false;
+  const token = (await cookies()).get(PREVIEW_COOKIE)?.value;
+  return !token || !data?.preview_token || token !== data.preview_token;
 }

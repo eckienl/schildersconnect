@@ -9,7 +9,6 @@ import { homeFor } from '@/lib/session';
 import { clean } from '@/lib/sanitize';
 import { isConfigured } from '@/lib/env';
 import { CLOSED_TEXT, accountsClosed } from '@/lib/launch';
-import { QUICK_LOGIN_EMAIL, quickLoginOn } from '@/lib/quickLogin';
 import { logFailedLogin, logLogin, passwordChanged } from '@/lib/security';
 
 function safeNext(next: string) {
@@ -34,17 +33,6 @@ export async function signIn(_prev: AuthState, formData: FormData): Promise<Auth
 
   const supabase = await createAuthClient();
 
-  // TIJDELIJK (testfase): het beheerdersadres komt binnen zonder wachtwoord. Zie lib/quickLogin.ts.
-  if (!password && email === QUICK_LOGIN_EMAIL && quickLoginOn()) {
-    const { data: link, error: linkError } = await db().auth.admin.generateLink({ type: 'magiclink', email });
-    const token_hash = link?.properties?.hashed_token;
-    if (linkError || !token_hash) return { error: 'Snel inloggen lukte niet. Probeer het opnieuw.' };
-    const { data: verified, error: otpError } = await supabase.auth.verifyOtp({ type: 'magiclink', token_hash });
-    if (otpError || !verified.user) return { error: 'Snel inloggen lukte niet. Probeer het opnieuw.' };
-    const { data: qp } = await db().from('profiles').select('role').eq('id', verified.user.id).maybeSingle();
-    await logLogin({ id: verified.user.id, email, role: qp?.role }, 'zonder_wachtwoord');
-    redirect(next || '/admin');
-  }
   if (!password) return { error: 'Vul je wachtwoord in.' };
 
   const { data, error } = await supabase.auth.signInWithPassword({ email, password });

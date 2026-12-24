@@ -1,0 +1,2 @@
+-- Applied via Supabase MCP (migration 022_dichte_site_echt_dicht): site_state.preview_token, closed_site_access(token)
+-- (admin with app code, or secret preview token), and no table rights at all for anon/authenticated.

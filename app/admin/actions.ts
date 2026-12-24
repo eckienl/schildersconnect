@@ -166,6 +166,8 @@ export async function setSiteOpen(formData: FormData) {
 /** Lets this browser through while the site is closed, also when logged out: to test it like a visitor. */
 export async function setPreview() {
   await requireAdmin();
-  (await cookies()).set(PREVIEW_COOKIE, '1', { httpOnly: true, secure: true, sameSite: 'lax', path: '/', maxAge: 60 * 60 * 24 * 30 });
+  const { data } = await db().from('site_state').select('preview_token').maybeSingle();
+  if (!data?.preview_token) redirect('/admin?m=fout');
+  (await cookies()).set(PREVIEW_COOKIE, data.preview_token, { httpOnly: true, secure: true, sameSite: 'lax', path: '/', maxAge: 60 * 60 * 24 * 30 });
   redirect('/admin?m=voorproef');
 }
