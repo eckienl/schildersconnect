@@ -7,8 +7,7 @@ export default function Page() {
   // The address is still missing: leave it out rather than show a placeholder to visitors.
   const address = COMPANY.address.startsWith('[') ? '' : `${COMPANY.address}, `;
   return (
-    <LegalPage title="Privacyverklaring" updated="concept december 2026">
-      <div className="alert alert-warn" style={{ marginBottom: 20 }}>Concepttekst. Laat deze verklaring nakijken voordat het platform officieel live gaat.</div>
+    <LegalPage title="Privacyverklaring" updated="december 2026">
       <p>SchildersConnect brengt mensen met een schilderklus in contact met schilders. Daarvoor hebben we gegevens van je nodig. Hier lees je welke, waarom, en wat je rechten zijn.</p>
 
       <h2>Wie is verantwoordelijk?</h2>

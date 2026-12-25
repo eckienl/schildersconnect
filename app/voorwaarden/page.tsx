@@ -6,10 +6,7 @@ export const metadata = { title: 'Algemene voorwaarden – SchildersConnect' };
 
 export default function Page() {
   return (
-    <LegalPage title="Algemene voorwaarden" updated="concept december 2026">
-      <div className="alert alert-warn" style={{ marginBottom: 20 }}>
-        Concepttekst. Laat deze voorwaarden nakijken door een jurist voordat het platform officieel live gaat.
-      </div>
+    <LegalPage title="Algemene voorwaarden" updated="december 2026">
       <h2>1. Wie we zijn en wat we doen</h2>
       <p>
         SchildersConnect ({COMPANY.name}, KvK {COMPANY.kvk}) is een online platform dat opdrachtgevers (particulieren en

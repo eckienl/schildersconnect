@@ -1,3 +1,4 @@
+import { COMPANY } from '@/lib/site';
 import { setPreview, setSiteOpen } from './actions';
 
 export function LaunchBox({ open, customers, painters }: { open: boolean; customers: number; painters: number }) {
@@ -18,6 +19,7 @@ export function LaunchBox({ open, customers, painters }: { open: boolean; custom
       <h2>De site is nog dicht voor bezoekers</h2>
       <p>Zij zien alleen de pagina &ldquo;binnenkort&rdquo;. Jij ziet alles zolang je bent ingelogd.</p>
       <p><strong>Willen een mail bij de start:</strong> {customers} {customers === 1 ? 'klant' : 'klanten'} en {painters} {painters === 1 ? 'schilder' : 'schilders'}.</p>
+      <p className="small muted">Nog regelen voor de start: {COMPANY.address.startsWith('[') ? 'vestigingsadres invullen (verplicht op facturen), ' : ''}voorwaarden en privacyverklaring laten nakijken, live-sleutel van Mollie.</p>
       <div className="row">
         <a className="btn btn-ghost btn-sm" href="/binnenkort" target="_blank">Bekijk de pagina</a>
         <form action={setPreview}><button className="btn btn-ghost btn-sm">Test als bezoeker in deze browser</button></form>

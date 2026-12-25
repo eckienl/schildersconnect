@@ -44,7 +44,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
             <div>
               <div style={{ fontWeight: 800, fontStyle: 'italic', fontSize: '1.4rem' }}>Schilders<span className="accent">Connect</span></div>
               <div className="small muted" style={{ marginTop: 6, lineHeight: 1.6 }}>
-                {COMPANY.name}<br />{COMPANY.address}<br />KvK: {COMPANY.kvk}<br />Btw: {COMPANY.vat}<br />{COMPANY.email}
+                {COMPANY.name}<br />{COMPANY.address.startsWith('[') ? null : <>{COMPANY.address}<br /></>}KvK: {COMPANY.kvk}<br />Btw: {COMPANY.vat}<br />{COMPANY.email}
               </div>
             </div>
             <div style={{ textAlign: 'right' }} className="small">
