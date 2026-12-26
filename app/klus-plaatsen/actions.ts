@@ -121,7 +121,7 @@ export async function createJob(fd: FormData): Promise<Result> {
   const { data, error } = await db().from('jobs').insert({ ...parsed.row, customer_id: customerId, photos }).select('id').single();
   if (error || !data) return { error: 'Opslaan lukte niet. Probeer het opnieuw.' };
   if (loggedIn) redirect(`/account/klus/${data.id}?m=klus_geplaatst`);
-  redirect(`/klus-geplaatst?email=${encodeURIComponent(clean(fd.get('email'), 200))}`);
+  redirect(`/klus-geplaatst?nieuw=1&email=${encodeURIComponent(clean(fd.get('email'), 200))}`);
 }
 
 export async function updateJob(jobId: string, fd: FormData): Promise<Result> {

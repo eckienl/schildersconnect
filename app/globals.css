@@ -1508,3 +1508,24 @@ body:has(.soon) .header, body:has(.soon) .footer, body:has(.soon) .mobile-cta { 
 .m-painterbar a { display: inline-block; padding: 0 var(--space-1); color: var(--orange-btn); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .m-hero-head .m-display { font-size: clamp(2.7rem, 6.6vw, 6rem); text-wrap: balance; }
 .soon-note { margin: 0; font-size: 0.85rem; line-height: 1.5; color: #b9c5da; }
+
+/* "It worked" moment: whole screen for a placed job, a small card for a painter who reacts */
+.done-pop { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; padding: var(--space-5); background: var(--orange); color: var(--white); cursor: pointer; animation: done-in .55s cubic-bezier(.3,.7,.2,1) both, done-out .5s cubic-bezier(.7,0,.3,1) 2.5s forwards; }
+.done-pop-in { display: grid; justify-items: center; gap: var(--space-6); text-align: center; }
+.done-pop svg { width: 132px; height: 132px; animation: done-disc .5s cubic-bezier(.2,.8,.25,1) .3s both; }
+.done-pop circle { fill: var(--white); }
+.done-pop path { fill: none; stroke: var(--orange); stroke-width: 13; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1.2; animation: done-tick .4s ease-out .62s both; }
+.done-pop p { margin: 0; font-family: var(--face-display); font-size: clamp(2.7rem, 11vw, 5rem); line-height: 1.04; text-transform: uppercase; animation: done-text .5s cubic-bezier(.2,.8,.25,1) .5s both; }
+.done-pop p span { display: block; }
+.done-pop-small { background: transparent; pointer-events: none; animation: done-out-small .3s ease-in 1.7s forwards; }
+.done-pop-small .done-pop-in { gap: var(--space-4); padding: var(--space-6) var(--space-8); border-radius: var(--radius-lg); background: var(--orange); box-shadow: 0 24px 60px var(--navy-a45); animation: done-disc .35s cubic-bezier(.2,.8,.25,1) both; }
+.done-pop-small svg { width: 72px; height: 72px; animation-delay: .1s; }
+.done-pop-small path { animation-delay: .3s; }
+.done-pop-small p { font-size: 1.9rem; animation-delay: .15s; }
+@keyframes done-in { from { clip-path: circle(0 at 50% 100%); } to { clip-path: circle(150% at 50% 100%); } }
+@keyframes done-out { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
+@keyframes done-out-small { to { opacity: 0; visibility: hidden; } }
+@keyframes done-disc { from { opacity: 0; transform: scale(.6); } }
+@keyframes done-tick { from { stroke-dashoffset: 1.1; } to { stroke-dashoffset: 0; } }
+@keyframes done-text { from { opacity: 0; transform: translateY(24px); } }
+@media (prefers-reduced-motion: reduce) { .done-pop { display: none; } }

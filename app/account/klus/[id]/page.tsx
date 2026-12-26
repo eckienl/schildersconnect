@@ -12,6 +12,7 @@ import { ratingsFor } from '@/lib/reviews';
 import { RatingOrNew } from '@/app/components/Stars';
 import { customerMenu } from '@/lib/menus';
 import { DashShell } from '@/app/components/DashShell';
+import { Done } from '@/app/components/Done';
 import { Icon } from '@/app/components/Icon';
 import { MAX_CHOSEN_PER_JOB, PAY_WINDOW_HOURS } from '@/lib/config';
 import { expireUnpaidLeads } from '@/lib/leads';
@@ -73,6 +74,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
 
         <div className="stack">
           <Flash code={m} />
+          {m === 'klus_geplaatst' && <Done lines={['Je opdracht', 'is geplaatst!']} param="m" />}
 
           <h2 style={{ fontSize: '1.2rem', marginTop: 24 }}>
             Reacties van schilders <span className="muted">({responses?.length ?? 0})</span>

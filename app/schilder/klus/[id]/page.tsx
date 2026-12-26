@@ -10,6 +10,7 @@ import { expireUnpaidLeads } from '@/lib/leads';
 import { syncMolliePayment } from '@/lib/payments';
 import { Flash } from '@/app/components/Flash';
 import { DashShell } from '@/app/components/DashShell';
+import { Done } from '@/app/components/Done';
 import { Icon } from '@/app/components/Icon';
 import { painterMenu } from '@/lib/menus';
 import { JobDetails } from '@/app/components/JobDetails';
@@ -65,6 +66,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
       </div>
       <div className="stack">
         <Flash code={m} />
+        {m === 'gereageerd' && <Done lines={['Je reactie', 'is verstuurd']} small param="m" />}
 
         {mine?.status === 'awaiting_payment' && (
           <div className="card" style={{ borderColor: 'var(--orange)', borderWidth: 2 }}>
