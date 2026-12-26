@@ -5,9 +5,9 @@ export function HeroSearch() {
   return (
     <form action="/klus-plaatsen" method="get" className="search" role="search" aria-label="Klus plaatsen">
       <label className="search-field">
-        <span>Soort werk</span>
+        <span>Wat wil je laten schilderen?</span>
         <select name="soort" defaultValue="">
-          <option value="" disabled>Kies het werk</option>
+          <option value="" disabled>Bijv. kozijnen</option>
           {JOB_TYPES.map((t) => <option key={t} value={t}>{t.replace(' / ', ' en ')}</option>)}
         </select>
       </label>

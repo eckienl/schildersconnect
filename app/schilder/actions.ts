@@ -104,7 +104,7 @@ export async function respond(formData: FormData) {
   const { data: owner } = await client.from('jobs').select('title, profiles(email, full_name)').eq('id', jobId).maybeSingle();
   const o: any = owner;
   await sendMail(o?.profiles?.email, `Nieuwe reactie op "${o?.title}"`, 'Er is een schilder die je wil helpen',
-    `<p>Hallo ${o?.profiles?.full_name?.split(' ')[0] ?? ''},</p><p>Een gescreende schilder uit ${placeNameServer(painter.city)} heeft gereageerd op je opdracht "${o?.title}", met een bericht${price_indication ? ' en een prijsindicatie' : ''}. Bekijk de reactie en kies of je met deze schilder in contact wilt komen.</p>`,
+    `<p>Hallo ${o?.profiles?.full_name?.split(' ')[0] ?? ''},</p><p>Een schilder uit ${placeNameServer(painter.city)} heeft gereageerd op je opdracht "${o?.title}", met een bericht${price_indication ? ' en een prijsindicatie' : ''}. Bekijk de reactie en kies of je met deze schilder in contact wilt komen.</p>`,
     { label: 'Bekijk de reactie', url: `${await siteUrl()}/account/klus/${jobId}` });
   redirect(`/schilder/klus/${jobId}?m=gereageerd`);
 }

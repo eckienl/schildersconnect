@@ -7,7 +7,7 @@ export function Footer() {
       <div className="container footer-grid">
         <div>
           <Logo />
-          <p style={{ marginTop: 14, maxWidth: 320 }}>Een schilder vinden in heel Nederland: plaats je klus en kies zelf.</p>
+          <p style={{ marginTop: 14, maxWidth: 320 }}>Het platform voor schilderwerk. Plaats je klus en kies zelf.</p>
         </div>
         <div>
           <h4>Particulieren</h4>

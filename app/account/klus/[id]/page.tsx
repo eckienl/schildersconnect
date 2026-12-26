@@ -88,7 +88,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
 
           {!responses || responses.length === 0 ? (
             <div className="empty">
-              Nog geen reacties. Gescreende schilders in de buurt van {placeName(job.city)} zien je opdracht nu. We mailen je zodra er een reactie binnenkomt.
+              Nog geen reacties. Schilders kunnen je opdracht in {placeName(job.city)} nu zien. We mailen je zodra er een reactie binnenkomt.
             </div>
           ) : (
             responses.map((r: any) => {
@@ -106,8 +106,8 @@ export default async function Page({ params, searchParams }: { params: Promise<{
                       <h3 style={{ margin: 0 }}>{name}</h3>
                       <div className="meta">
                         <RatingOrNew rating={rating} />
-                        <span className="badge badge-green">Gescreend</span>
-                        {p?.insured && <span className="badge">Verzekerd</span>}
+                        <span className="badge badge-green">KvK gecontroleerd</span>
+                        {p?.insured && <span className="badge">Zegt verzekerd te zijn</span>}
                       </div>
                     </div>
                     {r.price_indication && (

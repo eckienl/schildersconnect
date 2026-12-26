@@ -70,7 +70,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
                           <h3>{nameOf(r)}</h3>
                           <div className="meta">
                             <RatingOrNew rating={ratings.get(r.painters?.id)} />
-                            {r.painters?.insured && <span>Verzekerd</span>}
+                            {r.painters?.insured && <span>Zegt verzekerd te zijn</span>}
                             <span>Op: <Link href={`/account/klus/${r.job_id}`}>{job?.title}</Link></span>
                           </div>
                         </div>

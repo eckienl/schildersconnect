@@ -11,7 +11,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ p
       <div className="container">
         <div className="wizard" style={{ marginBottom: 18 }}>
           <h1 style={{ fontSize: 'clamp(1.8rem,3vw,2.3rem)', marginBottom: 6 }}>Plaats je schilderopdracht</h1>
-          <p className="muted" style={{ margin: 0 }}>Een paar vragen over je klus. Daarna reageren gescreende schilders uit de buurt.</p>
+          <p className="muted" style={{ margin: 0 }}>Een paar vragen over je klus. Daarna kunnen schilders reageren.</p>
         </div>
         {profile?.role === 'schilder' ? (
           <div className="wizard alert alert-info">Je bent ingelogd als schilder. Ga naar je <Link href="/schilder">dashboard</Link> om op opdrachten te reageren.</div>

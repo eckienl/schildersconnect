@@ -39,7 +39,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             </section>
           ))}
           <div className="h-article-cta">
-            <p><strong>Klaar om te beginnen?</strong> Plaats je klus en ontvang reacties van gescreende schilders uit de buurt.</p>
+            <p><strong>Klaar om te beginnen?</strong> Plaats je klus en laat schilders reageren.</p>
             <Link href="/klus-plaatsen" className="btn btn-lg">Plaats je klus</Link>
           </div>
           <h2>Lees ook</h2>

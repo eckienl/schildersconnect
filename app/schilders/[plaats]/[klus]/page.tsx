@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ plaats: s
     alternates: { canonical: `/schilders/${p.slug}/${klus}` },
     robots: INDEXED_COMBO_CITIES.has(p.slug) ? undefined : { index: false, follow: true },
     title: `${type} in ${p.name} – vergelijk schilders | SchildersConnect`,
-    description: `${type} laten doen in ${p.name}? Indicatie ${priceRange(type)} per m². Plaats gratis je opdracht en ontvang reacties van gescreende schilders.`,
+    description: `${type} laten doen in ${p.name}? Indicatie ${priceRange(type)} per m². Plaats gratis je opdracht en laat schilders reageren.`,
   };
 }
 
@@ -41,7 +41,7 @@ export default async function Page({ params }: { params: Promise<{ plaats: strin
         title={<>{type} in {p.name}</>}
         crumb={{ href: `/schilders/${p.slug}`, label: p.name }}
         photo={{ name: klus, alt: `${type} laten schilderen in ${p.name}` }}
-        intro={`${type} laten doen in ${p.isProvince ? 'de provincie ' + p.name : p.name}? Beschrijf je opdracht in een paar stappen en ontvang reacties van gescreende schilders uit de buurt. Gratis en vrijblijvend.`}
+        intro={`${type} laten doen in ${p.isProvince ? 'de provincie ' + p.name : p.name}? Beschrijf je opdracht in een paar stappen en laat schilders reageren. Gratis en vrijblijvend.`}
         cta={`/klus-plaatsen?soort=${encodeURIComponent(type)}${p.isProvince ? '' : `&plaats=${encodeURIComponent(p.name)}`}`}
       />
       <section className="h-section">
@@ -54,7 +54,7 @@ export default async function Page({ params }: { params: Promise<{ plaats: strin
           </div>
           <div className="h-note">
             <h3><Icon name="shield" size={20} />Veilig en vrijblijvend</h3>
-            <p>Alle schilders zijn gecontroleerd op KvK-inschrijving en verzekering. Opdrachtgevers betalen niets, en alleen de schilders die jij kiest krijgen je contactgegevens.</p>
+            <p>We controleren de KvK-inschrijving van elke schilder voordat hij kan reageren. Opdrachtgevers betalen niets, en alleen de schilders die jij kiest krijgen je contactgegevens.</p>
           </div>
         </div>
       </section>

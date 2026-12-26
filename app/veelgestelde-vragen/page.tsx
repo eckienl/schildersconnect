@@ -8,9 +8,9 @@ export const metadata = { title: 'Veelgestelde vragen – SchildersConnect' };
 const PARTICULIER: [string, string][] = [
   ['Wat kost het om een opdracht te plaatsen?', 'Niets. Plaatsen, reacties ontvangen en een schilder kiezen is gratis en vrijblijvend.'],
   ['Wie krijgt mijn telefoonnummer?', 'Alleen de schilders die jij kiest en die daarna bevestigen. Je kiest er maximaal 3, ook tegelijk, zodat je offertes kunt vergelijken. Andere schilders zien alleen je plaats en de eerste cijfers van je postcode.'],
-  ['Hoe snel krijg ik reacties?', 'Dat hangt af van hoeveel schilders er in jouw regio beschikbaar zijn. We mailen je zodra er een reactie binnenkomt. Komt er na een paar dagen niets, pas dan je omschrijving aan of neem contact met ons op.'],
+  ['Hoe snel krijg ik reacties?', 'Dat kunnen we niet beloven, en ook niet dat er op elke klus een reactie komt. Het hangt af van hoeveel schilders er in jouw regio beschikbaar zijn. We mailen je zodra er een reactie binnenkomt. Komt er na een paar dagen niets, pas dan je omschrijving aan of neem contact met ons op.'],
   ['Kan ik mijn opdracht nog aanpassen?', 'Ja, zolang hij open staat. Ga naar je opdracht en klik op Bewerken. Heb je al een schilder gekozen, dan ligt het budget vast.'],
-  ['Zijn de schilders gecontroleerd?', 'Ja. We controleren elke schilder voordat hij opdrachten ziet: KvK-inschrijving, verzekering en portfolio.'],
+  ['Zijn de schilders gecontroleerd?', 'We kijken van elke schilder de KvK-inschrijving na voordat hij opdrachten ziet. Of een schilder verzekerd is, geeft hij zelf op; vraag daarom om een bewijs voordat het werk begint. De kwaliteit van zijn werk beoordelen we niet.'],
   ['Zijn de beoordelingen echt?', 'Alleen een klant die de schilder via SchildersConnect heeft gekozen kan een beoordeling geven, nadat de schilder de lead heeft betaald, en maar één keer per schilder die hij kiest. We tonen ook negatieve beoordelingen. Of het werk is uitgevoerd controleren we niet; het is de eigen ervaring van de klant.'],
 ];
 const SCHILDER: [string, string][] = [

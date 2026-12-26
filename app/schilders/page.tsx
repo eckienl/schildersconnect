@@ -4,16 +4,16 @@ import { PlaceHero } from './PlaceContent';
 
 export const metadata = {
   alternates: { canonical: '/schilders' },
-  title: 'Schilders in heel Nederland – SchildersConnect',
-  description: 'Vind een gescreende schilder in jouw plaats. Plaats gratis je schilderopdracht en ontvang reacties van schilders uit de buurt.',
+  title: 'Een schilder zoeken per plaats | SchildersConnect',
+  description: 'Zoek een schilder in jouw plaats. Plaats gratis je schilderopdracht en laat schilders reageren.',
 };
 
 export default function Page() {
   return (
     <>
       <PlaceHero
-        title="Schilders in heel Nederland"
-        intro="Kies je provincie of plaats, of plaats direct je klus. Gescreende schilders uit de buurt reageren, en jij kiest zelf met wie je verder gaat."
+        title="Zoek een schilder per plaats"
+        intro="Kies je provincie of plaats, of plaats direct je klus. Schilders kunnen reageren, en jij kiest zelf met wie je verder gaat."
         cta="/klus-plaatsen"
       />
       <section className="h-section">

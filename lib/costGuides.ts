@@ -39,7 +39,7 @@ export const COST_GUIDES: CostGuide[] = [
     type: 'Muren en plafonds',
     title: 'Wat kost het om muren en plafonds te laten schilderen?',
     metaTitle: 'Muren en plafonds laten schilderen: kosten per m² (prijzen 2027)',
-    metaDescription: 'Wat kost een schilder voor muren en plafonds? Indicatie per m², voorbeelden per kamer en waar de prijs van afhangt. Vergelijk gratis reacties van gescreende schilders.',
+    metaDescription: 'Wat kost een schilder voor muren en plafonds? Indicatie per m², voorbeelden per kamer en waar de prijs van afhangt. Plaats gratis je klus en vergelijk de reacties.',
     intro:
       'Muren en plafonds sausen is de klus die schilders het vaakst doen. Een kamer is meestal in één tot twee dagen klaar. De prijs hangt vooral af van hoeveel er moet worden voorbereid: gaten vullen, scheuren dichtzetten en afplakken kosten vaak meer tijd dan het schilderen zelf.',
     examples: [['Slaapkamer (muren, ca. 35 m²)', 35], ['Woonkamer met plafond (ca. 80 m²)', 80], ['Hele benedenverdieping (ca. 150 m²)', 150]],

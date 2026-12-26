@@ -14,7 +14,7 @@ export default async function Page() {
   const price = eur(exVat(LEAD_PRICE_CENTS));
   const steps: [string, string][] = [
     ['Meld je aan', 'Maak een account en vul je bedrijfsgegevens in: KvK, verzekering en werkgebied.'],
-    ['Wij controleren je', 'Binnen 2 werkdagen kijken we je KvK-inschrijving en verzekering na. Daarna zie je de opdrachten.'],
+    ['Wij controleren je', 'Binnen 2 werkdagen kijken we je KvK-inschrijving na. Daarna zie je de opdrachten.'],
     ['Reageer op opdrachten', `Stuur een bericht met een prijsindicatie. Per opdracht reageren maximaal ${MAX_RESPONSES_PER_JOB} schilders.`],
     ['De klant kiest jou', `Bevestig binnen ${PAY_WINDOW_HOURS} uur met iDEAL (${price} excl. btw). Direct daarna zie je naam, telefoon, e-mail en adres.`],
   ];

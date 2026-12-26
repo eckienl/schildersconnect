@@ -1,3 +1,4 @@
+import { getSession } from '@/lib/session';
 import Link from 'next/link';
 import { NlMap } from './components/NlMap';
 import { JOB_TYPES, leadPriceText } from '@/lib/config';
@@ -15,8 +16,8 @@ import { Ticker } from './components/Ticker';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Schilder nodig? Vergelijk gratis gescreende schilders | SchildersConnect',
-  description: 'Plaats gratis je schilderklus en ontvang reacties en prijsindicaties van gescreende schilders uit jouw regio. Jij kiest zelf met wie je verder gaat. In heel Nederland.',
+  title: 'De makkelijke manier om een schilder te zoeken | SchildersConnect',
+  description: 'Plaats gratis je schilderklus. Schilders kunnen reageren met een bericht en een prijsindicatie, en jij kiest zelf met wie je verdergaat.',
   alternates: { canonical: '/' },
 };
 
@@ -26,6 +27,7 @@ const nice = (t: string) => t.replace(' / ', ' en ');
 
 export default async function Home({ searchParams }: { searchParams: Promise<{ demo?: string }> }) {
   const sp = await searchParams;
+  const { profile } = await getSession();
   const types = JOB_TYPES.filter((t) => t !== 'Overig');
   return (
     <>
@@ -35,14 +37,15 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
         </div>
       )}
 
+      {!profile && <p className="m-painterbar">Ben je schilder? <Link href="/registreren?rol=schilder">Meld je aan</Link></p>}
       <section className="m-hero">
         <div className="m-wrap m-hero-grid">
           <div className="m-hero-head">
             <span className="tape">Kosteloos voor opdrachtgevers</span>
-            <h1 className="m-display">Strak geschilderd. Zonder zoekwerk.</h1>
+            <h1 className="m-display">De makkelijke manier om een schilder te zoeken</h1>
           </div>
           <div className="m-hero-side">
-            <p className="m-lead">Plaats je klus in twee minuten. Gescreende schilders uit de buurt reageren met een prijsindicatie, en jij kiest er tot 3 voor een offerte.</p>
+            <p className="m-lead">Plaats gratis je klus. Schilders kunnen reageren met een prijsindicatie, en jij kiest er maximaal 3 om een offerte aan te vragen.</p>
             <HeroSearch />
             <div className="c-popular m-popular">
               <span>Populair</span>
@@ -72,10 +75,10 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
 
       <section className="m-wrap m-trust-wrap">
         <ul className="c-trust">
-          <li><Icon name="shield" size={20} />Gecontroleerd op KvK en verzekering</li>
+          <li><Icon name="shield" size={20} />We controleren de KvK-inschrijving van elke schilder</li>
           <li><Icon name="user" size={20} />Alleen de schilders die jij kiest krijgen je gegevens</li>
           <li><Icon name="chat" size={20} />Vergelijk berichten en prijsindicaties</li>
-          <li><Icon name="pin" size={20} />Schilders in heel Nederland</li>
+          <li><Icon name="pin" size={20} />Klus plaatsen kan in heel Nederland</li>
         </ul>
       </section>
 
@@ -87,7 +90,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
           </div>
           <ol className="m-steps">
             <li><span className="m-num" aria-hidden="true">1</span><h3>Beschrijf je klus</h3><p>Soort werk, maten en eventueel foto’s. Je naam en nummer blijven afgeschermd.</p></li>
-            <li><span className="m-num" aria-hidden="true">2</span><h3>Vergelijk de reacties</h3><p>Schilders uit de buurt sturen een bericht en een prijsindicatie, rustig naast elkaar.</p></li>
+            <li><span className="m-num" aria-hidden="true">2</span><h3>Vergelijk de reacties</h3><p>Schilders sturen een bericht en vaak een prijsindicatie. Je ziet alles rustig naast elkaar.</p></li>
             <li><span className="m-num" aria-hidden="true">3</span><h3>Kies tot 3 schilders</h3><p>Alleen zij krijgen je gegevens. Ze bevestigen binnen 48 uur en nemen contact op.</p></li>
           </ol>
           <BoxLink href="/klus-plaatsen">Plaats je klus gratis</BoxLink>
@@ -133,14 +136,14 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
       <section className="m-wrap m-section">
         <div className="c-map">
           <div className="c-map-copy">
-            <h2 className="m-display m-display-md">Schilder in de buurt</h2>
-            <p>Van Groningen tot Maastricht: plaats je klus en schilders uit jouw regio reageren. Kies je stad op de kaart of je provincie hieronder.</p>
+            <h2 className="m-display m-display-md">Zoek per plaats</h2>
+            <p>Van Groningen tot Maastricht: plaats je klus, dan kunnen schilders die daar werken reageren. Kies je stad op de kaart of je provincie hieronder.</p>
             <ul className="c-map-places">
               {PROVINCES.map((p) => <li key={p.slug}><Link href={`/schilders/${p.slug}`}>{p.name}</Link></li>)}
             </ul>
             <Link href="/schilders" className="link-arrow">Alle plaatsen</Link>
           </div>
-          <div className="notch m-map-wrap"><div className="m-map-panel"><NlMap /></div><span className="notch-corner m-split-tag"><span className="tape tape-soft">In heel Nederland</span></span></div>
+          <div className="notch m-map-wrap"><div className="m-map-panel"><NlMap /></div><span className="notch-corner m-split-tag"><span className="tape tape-soft">Klussen in heel Nederland</span></span></div>
         </div>
       </section>
 

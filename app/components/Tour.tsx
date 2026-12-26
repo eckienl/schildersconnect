@@ -15,7 +15,7 @@ const STEPS: Record<TourView, Step[]> = {
   klant: [
     { icon: 'house', title: 'Welkom bij SchildersConnect', href: '/account', target: '.dash-head', text: 'Hier regel je alles rond je schilderklus. Een opdracht plaatsen en reacties ontvangen kost je niets. In een paar stappen laten we zien hoe het werkt.' },
     { icon: 'plus', title: 'Plaats je opdracht', href: '/account', target: '.dash-head .btn', text: 'Via “Nieuwe opdracht” beschrijf je wat er geschilderd moet worden, met de maten en eventueel foto’s. Schilders zien alleen je plaats, niet je naam, telefoon of adres.' },
-    { icon: 'inbox', title: 'Ontvang reacties', text: 'Gescreende schilders uit de buurt reageren met een bericht en een prijsindicatie. Je vindt ze onder “Ontvangen reacties” en we sturen je een mail bij elke nieuwe reactie.', href: '/account/reacties', target: '.dash-main' },
+    { icon: 'inbox', title: 'Ontvang reacties', text: 'Schilders kunnen reageren met een bericht en een prijsindicatie. Je vindt ze onder “Ontvangen reacties” en we sturen je een mail bij elke nieuwe reactie.', href: '/account/reacties', target: '.dash-main' },
     { icon: 'handshake', title: 'Kies je schilders', text: 'Kies tot 3 schilders die bij je passen. Ze bevestigen binnen 48 uur en krijgen dan pas je contactgegevens. Daarna nemen ze contact op om langs te komen of een offerte te maken. Bevestigt er een niet op tijd, dan kies je een ander.' },
     { icon: 'shield', title: 'Klopt er iets niet?', text: 'Je kunt een opdracht altijd aanpassen of sluiten. Gedraagt een schilder zich niet netjes, meld het dan bij de opdracht. Wij kijken er dan naar.', cta: ['/klus-plaatsen', 'Plaats je eerste opdracht'] },
   ],
@@ -28,7 +28,7 @@ const STEPS: Record<TourView, Step[]> = {
   ],
   admin: [
     { icon: 'shield', title: 'Beheer', href: '/admin', target: '.dash-head', text: 'Hier houd je het platform op orde. Een korte rondleiding langs de tabbladen.' },
-    { icon: 'user', title: 'Schilders controleren', text: 'Nieuwe schilders staan bovenaan. Controleer KvK en verzekering, en keur goed, vraag om aanvulling of wijs af. Ze krijgen automatisch een mail.', href: '/admin', target: '.table-wrap' },
+    { icon: 'user', title: 'Schilders controleren', text: 'Nieuwe schilders staan bovenaan. Controleer de KvK-inschrijving, en keur goed, vraag om aanvulling of wijs af. Ze krijgen automatisch een mail.', href: '/admin', target: '.table-wrap' },
     { icon: 'list', title: 'Klussen', text: 'Alle opdrachten op een rij. Verwijder opdrachten die niet kloppen of spam zijn.', href: '/admin?tab=klussen', target: '.table-wrap' },
     { icon: 'coins', title: 'Betalingen en leads', text: 'Volg de betalingen en de gekozen schilders. Bij een terechte klacht betaal je een lead terug; de creditfactuur wordt vanzelf gemaakt.', href: '/admin?tab=matches', target: '.table-wrap' },
     { icon: 'grid', title: 'Bekijk als klant of schilder', text: 'Met de balk bovenaan wissel je tussen de klant-, schilders- en beheeromgeving, zodat je alles zelf kunt testen.', target: '.view-switch nav' },

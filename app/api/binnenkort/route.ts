@@ -29,9 +29,9 @@ export async function POST(req: Request) {
     await sendMail(email, 'Je staat op de lijst', 'Je staat op de lijst',
       kind === 'schilder'
         ? `<p>Leuk dat je mee wilt doen. We mailen je zodra SchildersConnect live is. Dan kun je je aanmelden als schilder.</p>
-           <p><strong>Zo werkt het straks:</strong> je reageert gratis op klussen in de buurt en betaalt alleen als een klant jou kiest. Per klus kiest een klant nooit meer dan 3 schilders.</p>`
+           <p><strong>Zo werkt het straks:</strong> je kunt gratis op klussen reageren en betaalt alleen als een klant jou kiest. Per klus kiest een klant nooit meer dan 3 schilders.</p>`
         : `<p>Bedankt voor je aanmelding. We mailen je zodra SchildersConnect live is. Dan kun je meteen je klus plaatsen.</p>
-           <p><strong>Zo werkt het straks:</strong> je plaatst gratis je schilderklus, gescreende schilders uit de buurt reageren en jij kiest er maximaal 3 voor een offerte.</p>`,
+           <p><strong>Zo werkt het straks:</strong> je plaatst gratis je schilderklus en schilders kunnen daarop reageren. Jij beslist zelf of je met iemand verdergaat.</p>`,
       undefined,
       { reason: 'Je krijgt deze mail omdat dit adres is aangemeld op schildersconnect.nl. Was jij dat niet, of toch geen interesse? Meld je dan hieronder af.', unsubscribe: `${base}/binnenkort/afmelden?t=${added[0].token}` },
     ).catch(() => null);

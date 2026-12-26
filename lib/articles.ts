@@ -19,7 +19,7 @@ export const ARTICLES: Article[] = [
     sections: [
       {
         h: 'Controleer KvK en verzekering',
-        p: ['Een professionele schilder staat ingeschreven bij de KvK en heeft een bedrijfsaansprakelijkheidsverzekering. Gaat er iets mis in je huis, dan is de schade gedekt. Op SchildersConnect controleren we dit voordat een schilder mag reageren.'],
+        p: ['Een professionele schilder staat ingeschreven bij de KvK en heeft een bedrijfsaansprakelijkheidsverzekering. Gaat er iets mis in je huis, dan is de schade gedekt. Op SchildersConnect kijken we de KvK-inschrijving na voordat een schilder mag reageren. Vraag de schilder zelf om een bewijs van zijn verzekering.'],
       },
       {
         h: 'Kijk naar eerder werk',

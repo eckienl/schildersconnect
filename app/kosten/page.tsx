@@ -41,7 +41,7 @@ export default function Page() {
           </ul>
           <p className="h-muted" style={{ marginTop: 24 }}>
             Dit zijn indicaties. De echte prijs hangt af van de staat van het werk, de bereikbaarheid en de verf. Wil je weten wat jouw klus kost?{' '}
-            <Link href="/klus-plaatsen">Plaats je klus</Link> en vergelijk de prijsindicaties van schilders uit de buurt.
+            <Link href="/klus-plaatsen">Plaats je klus</Link> en vergelijk de prijsindicaties van schilders die reageren.
           </p>
         </div>
       </section>

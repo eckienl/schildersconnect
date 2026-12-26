@@ -10,8 +10,8 @@ export async function generateMetadata({ params }: { params: Promise<{ plaats: s
   if (!p) return {};
   return {
     alternates: { canonical: `/schilders/${p.slug}` },
-    title: `Schilder in ${p.name} – gratis reacties van gescreende schilders | SchildersConnect`,
-    description: `Op zoek naar een schilder in ${p.name}? Plaats gratis je opdracht en ontvang reacties van gescreende schilders uit ${p.isProvince ? 'jouw provincie' : `${p.name} en omgeving`}. Je kiest zelf wie je gegevens krijgt.`,
+    title: `Schilder in ${p.name} zoeken? Plaats gratis je klus | SchildersConnect`,
+    description: `Op zoek naar een schilder in ${p.name}? Plaats gratis je opdracht en laat schilders reageren. Je kiest zelf wie je gegevens krijgt.`,
   };
 }
 
@@ -25,7 +25,7 @@ export default async function Page({ params }: { params: Promise<{ plaats: strin
       <PlaceHero
         photo={{ name: 'hero', alt: `Schilder aan het werk in ${p.name}` }}
         title={<>Schilder in {p.name}</>}
-        intro={`Een betrouwbare schilder vinden in ${where}? Plaats gratis je opdracht met maten en foto's. Gescreende schilders uit de buurt reageren, en jij kiest zelf met wie je in contact komt.`}
+        intro={`Zoek je een schilder in ${where}? Plaats gratis je opdracht met maten en foto's. Schilders kunnen reageren, en jij kiest zelf met wie je in contact komt.`}
         cta={`/klus-plaatsen${p.isProvince ? '' : `?plaats=${encodeURIComponent(p.name)}`}`}
       />
       <section className="h-section">

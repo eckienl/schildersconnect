@@ -1502,3 +1502,9 @@ body:has(.soon) .header, body:has(.soon) .footer, body:has(.soon) .mobile-cta { 
 .soon-error, .soon-done { border-radius: 12px; }
 .soon-form .soon-consent { margin: 2px 0; }
 .soon-form .btn { justify-self: stretch; width: 100%; }
+
+/* Text round 26 Dec: bar for painters, longer hero headline, small print on the coming-soon page */
+.m-painterbar { margin: 0; padding: var(--space-2) var(--space-4); background: #fff1e8; color: var(--navy); text-align: center; font-size: 0.95rem; line-height: 28px; }
+.m-painterbar a { display: inline-block; padding: 0 var(--space-1); color: var(--orange-btn); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.m-hero-head .m-display { font-size: clamp(2.7rem, 6.6vw, 6rem); text-wrap: balance; }
+.soon-note { margin: 0; font-size: 0.85rem; line-height: 1.5; color: #b9c5da; }

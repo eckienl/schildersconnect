@@ -27,7 +27,7 @@ export function mailText(title: string, body: string, cta?: MailCta, unsubscribe
     .replace(/<br\s*\/?>/gi, '\n').replace(/<\/p>/gi, '\n\n').replace(/<\/?(?:p|strong)>/gi, '')
     .replace(/&ldquo;|&rdquo;|&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
     .replace(/[ \t]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
-  return `${title}\n\n${text}${cta ? `\n\n${cta.label}: ${cta.url}` : ''}${unsubscribe ? `\n\nAfmelden: ${unsubscribe}` : ''}\n\nSchildersConnect, het landelijke platform voor schilderwerk`;
+  return `${title}\n\n${text}${cta ? `\n\n${cta.label}: ${cta.url}` : ''}${unsubscribe ? `\n\nAfmelden: ${unsubscribe}` : ''}\n\nSchildersConnect, het platform voor schilderwerk`;
 }
 
 export function mailLayout(o: { title: string; body: string; cta?: MailCta; site: string; company: MailCompany; reason?: string; unsubscribe?: string }) {

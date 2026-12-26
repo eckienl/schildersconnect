@@ -4,7 +4,7 @@ import { LAUNCH_CONSENT } from '@/lib/launch';
 
 export const metadata = {
   title: 'SchildersConnect gaat binnenkort open',
-  description: 'Plaats straks gratis je schilderklus en krijg tot 3 offertes van gescreende schilders uit de buurt.',
+  description: 'Het platform voor schilderwerk. Straks kun je hier een schilderklus plaatsen en kunnen schilders erop reageren.',
   robots: { index: false, follow: false },
 };
 
@@ -21,10 +21,10 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ a
     <div className="soon">
       <div className="soon-text">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="soon-logo" src="/img/sc-logo-wit.png?v=3" width={948} height={181} alt="SchildersConnect" />
+        <img className="soon-logo" src="/img/sc-logo-wit.png?v=4" width={948} height={181} alt="SchildersConnect" />
         <div className="soon-main">
           <h1>Nog even de laatste laag</h1>
-          <p className="soon-lead">SchildersConnect gaat binnenkort open. Straks plaats je hier gratis je schilderklus, krijg je tot 3 offertes van gescreende schilders uit de buurt en kies je zelf.</p>
+          <p className="soon-lead">We bouwen aan SchildersConnect: een platform waar je straks een schilderklus kunt plaatsen en waar schilders op klussen kunnen reageren. We zijn nog niet open. Laat je e&#8209;mailadres achter, dan mailen we je zodra we live zijn.</p>
           {sp.aangemeld ? (
             <div className="soon-done" role="status"><strong>Gelukt.</strong> We hebben je een bevestiging gemaild. Je hoort van ons zodra we live zijn.</div>
           ) : (
@@ -39,6 +39,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ a
               <div className="soon-trap" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
               <label className="soon-consent"><input type="checkbox" name="akkoord" value="ja" required /><span>{LAUNCH_CONSENT} Lees de <Link href="/privacy">privacyverklaring</Link>.</span></label>
               <button className="btn btn-orange">Mail mij bij de start</button>
+              <p className="soon-note">Aanmelden is gratis en verplicht je tot niets. SchildersConnect brengt klanten en schilders met elkaar in contact. We kunnen niet garanderen dat er op elke klus een reactie komt, of dat er altijd klussen beschikbaar zijn.</p>
             </form>
           )}
         </div>

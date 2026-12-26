@@ -20,7 +20,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
     <div className="soon soon-single">
       <div className="soon-text">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="soon-logo" src="/img/sc-logo-wit.png?v=3" width={948} height={181} alt="SchildersConnect" />
+        <img className="soon-logo" src="/img/sc-logo-wit.png?v=4" width={948} height={181} alt="SchildersConnect" />
         <div className="soon-main">
           {sp.klaar ? (
             <><h1>Je bent afgemeld</h1><p className="soon-lead">Je e-mailadres is verwijderd. Je krijgt geen mail meer van ons.</p></>
